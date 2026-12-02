@@ -108,3 +108,34 @@ These cost nothing because the author fixed the answer lengths.
 | Hypothesis | Space (N) | What went wrong | Status |
 |---|---|---|---|
 | Segment 4, wave F | 6,110,000,000 ordered pairs | the process exited 0 but wrote no verdict line, so there is no evidence the sweep reached the end | to be replayed; it is not counted in any total above |
+
+## Runs on the CPU harness, 2026-12-02 (segment 1, the "Good Vibrations" reading of `beach`)
+
+A new reading of clue 6 was raised and tested here. It is attractive on wordplay and closed
+on evidence.
+
+The reading: clue 6 is named `beach`; its carrier file is `Beach.png`; "Good Vibrations" is
+a Beach Boys song; and the poem's opening, "This time we change the channel / And traverse
+to lost dimensions", with the television icon drawn on clue 8's panel, points at the
+television series "Lost". In "Lost", the Looking Glass station's jamming code is the melody
+of "Good Vibrations", dictated on screen as the sixteen numbers `5458775543776113`. That is
+exactly the sixteen characters `beach` requires, it begins on `5`, and the poem says "Our
+pattern starts with the sun" (sol, the fifth degree), so the first character being a 5 is a
+free witness. "Our counting starts with a deer" (doe, do = 1) fixes the degree-to-digit map.
+
+Result: refuted against every date reading of `imagine`. Both sweeps planted three
+date-form witnesses in the candidate stream and re-found all three through the same AES path
+before the real search; `tools/oracle.py --selftest` certifies the transform. Measured rate
+about 145,000 segment tests per second on one CPU core.
+
+| Hypothesis | Space (N) | Method | Result | Witness | Rate | Date |
+|---|---|---|---|---|---|---|
+| Segment 1: `beach` is the "Good Vibrations" sixteen-number code `5458775543776113` (from "Lost"), `imagine` is any 8-digit block written twice | 100,000,000 | CPU AES-256-CBC padding oracle | 0 match | yes: 3 of 3 planted date-form keys re-found | 147,239/s, 679 s | 2026-12-02 |
+| Segment 1: same `beach`, `imagine` is any calendar date (years 1 to 2100) written in two differing 8-char formats (YMD, YDM, MDY, DMY) | 7,124,619 | CPU AES-256-CBC padding oracle | 0 match | yes: 3 of 3 planted date-form keys re-found | 144,918/s, 48 s | 2026-12-02 |
+| Segment 1: same `beach`, `imagine` is a Pearl Harbor date (1941-12-07 / 1941-07-12) in two formats, or `19410712` concatenated with a formatted date; also `beach` variants (first 15 digits fixed with a free 16th, reversed, and two degree-encodings of the melody) | 16 x 13 = 208 | CPU AES-256-CBC padding oracle | 0 match | yes | n/a | 2026-12-02 |
+
+Conclusion for this reading: if `beach` is the "Good Vibrations" code, then `imagine` is not
+any date, under any format or repetition tested. The reading is further weakened by an
+earlier established fact (above): the game audio was measured by FFT and matches the
+author's own soundtrack, not "Good Vibrations", so "the first fifteen you hear" favours the
+author-melody reading of `beach` over this one. Recorded so the path is not retried.
