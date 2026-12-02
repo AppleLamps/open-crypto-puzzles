@@ -1,4 +1,6 @@
-# Zden Level HALV (312,500 sats, [OPEN])
+# Zden Level HALV (312500 sats, [SOLVED])
+
+**Solved and paid.** Earlier research below is retained as a pre-payout record.
 
 Zden (Zdenek Haluska), whose earlier puzzle LVL.5 is documented elsewhere in this repository,
 published Level HALV on 2024-04-20, the day of Bitcoin's fourth halving: a single grayscale
@@ -21,12 +23,12 @@ same series.
 | Prize | 312,500 sats (about $197 at BTC = $63,000, 2026-08-16) |
 | Chain | bitcoin |
 | Escrow | `1crypto24HCr178iMcKd5iUi5D4rsg1nK` ([explorer](https://mempool.space/address/1crypto24HCr178iMcKd5iUi5D4rsg1nK)) |
-| Last on-chain check | 2026-08-16: funded and unspent (312,500 sats, single funding transaction, 2024-04-18) |
-| Status | OPEN |
+| Last on-chain check | 2026-11-25 (upstream): swept on 2026-11-19 |
+| Status | SOLVED |
 | Puzzle type | geometry, raw-private-key |
 | Target format | a 256-bit private key as direct hex, P2PKH |
 | Certified oracle | yes: `tools/oracle.py --selftest` (certified against a standard public vector, private key 1; the puzzle's own waveform reading is not certified, see below) |
-| What remains | an author hint (none published yet for this specific puzzle) or a richer reading of the image than the geometry currently supports |
+| What remains | Nothing; payout recorded below. |
 | Series | Zden's crypto.haluska.sk puzzle series (LVL5, LTC, Codex, Demobit, Janus and others) |
 
 ## The puzzle as published
@@ -99,10 +101,19 @@ consumed, not as a witnessed negative in this project's strict sense.
 
 ## Open leads, ranked
 
+These are historical leads, not an active prize.
+
 1. **A hint published by the author** (needs a person). Every other long-open puzzle in this
    series eventually received one; HALV has not. Full details in
    [analysis/leads.md](analysis/leads.md).
 2. **Certify the oracle with a known-good vector** (minutes; done in this folder already).
+
+## Solution
+
+The published solution is credited to its author and Will Adcox in the upstream record.
+
+- Payout: [311600 sats on 2026-11-19](https://mempool.space/tx/b7fe480c68c1e600355393bc8005e01526340e2db3218aabe82a9439ead34439).
+- Source: [upstream solved record](https://github.com/floflo777/open-crypto-puzzles/tree/7de768108516846ff6f694737c325b8744e77377/4-solved/zden-haluska-halv-312ksats).
 
 ## Files in this folder
 

@@ -2,7 +2,7 @@
 """
 fig_prize_bars.py -- generates assets/prize-map.svg for the root README.
 
-A dark-theme horizontal bar chart of the biggest unsolved prizes (status open or watch),
+A dark-theme horizontal bar chart of the biggest open prizes (watchlist excluded),
 valued in USD at live prices, one bar per puzzle, coloured by chain, with the native amount
 and the USD value on each bar. Prices come from CoinGecko at run time (no key); a scheduled
 GitHub Actions job re-runs this daily so the picture follows the market. Escrow balances
@@ -142,11 +142,11 @@ def render(rows, others, total, n_funded, prices, when, source):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
            f'font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">',
            f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{SURFACE}" stroke="{BORDER}"/>',
-           f'<text x="32" y="46" fill="{INK}" font-size="21" font-weight="700">Where the unsolved prize money sits</text>',
+           f'<text x="32" y="46" fill="{INK}" font-size="21" font-weight="700">Where the open prize money sits</text>',
            f'<text x="32" y="70" fill="{INK2}" font-size="13">Valued at {source} prices on {when}. Balances are the ones recorded in each folder.</text>',
            # hero total, top right
            f'<text x="{W-32}" y="58" fill="{INK}" font-size="44" font-weight="700" text-anchor="end">{esc(fmt_usd(total))}</text>',
-           f'<text x="{W-32}" y="80" fill="{INK2}" font-size="13" text-anchor="end">locked in {n_funded} funded puzzles</text>']
+           f'<text x="{W-32}" y="80" fill="{INK2}" font-size="13" text-anchor="end">across {n_funded} open entries</text>']
     x = 32
     for sym in ("BTC", "ETH", "LTC", "AR", "SOL"):
         if sym in prices:
@@ -210,7 +210,7 @@ def main():
             prices = snapshot_prices()
             source = "snapshot"
     doc = json.load(open(INDEX, encoding="utf-8"))
-    funded = [p for p in doc["puzzles"] if p.get("status") in ("open", "watch")]
+    funded = [p for p in doc["puzzles"] if p.get("status") == "open"]
     valued = []
     for p in funded:
         v = usd_value(p["prize"], prices)
@@ -224,6 +224,8 @@ def main():
     others = (len(rest), sum(r[2] for r in rest)) if rest else None
     total = sum(r[2] for r in valued)
     when = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if source == "snapshot":
+        when = doc["price_snapshot"]["date"]
     svg = render(rows, others, total, len(funded), prices, when, source)
     Path(a.out).write_text(svg, encoding="utf-8")
     print(f"wrote {a.out}: {len(rows)} bars, total {fmt_usd(total)} at {source} prices ({when})")

@@ -39,8 +39,8 @@ Output must be outside this checkout. Candidate lists are JSON arrays of unique
 58-character ASCII strings, in the original order.
 
 ```sh
-python 2-mid-prizes/arweave-puzzle-12-400ar/tools/replay_readings.py --oracle-dir "$CHECKER_DIR" --page "$ORIGINAL_PAGE" --output "$PRIVATE_OUTPUT" --selftest
-python 2-mid-prizes/arweave-puzzle-12-400ar/tools/replay_readings.py --oracle-dir "$CHECKER_DIR" --page "$ORIGINAL_PAGE" --output "$PRIVATE_OUTPUT" --candidates "$PRIVATE_INPUT"
+python 4-solved/arweave-puzzle-12-400ar/tools/replay_readings.py --oracle-dir "$CHECKER_DIR" --page "$ORIGINAL_PAGE" --output "$PRIVATE_OUTPUT" --selftest
+python 4-solved/arweave-puzzle-12-400ar/tools/replay_readings.py --oracle-dir "$CHECKER_DIR" --page "$ORIGINAL_PAGE" --output "$PRIVATE_OUTPUT" --candidates "$PRIVATE_INPUT"
 ```
 
 The self-test covers the real solved sibling, wrong-target and mutated-answer rejection,

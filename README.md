@@ -1,32 +1,31 @@
 # open-crypto-puzzles
 
 Someone hides a crypto wallet inside a puzzle, publishes the address, and dares the internet
-to solve it and keep what is in it. These are real, still unsolved, and the coins are sitting
-on-chain right now.
+to solve it and keep what is in it. This catalog tracks open puzzles, watchlist entries, and documented payouts.
 
-## Still unsolved, sitting on-chain
+## Open prizes and watchlist
 
-![Bar chart of where the unsolved prize money sits, biggest prizes first, valued at live prices](assets/prize-map.svg)
+![Bar chart of open prizes, biggest first; watchlist entries are excluded](assets/prize-map.svg)
 
 *The chart is regenerated every day at live CoinGecko prices by a scheduled job; the balances are the ones recorded in each folder and re-checked with `tools/check_escrows.py`.*
 
 <!-- totals:start -->
-| Asset | Locked in unsolved puzzles | Approx. value |
-|---|---|---|
-| Bitcoin | 13.10 BTC | $825,000 |
-| Ethereum | 13.21 ETH | $25,000 |
-| Arweave | 1,900 AR | $3,400 |
-| Litecoin | 3.03 LTC | $200 |
-| Solana | 0.834 SOL | $63 |
-| Stablecoins | 0 USDT + 0 USDC | $0 |
-| **Total** | **across 32 funded puzzles** | **$854,000** |
+| Asset | Open | Watchlist |
+|---|---:|---:|
+| BTC | 5.3500 | 7.7473 |
+| ETH | 12.663 | 0.000 |
+| AR | 1,500.19 | 0.00 |
+| LTC | 3.026 | 0.000 |
+| SOL | 0.834 | 0.000 |
+| USDT | 0.00 | 0.00 |
+| USDC | 0.00 | 0.00 |
+| **Catalog entries** | **24** | **4** |
+| **Approx. USD** | **$363,799** | **$488,082** |
 
-Price snapshot 2026-08-16: BTC $63,000, ETH $1,880, AR $1.81, LTC $54, SOL $75.28. Balances were checked on the dates in each table; these are not historical balances at the price date. Prices and balances move; verify each escrow yourself.
+Price snapshot 2026-08-16: BTC $63,000, ETH $1,880, AR $1.81, LTC $54, SOL $75.28. USD totals sum the catalog estimates; entries without a USD estimate still count as entries. Watchlist values are not included in the open total. Funding dates vary by entry; these are not live balances.
 <!-- totals:end -->
 
-I am floflo777. I worked about 40 of these and solved a few (0.5 ETH and about 0.01 BTC).
-This is my research on the rest: for every puzzle, the address, the author's clues, what I
-tried, and where I got stuck. Pick one and keep going.
+This is AppleLamps' fork of [floflo777/open-crypto-puzzles](https://github.com/floflo777/open-crypto-puzzles). It preserves upstream research and adds separate puzzle entries and payout updates.
 
 ## How to read this repository
 
@@ -53,7 +52,7 @@ and two Arweave key-stretch engines. They ship as CUDA source plus Python host d
 self-tests; build them with `engines/build.sh` (nvcc), then point one at a puzzle's target.
 See [engines/README.md](engines/README.md).
 
-## Start here: eleven to look at first
+## Start here: ten to look at first
 
 If you do not know where to begin, these eleven are the clearest to pick up. The full list,
 grouped by prize, is in the tables below.
@@ -68,7 +67,6 @@ grouped by prize, is in the tables below.
 | [Aoi Nakamoto Quizchain](1-big-prizes/aoi-nakamoto-quizchain-0-854btc/) | 0.854 BTC | The key comes from a Wattpad chapter run through MD5. The rule is certified on a solved sibling block. |
 | [BLM collage seed](1-big-prizes/blm-brave-new-world-0-2btc/) | 0.2 BTC | A whole seed hidden inside one large collage image: runes, micro-text, a clock. |
 | [Arweave Puzzle #11](2-mid-prizes/arweave-puzzle-11-1eth/) | 1 ETH | A single grayscale sketch that encodes a raw 64-hex private key. |
-| [LogicBeach: Powerful Moss](2-mid-prizes/logicbeach-powerful-moss-0-54eth/) | 0.55 ETH | A 12-word seed spread across the 12 tracks of an album. The artist's two earlier hunts really paid out. |
 | [Smith, Lyle & Moore Hunt #2](2-mid-prizes/smith-lyle-moore-hunt-2-0-032btc/) | 0.032 BTC | A tree of password-locked web pages; each page you open hands you a fragment of the seed. |
 | [Path to Greatness: Treasure Hunt](2-mid-prizes/path-to-greatness-treasure-hunt-3ltc/) | 3.03 LTC | The author drew his own encryption on one of the clue images: four independent two-answer locks, each with an exact test, so a guess is settled in microseconds. |
 
@@ -95,9 +93,7 @@ grouped by prize, is in the tables below.
 | [Arweave Puzzle #11](2-mid-prizes/arweave-puzzle-11-1eth/) | 1 ETH | 1,880 | ethereum | image-stego, pixel-code, raw-private-key | insight | 2026-08-16 | open |
 | [Bountiful: the Fe compiler bug bounty](2-mid-prizes/fe-lang-bountiful-compiler-bounty-1eth/) | 1 ETH | 1,880 | ethereum | smart-contract, timelock | insight | 2026-08-17 | open |
 | [Arweave Puzzle #3](2-mid-prizes/arweave-puzzle-3-1000ar/) | 1,000.165838006237 AR | 1,810 | arweave | word-selection, text-cipher | insight | 2026-09-04 | open |
-| [LogicBeach: Powerful Moss](2-mid-prizes/logicbeach-powerful-moss-0-54eth/) | 0.55 ETH | 1,034 | base | image-stego, bip39-seed, word-selection, smart-contract | insight | 2026-08-16 | open |
 | [Arweave Puzzle #10](2-mid-prizes/arweave-puzzle-10-500ar/) | 500.02225493 AR | 905 | arweave | word-selection, text-cipher | insight | 2026-08-16 | open |
-| [Arweave Puzzle Weave #12](2-mid-prizes/arweave-puzzle-12-400ar/) | 400.00248121 AR | 724 | arweave | word-selection, geometry, text-cipher | insight | 2026-09-15 | open |
 | [Corey Phillips: Kitten Passphrase Puzzle](2-mid-prizes/corey-phillips-kitten-passphrase-1msats/) | 1,001,900 sats | 631 | bitcoin | bip39-seed, brainwallet | external-info | 2026-08-16 | open |
 | [RushWallet Contest #30](2-mid-prizes/rushwallet-contest-30-1msats/) | 1,000,000 sats | 630 | bitcoin | brainwallet, audio | external-info | 2026-08-16 | open |
 | [School of Bitcoin: 1 Million Sats In This Image](2-mid-prizes/school-of-bitcoin-1msats/) | 1,000,000 sats | 630 | bitcoin | bip39-seed, image-stego, password-pages | external-info | 2026-08-16 | open |
@@ -105,14 +101,12 @@ grouped by prize, is in the tables below.
 | [kTimesG: Phy Challenge](2-mid-prizes/ktimesg-phy-challenge-800ksats/) | 800,000 sats | 504 | bitcoin | raw-private-key, image-stego, pixel-code | insight | 2026-10-01 | open |
 | [Keir Finlow-Bates: Move Over Brokers Treasure Hunt](2-mid-prizes/keir-finlow-bates-blockchain-book-600ksats/) | 600,000 sats | 378 | bitcoin | book, brainwallet, text-cipher | human-action | 2026-09-01 | open |
 | [Q's donated BIP38 paper wallet](2-mid-prizes/q-bip38-paper-wallet/) | 0.005297 BTC | 334 | bitcoin | bip38 | uneconomic | 2026-10-01 | watch |
-| [Zden Level HALV](2-mid-prizes/zden-haluska-halv-312ksats/) | 312,500 sats | 197 | bitcoin | geometry, raw-private-key | external-info | 2026-08-16 | open |
 | [Path to Greatness: Treasure Hunt](2-mid-prizes/path-to-greatness-treasure-hunt-3ltc/) | 3.02608794 LTC | 163 | litecoin | raw-private-key, image-stego, audio, text-cipher | insight | 2026-10-01 | open |
 | [Pindar Van Arman: cryptoArtGAN Act 1 Puzzle](2-mid-prizes/pindar-van-arman-cryptoartgan-nft/) | 1 NFT |  | ethereum | bip39-seed, word-selection | insight | 2026-08-16 | open |
 
 ## Small prizes (< $100)
 | Puzzle | Prize | USD | Chain | Type | What remains | Escrow checked | Status |
 |---|---|---|---|---|---|---|---|
-| [Genesis Block Wallet Puzzle](3-small-prizes/genesis-block-wallet-puzzle-142ksats/) | 168,779 sats | 106 | bitcoin | multisig, raw-private-key | insight | 2026-09-12 | open |
 | [Crypto Puzzles 2018: Puzzle #2](3-small-prizes/crypto-puzzles-2018-puzzle-2-0-05eth/) | 0.05 ETH | 94 | ethereum | raw-private-key, image-stego, video-series | external-info | 2026-08-16 | open |
 | [Solana Puzzles #4](3-small-prizes/solana-puzzles-4/) | 0.834 SOL | 63 | solana | bip39-seed, image-stego, word-selection | insight | 2026-10-01 | open |
 | [Exitonly Bitcoin Challenge 14](3-small-prizes/exitonly-challenge-14-30ksats/) | 30,000 sats | 18.90 | bitcoin | bip39-seed, word-selection | uneconomic | 2026-08-16 | open |
@@ -120,12 +114,16 @@ grouped by prize, is in the tables below.
 ## Solved and cashed
 | Puzzle | Cashed | Payout tx | Date | Series lesson |
 |---|---|---|---|---|
+| [LogicBeach: Powerful Moss](4-solved/logicbeach-powerful-moss-0-54eth/) | 0.55 ETH | [0xae42fac96356a739ac387779d66d2386aad1cf868066ab58c7e23f661539f98f](https://basescan.org/tx/0xae42fac96356a739ac387779d66d2386aad1cf868066ab58c7e23f661539f98f) | 2026-10-05 | The prize was claimed by the designated winner wallet; the solution method is not public. |
+| [Arweave Puzzle Weave #12](4-solved/arweave-puzzle-12-400ar/) | 398.75 AR | [gx0Ws1TPZhmgTRk6j6UjMuaHiX4vYvfoqjzzW6Os7wo](https://viewblock.io/arweave/tx/gx0Ws1TPZhmgTRk6j6UjMuaHiX4vYvfoqjzzW6Os7wo) | 2026-10-04 | The escrow was swept; the solution method is not public. |
 | [Wonderabbit: Prometheus](4-solved/wonderabbit-prometheus-1msats/) | 1030810 sats | [2f5f60f69779e32c87829203d000ebfe5fbf6dd82707a560d7f252d3b462365c](https://mempool.space/tx/2f5f60f69779e32c87829203d000ebfe5fbf6dd82707a560d7f252d3b462365c) | 2026-09-28 | the encoding rules are fully published by the author, but the companion puzzle programme that turns those rules into an actual 12-word phrase has never appeared online; nothing is computable until it is obtained |
+| [CaesarCoder: Genesis Block Wallet Puzzle](4-solved/caesarcoder-genesis-block-wallet-puzzle-947ksats/) | 935266 sats | [1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b](https://mempool.space/tx/1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b) | 2026-10-17 | The payer swept the prize; the upstream solution record was contributed by Schum-io (PR #44). This is the same puzzle as the former Genesis Block Wallet entry. |
 | [Zden Cryptopuzzle LVL.5](4-solved/zden-haluska-lvl5-555ksats/) | 551745 sats | [e2544433184d0fe4157ca10a8e1ce753bb52a7b0bbcf833740d7448ed25e8e8e](https://mempool.space/tx/e2544433184d0fe4157ca10a8e1ce753bb52a7b0bbcf833740d7448ed25e8e8e) | 2026-09-22 | the rectangle geometry is certified byte-perfect and the hint formula is read at the pixel level; over 545 million candidate keys across 3,200-plus readings have produced zero matches; the blocker is the exact meaning of 3 undefined terms in the author's own hint, not computation |
 | [FTPK Season 2: Never-Ending](4-solved/ftpk-season-2-300usdt/) | 310.37 USDT | [0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971](https://etherscan.io/tx/0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971) | 2026-09-10 | solved by a reader after publication, not by me |
 | [Andy Bauch: New Money, COG](4-solved/andy-bauch-new-money-cog-428ksats/) | 427072 sats | [230bba19d8e60803f36cb88f428c20dcc88fb431e0f611ddb05d3432fa8c5947](https://mempool.space/tx/230bba19d8e60803f36cb88f428c20dcc88fb431e0f611ddb05d3432fa8c5947) | 2026-09-25 | the general encoding method is understood and 2 of its known variants are ruled out for COG with witnessed negatives; the blocker is image fidelity (whether individual brick seams are visible), and the physical piece is held by a private collector who bought it in 2018, not the artist |
 | [VeteranHODL: Hunting Time](4-solved/veteranhodl-hunting-time-420ksats/) | 420000 sats | [d3783a1cde2c491a6edfbead81aeebda90257c8c25b4b0c9b2bac89bc5cd607a](https://mempool.space/tx/d3783a1cde2c491a6edfbead81aeebda90257c8c25b4b0c9b2bac89bc5cd607a) | 2026-08-18 | solved by a reader after publication, not by me |
 | [Keysa: Crack the Seed Game](4-solved/keysa-crack-the-seed-369ksats/) | 369150 sats | [d072de42a72e5dd75f5eb4776f32eb26727ce37c5f7d54ee94c74347ed4eb2d7](https://mempool.space/tx/d072de42a72e5dd75f5eb4776f32eb26727ce37c5f7d54ee94c74347ed4eb2d7) | 2026-09-08 | swept on 2026-09-08 (block 966,260, 369,150 sats to bc1q82gz5dnpxnqmvzrkusm8yc0nt4dcqp8gd3y59j); the author confirmed the crack on X on 2026-09-10 without naming the solver; neither the 12 words nor the selection rule has been published; the negatives ledger stays as a record of what the selection rule is not |
+| [Zden Level HALV](4-solved/zden-haluska-halv-312ksats/) | 311600 sats | [b7fe480c68c1e600355393bc8005e01526340e2db3218aabe82a9439ead34439](https://mempool.space/tx/b7fe480c68c1e600355393bc8005e01526340e2db3218aabe82a9439ead34439) | 2026-11-19 | The published solution is credited to its author and Will Adcox in the upstream record. |
 | [FTPK Season 4: Something in Common](4-solved/ftpk-season-4-166usdc/) | 181 USDC | [0x4c10674a4856cbba9b66543cc027a77e6b3a1ba458085f8fe680d588ffdd8f37](https://etherscan.io/tx/0x4c10674a4856cbba9b66543cc027a77e6b3a1ba458085f8fe680d588ffdd8f37) | 2026-08-20 | solved by a reader after publication, not by me |
 | [bc1q21 Time-Lock Challenge, Level 5](4-solved/bc1q21-timelock-challenge-l5-100ksats/) | 99604 sats | [73baf40f668fb221b6b9c934f199a51f7e0ab1f1bb585e07c18a7b3e88dfd7ed](https://mempool.space/tx/73baf40f668fb221b6b9c934f199a51f7e0ab1f1bb585e07c18a7b3e88dfd7ed) | 2026-07-24 | solved; the claim transaction confirms the answer |
 | [Bitcoin Movie Enigma](4-solved/bitcoin-movie-enigma-100ksats/) | 99766 sats | [bd3b088164ae32458b97b917af8fab14056461c5e954499f7bd4cf3a67d6c5f4](https://mempool.space/tx/bd3b088164ae32458b97b917af8fab14056461c5e954499f7bd4cf3a67d6c5f4) | 2026-09-07 | solved by a reader (rabbidbird) after publication, not by me; the winning 24-word phrase fails the BIP39 checksum, so every checksum-filtered sweep, mine included, had discarded it |
@@ -138,8 +136,8 @@ Puzzles that turned out swept, unfunded, custodial, or fake are kept off the lis
 
 ## Series
 
-- Arweave puzzles: #3, #10, #11, #12 open; #8 solved by others is the oracle calibration.
-- Zden (crypto.haluska.sk): HALV open; LVL5 swept on 2026-09-22 and moved to solved; earlier levels solved by others.
+- Arweave puzzles: #3, #10 and #11 are open; [#12 was paid out](4-solved/arweave-puzzle-12-400ar/). #8 is the oracle calibration.
+- Zden (crypto.haluska.sk): [HALV](4-solved/zden-haluska-halv-312ksats/) and LVL5 were paid out; earlier levels were solved by others.
 - FTPK: seasons 2 and 4 solved by readers after publication; seasons 1 and 3 finished and still playable, used to learn the author's grammar.
 - Finlow-Bates "Blockchain book": 12 lots, 3 open, 4 solved by me, 5 by others.
 - Aoi Nakamoto Quizchain: Real Big Block and Block 76 open; Block 77 Stage One reproduced.

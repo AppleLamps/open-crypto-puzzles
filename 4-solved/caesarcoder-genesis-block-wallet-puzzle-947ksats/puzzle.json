@@ -1,15 +1,18 @@
 {
   "schema_version": 1,
-  "slug": "genesis-block-wallet-puzzle-142ksats",
-  "title": "Genesis Block Wallet Puzzle",
-  "tier": "small",
-  "status": "open",
+  "slug": "caesarcoder-genesis-block-wallet-puzzle-947ksats",
+  "title": "CaesarCoder: Genesis Block Wallet Puzzle",
+  "tier": "solved",
+  "status": "solved",
   "dead_end_reason": null,
   "series": null,
   "author": {
-    "name": "anonymous (on-chain only, OP_RETURN messages to the escrow)",
-    "handles": [],
-    "url": "https://mempool.space/address/bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj"
+    "name": "CaesarCoder (anonymous until a PGP signed OP_RETURN on 2026-10-17)",
+    "handles": [
+      "github:caesrcd",
+      "pgp:E2A0BF0D72D74483064D4FF9304952407A6E5C38"
+    ],
+    "url": "https://github.com/caesrcd"
   },
   "published": {
     "date": "2026-08-22",
@@ -17,11 +20,11 @@
   },
   "chain": "bitcoin",
   "prize": {
-    "amount": 168779,
+    "amount": 947620,
     "asset": "sats",
-    "usd_estimate": 106,
+    "usd_estimate": 597,
     "usd_snapshot": "2026-08-16",
-    "note": "24 P2WSH outputs to one witness script; the jackpot grows because the author relays every paid question into the escrow (125,779 sats on 2026-08-24, 142,779 on 2026-08-29, 168,779 on 2026-09-12)"
+    "note": "the jackpot started at 25,000 sats and grew because the author relayed every paid question into the escrow; 947,620 sats in 120 outputs when it was swept on 2026-10-17"
   },
   "addresses": [
     {
@@ -30,9 +33,9 @@
       "role": "escrow",
       "label": "main (P2WSH, witness program 4dae67a9872f1402109f9670276afc2c0758f895aafddcd089795771b7964833)",
       "explorer": "https://mempool.space/address/bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj",
-      "expected": "168779 sats in 24 outputs, growing",
-      "verified_on": "2026-09-12",
-      "verified_state": "funded-unspent"
+      "expected": "0 sats (947,620 sats until 2026-10-17)",
+      "verified_on": "2026-10-17",
+      "verified_state": "swept"
     }
   ],
   "puzzle_type": [
@@ -46,8 +49,8 @@
     "oracle_certified": true,
     "certified_against": "the BIP-173 P2WSH test vector, and a real 2-of-2 P2WSH spent in block 963629 (tx 47ded3504e855ce418e46eeca4694b55a623d1e23a8e3c83292abbcf9cee9f7a, input 0) whose revealed keys rebuild the script and hash to the spent address; private key 1 to the generator point; negative control against the escrow"
   },
-  "difficulty_left": "insight",
-  "difficulty_note": "the lock is fully characterized (2-of-2 P2WSH, exact offline oracle) and the corpus is 285 public bytes; passes 1 and 2 (2026-08-29) exhausted the mechanical readings of the August hints (611,008 keys, 5.7e11 ordered pairs, 0 match with witnesses); the author's answers of 2026-09-10 and 2026-09-11, bought by a reader with the questions drafted here, name the root: a 12-word BIP39 mnemonic with entropy taken from the genesis block, a passphrase, and a genesis value as the BIP48 account; pass 3 (2026-09-12, 1.57 million keys, 2.46e12 pairs, witnesses re-found) shows the passphrase is none of 53 obvious readings of the block; it is the one thing the author has not described",
+  "difficulty_left": "none",
+  "difficulty_note": "The payer swept the prize; the upstream solution record was contributed by Schum-io (PR #44). This is the same puzzle as the former Genesis Block Wallet entry.",
   "tested_total": {
     "candidates": 573973795610,
     "families": 8,
@@ -91,7 +94,18 @@
       "status": "killed"
     }
   ],
-  "solutions": [],
+  "solutions": [
+    {
+      "lot": "main",
+      "date": "2026-10-17",
+      "payout_txid": "1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b",
+      "payout_amount": "935266 sats",
+      "payout_to": "bc1qdu8mh9qjtjhy89mvhmcgf66ul6ld92rdr6qzad",
+      "explorer": "https://mempool.space/tx/1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b",
+      "answer": "The payer swept the prize; the upstream solution record was contributed by Schum-io (PR #44). This is the same puzzle as the former Genesis Block Wallet entry.",
+      "key_material_disclosed": false
+    }
+  ],
   "artifacts": [],
   "sources": [
     {
@@ -129,8 +143,20 @@
       "url": "https://www.blockmedia.co.kr/archives/1131026",
       "date": "2026-08-23",
       "archived": null
+    },
+    {
+      "title": "Sweep transaction",
+      "url": "https://mempool.space/tx/1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b",
+      "date": "2026-10-17",
+      "archived": null
+    },
+    {
+      "title": "Author PGP signed message",
+      "url": "https://mempool.space/tx/473a314bcb3f5abc8dc4500e8d0ab80525ff65a846d55406c1e1e10fa8c8e46c",
+      "date": "2026-10-17",
+      "archived": null
     }
   ],
   "third_party_material": "none: the genesis block and the author's OP_RETURN messages are public chain data; press articles are linked, not reproduced",
-  "last_updated": "2026-09-12"
+  "last_updated": "2026-10-18"
 }

@@ -1,4 +1,6 @@
-# Arweave Puzzle Weave #12 (400.00248121 AR, [OPEN])
+# Arweave Puzzle Weave #12 (400.002 AR, [SOLVED])
+
+**Solved and paid.** Earlier research below is retained as a pre-payout record.
 
 Tiamat (@ArweaveP) published this puzzle on the Arweave permaweb on 2020-04-29 and
 announced it on Twitter on 2020-05-05: a single jigsaw image with 4 pieces (a row of
@@ -21,12 +23,12 @@ matches.
 | Prize | 400.00248121 AR (about $724 at AR = $1.81, 2026-08-16) |
 | Chain | arweave |
 | Escrow | `XRGEfkMbCMHeTY9mZI9Lh6hf8EmA8RstmBFUjDm40fg` ([explorer](https://viewblock.io/arweave/address/XRGEfkMbCMHeTY9mZI9Lh6hf8EmA8RstmBFUjDm40fg)) |
-| Last on-chain check | 2026-09-15: funded and unspent, 400.00248121 AR, 0 outgoing transactions ever |
-| Status | OPEN |
+| Last on-chain check | 2026-10-18 (upstream): swept on 2026-10-04 |
+| Status | SOLVED |
 | Puzzle type | word-selection, geometry, text-cipher |
 | Target format | one 58-character case-sensitive answer, 4 sub-answers concatenated with no separator, SHA-512 x11513, AES-decrypt to an Arweave JWK keyfile |
 | Certified oracle | yes: `tools/oracle.py --selftest` (certified against solved sibling Arweave Puzzle Weave #8) |
-| What remains | piece 2's exact string; every source-material pairing that closes the 58-character budget is now a negative |
+| What remains | Nothing; payout recorded below. |
 | Series | Arweave Puzzles (this folder covers puzzle #12 only) |
 
 ## The puzzle as published
@@ -127,6 +129,8 @@ contributed and are not reproducible from a checkout yet.
 
 ## Open leads, ranked
 
+These are historical leads, not an active prize.
+
 Ranked list in [analysis/leads.md](analysis/leads.md). Short version:
 
 1. **Piece 2 as a non-name encoding** (hours). Every source-material pairing that closes
@@ -137,6 +141,13 @@ Ranked list in [analysis/leads.md](analysis/leads.md). Short version:
 2. **A leftover piece-1 encoding of length 4 or 6** (hours, weakly). Those force 42- and
    40-character piece-2 strings. An Ethereum address is 42 characters, but the drawn
    date's funding round was not an on-chain transfer.
+
+## Solution
+
+The escrow was swept; the solution method is not public.
+
+- Payout: [398.75 AR on 2026-10-04](https://viewblock.io/arweave/tx/gx0Ws1TPZhmgTRk6j6UjMuaHiX4vYvfoqjzzW6Os7wo).
+- Source: [upstream solved record](https://github.com/floflo777/open-crypto-puzzles/tree/7de768108516846ff6f694737c325b8744e77377/4-solved/arweave-puzzle-12-400ar).
 
 ## Files in this folder
 

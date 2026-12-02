@@ -6,8 +6,7 @@ Purpose:
     Walk every <tier>/<slug>/puzzle.json plus archive/dead-ends/rows.json, concatenate them into
     the root puzzles.json, and rewrite the generated table blocks (between
     <!-- generated:start --> and <!-- generated:end -->) in the root README.md and in each
-    tier's README.md. Also fills in the "Snapshot: <N> puzzles, <M> still funded, about $<USD>
-    at stake" line in the root README.md.
+    tier's README.md. Also updates the open/watch totals on the front page.
 
 Usage (run from the repository root):
     python3 tools/build_index.py            # write puzzles.json and rewrite generated blocks
@@ -26,9 +25,8 @@ Output:
 import argparse
 import json
 import os
-import re
 import sys
-from datetime import date
+from decimal import Decimal
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -99,6 +97,7 @@ def build_index_doc(puzzles):
         "generated_on": PRICE_SNAPSHOT["date"],
         "price_snapshot": PRICE_SNAPSHOT,
         "counts": build_counts(puzzles),
+        "totals_by_status": build_status_totals(puzzles),
         "puzzles": puzzles,
     }
 
@@ -194,48 +193,59 @@ def build_table(puzzles, tier, header, row_fn, empty_note, tier_relative=False):
     return "\n".join(lines)
 
 
+def build_status_totals(puzzles):
+    assets = ("BTC", "ETH", "AR", "LTC", "SOL", "USDT", "USDC")
+    totals = {
+        status: {"entries": 0, "amounts": dict.fromkeys(assets, Decimal(0)),
+                 "usd_estimate": Decimal(0)}
+        for status in ("open", "watch")
+    }
+    for puzzle in puzzles:
+        status = puzzle.get("status")
+        if status not in totals:
+            continue
+        group = totals[status]
+        group["entries"] += 1
+        prize = puzzle.get("prize", {})
+        asset, amount = prize.get("asset"), prize.get("amount")
+        if isinstance(amount, (int, float)):
+            value = Decimal(str(amount))
+            if asset == "sats":
+                asset, value = "BTC", value / 100_000_000
+            if asset in group["amounts"]:
+                group["amounts"][asset] += value
+        usd = prize.get("usd_estimate")
+        if isinstance(usd, (int, float)):
+            group["usd_estimate"] += Decimal(str(usd))
+    for group in totals.values():
+        group["amounts"] = {asset: float(value) for asset, value in group["amounts"].items()}
+        group["usd_estimate"] = float(group["usd_estimate"])
+    return totals
+
+
 def build_totals_block(puzzles):
-    funded = [p for p in puzzles if p.get("status") in ("open", "watch")]
-    btc = eth = ar = ltc = sol = usdt = usdc = 0.0
-    usd = 0.0
-    for p in funded:
-        pr = p.get("prize", {})
-        amt = pr.get("amount") or 0
-        a = pr.get("asset")
-        if a == "BTC": btc += amt
-        elif a == "sats": btc += amt / 1e8
-        elif a == "ETH": eth += amt
-        elif a == "AR": ar += amt
-        elif a == "LTC": ltc += amt
-        elif a == "SOL": sol += amt
-        elif a == "USDT": usdt += amt
-        elif a == "USDC": usdc += amt
-        u = pr.get("usd_estimate")
-        if isinstance(u, (int, float)): usd += u
-
-    def rnd(v):
-        if v >= 10000: return f"${round(v, -3):,.0f}"
-        return f"${round(v, -2):,.0f}"
-
-    def usd_for(asset_amt, per):
-        return rnd(asset_amt * per)
-
-    p = PRICE_SNAPSHOT
+    totals = build_status_totals(puzzles)
+    opened, watched = totals["open"], totals["watch"]
     rows = [
-        "| Asset | Locked in unsolved puzzles | Approx. value |",
-        "|---|---|---|",
-        f"| Bitcoin | {btc:,.2f} BTC | {usd_for(btc, p['BTC'])} |",
-        f"| Ethereum | {eth:,.2f} ETH | {usd_for(eth, p['ETH'])} |",
-        f"| Arweave | {ar:,.0f} AR | {usd_for(ar, p['AR'])} |",
-        f"| Litecoin | {ltc:,.2f} LTC | {usd_for(ltc, p['LTC'])} |",
-        f"| Solana | {sol:,.3f} SOL | ${sol * p['SOL']:,.0f} |",
-        f"| Stablecoins | {usdt:,.0f} USDT + {usdc:,.0f} USDC | {rnd(usdt + usdc)} |",
-        f"| **Total** | **across {len(funded)} funded puzzles** | **{rnd(usd)}** |",
+        "| Asset | Open | Watchlist |",
+        "|---|---:|---:|",
     ]
-    note = (f"\n\nPrice snapshot {p['date']}: BTC ${p['BTC']:,}, ETH ${p['ETH']:,}, AR ${p['AR']}, "
-            f"LTC ${p['LTC']}, SOL ${p['SOL']:.2f}. Balances were checked on the dates in each table; "
-            "these are not historical balances at the price date. Prices and balances move; verify each escrow yourself.")
-    return "\n".join(rows) + note
+    for asset, digits in (("BTC", 4), ("ETH", 3), ("AR", 2), ("LTC", 3),
+                          ("SOL", 3), ("USDT", 2), ("USDC", 2)):
+        open_amount, watch_amount = (g["amounts"][asset] for g in (opened, watched))
+        rows.append(f"| {asset} | {open_amount:,.{digits}f} | {watch_amount:,.{digits}f} |")
+    rows += [
+        f"| **Catalog entries** | **{opened['entries']}** | **{watched['entries']}** |",
+        f"| **Approx. USD** | **${opened['usd_estimate']:,.0f}** | **${watched['usd_estimate']:,.0f}** |",
+    ]
+    p = PRICE_SNAPSHOT
+    note = (
+        f"Price snapshot {p['date']}: BTC ${p['BTC']:,}, ETH ${p['ETH']:,}, AR ${p['AR']}, "
+        f"LTC ${p['LTC']}, SOL ${p['SOL']:.2f}. USD totals sum the catalog estimates; "
+        "entries without a USD estimate still count as entries. Watchlist values are not included "
+        "in the open total. Funding dates vary by entry; these are not live balances."
+    )
+    return "\n".join(rows) + "\n\n" + note
 
 
 def build_root_block(puzzles):
@@ -280,39 +290,12 @@ def replace_generated_block(text, new_block):
     return f"{before}\n{new_block}\n{after}"
 
 
-def compute_snapshot_numbers(puzzles):
-    n_total = len(puzzles)
-    funded = [p for p in puzzles if p.get("status") in ("open", "watch")]
-    m_funded = len(funded)
-    usd_total = 0
-    for p in funded:
-        usd = p.get("prize", {}).get("usd_estimate")
-        if isinstance(usd, (int, float)):
-            usd_total += usd
-    return n_total, m_funded, usd_total
-
-
-def replace_snapshot_line(text, n_total, m_funded, usd_total):
-    new_line = (
-        f"Snapshot: {n_total} puzzles, {m_funded} still funded, about ${usd_total:,.0f} at stake "
-        f"(BTC ${PRICE_SNAPSHOT['BTC']:,}, ETH ${PRICE_SNAPSHOT['ETH']:,}, "
-        f"AR ${PRICE_SNAPSHOT['AR']} on {PRICE_SNAPSHOT['date']}). Last escrow checks: see each table."
-    )
-    # The paragraph may wrap across more than one source line; replace through to the
-    # next blank line (or end of file) so no orphan continuation line is left behind.
-    pattern = re.compile(r"^Snapshot:.*?(?=\n\n|\Z)", re.MULTILINE | re.DOTALL)
-    if not pattern.search(text):
-        return text  # front page manages its own totals; nothing to replace
-    return pattern.sub(lambda _m: new_line, text, count=1)
-
-
-def process_readme(path, new_block, check, changed_files, is_root=False, snapshot_args=None):
+def process_readme(path, new_block, check, changed_files, totals_block=None):
     with open(path, encoding="utf-8") as f:
         original = f.read()
     updated = replace_generated_block(original, new_block)
-    if is_root:
-        updated = replace_snapshot_line(updated, *snapshot_args[:3])
-        updated = replace_named_block(updated, TOTALS_START, TOTALS_END, snapshot_args[3])
+    if totals_block is not None:
+        updated = replace_named_block(updated, TOTALS_START, TOTALS_END, totals_block)
     if updated != original:
         changed_files.append(path)
         if not check:
@@ -344,8 +327,7 @@ def main():
 
     root_readme = os.path.join(REPO_ROOT, "README.md")
     root_block = build_root_block(puzzles)
-    snapshot_numbers = compute_snapshot_numbers(puzzles) + (build_totals_block(puzzles),)
-    process_readme(root_readme, root_block, args.check, changed_files, is_root=True, snapshot_args=snapshot_numbers)
+    process_readme(root_readme, root_block, args.check, changed_files, totals_block=build_totals_block(puzzles))
 
     for folder_prefix, tier in TIERS:
         tier_readme = os.path.join(REPO_ROOT, folder_prefix, "README.md")

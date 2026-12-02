@@ -11,10 +11,38 @@
   },
   "counts": {
     "big": 8,
-    "mid": 20,
-    "small": 4,
-    "solved": 11,
+    "mid": 17,
+    "small": 3,
+    "solved": 15,
     "dead-end": 11
+  },
+  "totals_by_status": {
+    "open": {
+      "entries": 24,
+      "amounts": {
+        "BTC": 5.35000157,
+        "ETH": 12.662547554256944,
+        "AR": 1500.188092936237,
+        "LTC": 3.02608794,
+        "SOL": 0.834,
+        "USDT": 0.0,
+        "USDC": 0.0
+      },
+      "usd_estimate": 363798.9
+    },
+    "watch": {
+      "entries": 4,
+      "amounts": {
+        "BTC": 7.74732101,
+        "ETH": 0.0,
+        "AR": 0.0,
+        "LTC": 0.0,
+        "SOL": 0.0,
+        "USDT": 0.0,
+        "USDC": 0.0
+      },
+      "usd_estimate": 488082.0
+    }
   },
   "puzzles": [
     {
@@ -1473,129 +1501,6 @@
     },
     {
       "schema_version": 1,
-      "slug": "arweave-puzzle-12-400ar",
-      "title": "Arweave Puzzle Weave #12",
-      "tier": "mid",
-      "status": "open",
-      "dead_end_reason": null,
-      "series": "arweave-puzzles",
-      "author": {
-        "name": "Tiamat",
-        "handles": [
-          "twitter:@ArweaveP"
-        ],
-        "url": "https://twitter.com/arweavep"
-      },
-      "published": {
-        "date": "2020-05-05",
-        "url": "https://twitter.com/arweavep/status/1257613928185675776"
-      },
-      "chain": "arweave",
-      "prize": {
-        "amount": 400.00248121,
-        "asset": "AR",
-        "usd_estimate": 724,
-        "usd_snapshot": "2026-08-16",
-        "note": "the small amount above 400 AR is unsolicited dust received after the 2020-04-14 funding, not a partial withdrawal"
-      },
-      "addresses": [
-        {
-          "address": "XRGEfkMbCMHeTY9mZI9Lh6hf8EmA8RstmBFUjDm40fg",
-          "chain": "arweave",
-          "role": "escrow",
-          "label": "main",
-          "explorer": "https://viewblock.io/arweave/address/XRGEfkMbCMHeTY9mZI9Lh6hf8EmA8RstmBFUjDm40fg",
-          "expected": "400.00248121 AR",
-          "verified_on": "2026-09-15",
-          "verified_state": "funded-unspent"
-        }
-      ],
-      "puzzle_type": [
-        "word-selection",
-        "geometry",
-        "text-cipher"
-      ],
-      "target_format": "one 58-character answer, case-sensitive, the concatenation of 4 jigsaw sub-answers with no separator, SHA-512 applied 11,513 times, CryptoJS AES-OpenSSL decrypt (non-standard 1024-bit key, 38-round Rijndael), plaintext must contain the literal \"kty\":\"RSA\"",
-      "derivation": {
-        "summary": "read each of the 4 jigsaw pieces (flags, a whale and a date, shapes with digit strings, hatched letters) into its own sub-answer, concatenate with no separator into an exact 58-character case-sensitive string, stretch with SHA-512 x11513, use the result as an EvpKDF/AES-OpenSSL password to decrypt the page's ciphertext into an Arweave RSA wallet keyfile",
-        "oracle": "tools/oracle.py",
-        "oracle_certified": true,
-        "certified_against": "solved sibling Arweave Puzzle Weave #8 (answer RasputinWilhelmAlekhine), reproduced byte-for-byte against the puzzle's own decrypt routine"
-      },
-      "difficulty_left": "insight",
-      "difficulty_note": "mechanism and oracle fully certified; piece 3 is solved with certainty; every source-material pairing that closes the 58-character budget is a negative, including AndreessenHorowitz and 35 other 18-character piece-2 strings; the open gap is a non-name encoding of piece 2, or a misread of one of the 'certain' pieces",
-      "tested_total": {
-        "candidates": 3148564,
-        "families": 21,
-        "certified": true
-      },
-      "leads": [
-        {
-          "rank": 1,
-          "title": "piece 2 as a non-name encoding (symbol, number, acronym) now that every source-material 18-character name pairing is dead",
-          "cost": "hours",
-          "status": "open"
-        },
-        {
-          "rank": 2,
-          "title": "leftover piece-1 encodings of length 4 or 6, which force 42- and 40-character piece-2 strings; an ETH address is 42 characters but the drawn date was not an on-chain transfer",
-          "cost": "hours",
-          "status": "open"
-        }
-      ],
-      "solutions": [],
-      "artifacts": [
-        {
-          "path": "clues/puzzle-image.jpg",
-          "sha256": "f299e805bd2f453328457ccd8ce40f199f0cd4d5caa30c67fd21e0fcfcc4d722",
-          "source": "https://arweave.net/gymumAAsxGlzqPL5HzoEB8Xryu61o174j7vHwx21Qoo",
-          "archived": null
-        }
-      ],
-      "sources": [
-        {
-          "title": "\"Puzzle 12 is here\"",
-          "url": "https://twitter.com/arweavep/status/1257613928185675776",
-          "date": "2020-05-05",
-          "archived": null
-        },
-        {
-          "title": "Live puzzle page",
-          "url": "https://arweave.net/gymumAAsxGlzqPL5HzoEB8Xryu61o174j7vHwx21Qoo",
-          "date": "2020-04-29",
-          "archived": null
-        },
-        {
-          "title": "\"58 chars CS\"",
-          "url": "https://twitter.com/arweavep/status/1264211142714499072",
-          "date": "2020-05-23",
-          "archived": null
-        },
-        {
-          "title": "\"1,2,4,8 = solved / 3,5,7,9 = not solved yet\"",
-          "url": "https://twitter.com/arweavep/status/1250036746802298885",
-          "date": "2020-04-14",
-          "archived": null
-        },
-        {
-          "title": "HomelessPhD/AR_Puzzles community repository, PZL12 entry",
-          "url": "https://github.com/HomelessPhD/AR_Puzzles/tree/main/PZL12",
-          "date": "2026-08-16",
-          "archived": null
-        },
-        {
-          "title": "Escrow wallet, viewblock.io",
-          "url": "https://viewblock.io/arweave/address/XRGEfkMbCMHeTY9mZI9Lh6hf8EmA8RstmBFUjDm40fg",
-          "date": "2026-08-16",
-          "archived": null
-        }
-      ],
-      "third_party_material": "the jigsaw image is the author's own puzzle material, published on the Arweave permaweb page; no book, audio, or video material",
-      "last_updated": "2026-09-15",
-      "folder": "2-mid-prizes/arweave-puzzle-12-400ar"
-    },
-    {
-      "schema_version": 1,
       "slug": "arweave-puzzle-3-1000ar",
       "title": "Arweave Puzzle #3",
       "tier": "mid",
@@ -2633,132 +2538,6 @@
     },
     {
       "schema_version": 1,
-      "slug": "logicbeach-powerful-moss-0-54eth",
-      "title": "LogicBeach: Powerful Moss",
-      "tier": "mid",
-      "status": "open",
-      "dead_end_reason": null,
-      "series": null,
-      "author": {
-        "name": "LogicBeach",
-        "handles": [
-          "x:@Logic_Beach",
-          "instagram:null_atomo",
-          "ens:logicbeach.eth"
-        ],
-        "url": "https://logicbeach.xyz/powerfulmoss"
-      },
-      "published": {
-        "date": "2025-01-17",
-        "url": "https://logicbeach.xyz/powerfulmoss"
-      },
-      "chain": "base",
-      "prize": {
-        "amount": 0.55,
-        "asset": "ETH",
-        "usd_estimate": 1034,
-        "usd_snapshot": "2026-08-16",
-        "note": "the pot grows over time toward the contract's full balance; it was 0.54 ETH at the private research folder's prior check and 0.55 ETH on 2026-08-16, consistent with the contract's own time-based ramp, not a partial claim"
-      },
-      "addresses": [
-        {
-          "address": "0x831102C7eb86f9EC8f79dF891bDeA187D54344Dd",
-          "chain": "base",
-          "role": "escrow",
-          "label": "prize contract",
-          "explorer": "https://basescan.org/address/0x831102C7eb86f9EC8f79dF891bDeA187D54344Dd",
-          "expected": "0.25 ETH minimum, growing toward the full contract balance",
-          "verified_on": "2026-08-16",
-          "verified_state": "contract-holds-funds"
-        }
-      ],
-      "puzzle_type": [
-        "image-stego",
-        "bip39-seed",
-        "word-selection",
-        "smart-contract"
-      ],
-      "target_format": "BIP39 12 words (English), BIP44 m/44'/60'/0'/0/0, no passphrase, address must equal the winner wallet authorized to call withdraw()",
-      "derivation": {
-        "summary": "read 12 words in clock order off the POAP clock-and-wordlist image, derive the BIP44 m/44'/60'/0'/0/0 address (plus a small account/index neighbor sweep), and compare it to the winner wallet the prize contract's withdraw() function accepts",
-        "oracle": "tools/oracle.py",
-        "oracle_certified": true,
-        "certified_against": "the public BIP39 all-zero-entropy test vector and the artist's own prior solved 'Bifurcations' BIP84 vector"
-      },
-      "difficulty_left": "insight",
-      "difficulty_note": "the carrier (the POAP clock image, not the audio), the order (clock position), and the derivation path are all confirmed; 3 of 12 hours read with no ambiguity and over 3.3 million combinations of the rest have been tested negative; the blocker is a resolution limit on the only known copy of the image (a numeral spans about 2 text rows, so 9 of 12 hours carry about 3 candidate words each), not raw compute, so an unrecovered insight into the exact readout rule or a finer source is what remains",
-      "tested_total": {
-        "candidates": 3319137,
-        "families": 3,
-        "certified": true
-      },
-      "leads": [
-        {
-          "rank": 1,
-          "title": "re-run the grid enumeration at a wider row window, one doubtful hour at a time",
-          "cost": "hours",
-          "status": "open"
-        },
-        {
-          "rank": 2,
-          "title": "resample at the numeral's bottom pixel instead of its centroid",
-          "cost": "minutes",
-          "status": "open"
-        },
-        {
-          "rank": 3,
-          "title": "test the sunburst ray length as an alternative per-hour selector",
-          "cost": "hours",
-          "status": "open"
-        }
-      ],
-      "solutions": [],
-      "artifacts": [
-        {
-          "path": "clues/powerfulmoss-poap.png",
-          "sha256": "6742c3c85987e6509d8e9c4691c740dddc2b43d5c469eb47e5044da9a6ea985d",
-          "source": "https://assets.poap.xyz/b655b40f-722e-4d6f-9a74-5bea17c539a3.png",
-          "archived": null
-        }
-      ],
-      "sources": [
-        {
-          "title": "LogicBeach, Powerful Moss puzzle page",
-          "url": "https://logicbeach.xyz/powerfulmoss",
-          "date": "2025-01-17",
-          "archived": null
-        },
-        {
-          "title": "LogicBeach, launch-period tweet (8 people have discovered the POAP)",
-          "url": "https://x.com/Logic_Beach/status/1882824094854557885",
-          "date": "2025-01-24",
-          "archived": null
-        },
-        {
-          "title": "POAP drop, PowerfulMoss By LogicBeach.eth",
-          "url": "https://poap.gallery/drops/183468",
-          "date": "2026-08-16",
-          "archived": null
-        },
-        {
-          "title": "Bifurcations solve write-up (prior puzzle, method precedent only)",
-          "url": "https://elronvhubbard.medium.com/logic-beach-bifurcations-album-puzzle-write-up-1e1094d41038",
-          "date": "2026-08-16",
-          "archived": null
-        },
-        {
-          "title": "2021 ETH puzzle write-up (prior puzzle, method precedent only)",
-          "url": "https://l0gicbeach.medium.com/logicbeach-eth-album-puzzle-2021-57acaf1910db",
-          "date": "2026-08-16",
-          "archived": null
-        }
-      ],
-      "third_party_material": "the POAP artwork in clues/ is the author's own published puzzle material; the album audio, video, and stems are the artist's commercial work and are not included, only our own text findings about them; the 2 prior-puzzle write-ups are cited by URL for method precedent, not reproduced",
-      "last_updated": "2026-08-16",
-      "folder": "2-mid-prizes/logicbeach-powerful-moss-0-54eth"
-    },
-    {
-      "schema_version": 1,
       "slug": "path-to-greatness-treasure-hunt-3ltc",
       "title": "Path to Greatness: Treasure Hunt",
       "tier": "mid",
@@ -3773,104 +3552,6 @@
     },
     {
       "schema_version": 1,
-      "slug": "zden-haluska-halv-312ksats",
-      "title": "Zden Level HALV",
-      "tier": "mid",
-      "status": "open",
-      "dead_end_reason": null,
-      "series": "Zden's crypto.haluska.sk puzzle series",
-      "author": {
-        "name": "Zden (Zdenek Haluska)",
-        "handles": [
-          "x:@Zd3N"
-        ],
-        "url": "https://crypto.haluska.sk/"
-      },
-      "published": {
-        "date": "2024-04-20",
-        "url": "https://twitter.com/Zd3N/status/1781475361160663236"
-      },
-      "chain": "bitcoin",
-      "prize": {
-        "amount": 312500,
-        "asset": "sats",
-        "usd_estimate": 197,
-        "usd_snapshot": "2026-08-16",
-        "note": ""
-      },
-      "addresses": [
-        {
-          "address": "1crypto24HCr178iMcKd5iUi5D4rsg1nK",
-          "chain": "bitcoin",
-          "role": "escrow",
-          "label": "main",
-          "explorer": "https://mempool.space/address/1crypto24HCr178iMcKd5iUi5D4rsg1nK",
-          "expected": "312500 sats",
-          "verified_on": "2026-08-16",
-          "verified_state": "funded-unspent"
-        }
-      ],
-      "puzzle_type": [
-        "geometry",
-        "raw-private-key"
-      ],
-      "target_format": "256-bit private key as direct hex, P2PKH",
-      "derivation": {
-        "summary": "read the shape (circle or diamond) of each of 59 waveform lobes and any other channel needed, turn that reading into a 256-bit private key, derive P2PKH and compare to the escrow",
-        "oracle": "tools/oracle.py",
-        "oracle_certified": true,
-        "certified_against": "a standard public vector, private key 1 (the generator point); the puzzle's own waveform reading is not itself certified"
-      },
-      "difficulty_left": "external-info",
-      "difficulty_note": "the waveform geometry is stably measured across 3 independent passes; the measured information capacity of the image (about 118 bits) falls short of the 256 bits a private key needs, and no hint has been published for this specific puzzle, unlike every other long-open puzzle in the same series",
-      "tested_total": {
-        "candidates": 500000400,
-        "families": 5,
-        "certified": false
-      },
-      "leads": [
-        {
-          "rank": 1,
-          "title": "a hint published by the author (none exists yet for this puzzle)",
-          "cost": "needs a person",
-          "status": "open"
-        },
-        {
-          "rank": 2,
-          "title": "certify the oracle with a known-good vector",
-          "cost": "minutes, already done in this folder",
-          "status": "open"
-        }
-      ],
-      "solutions": [],
-      "artifacts": [
-        {
-          "path": "clues/cryptoHALV.png",
-          "sha256": "3a487ebaeb4801137f09159a2d533046936cd395f4e2f7d115ac554607790e95",
-          "source": "https://crypto.haluska.sk/",
-          "archived": null
-        }
-      ],
-      "sources": [
-        {
-          "title": "Zden, original announcement",
-          "url": "https://twitter.com/Zd3N/status/1781475361160663236",
-          "date": "2024-04-20",
-          "archived": null
-        },
-        {
-          "title": "Zden's puzzle site",
-          "url": "https://crypto.haluska.sk/",
-          "date": "2026-08-16",
-          "archived": null
-        }
-      ],
-      "third_party_material": "",
-      "last_updated": "2026-08-16",
-      "folder": "2-mid-prizes/zden-haluska-halv-312ksats"
-    },
-    {
-      "schema_version": 1,
       "slug": "crypto-puzzles-2018-puzzle-2-0-05eth",
       "title": "Crypto Puzzles 2018: Puzzle #2",
       "tier": "small",
@@ -4079,143 +3760,6 @@
       "third_party_material": "The challenge video, its frames, and its audio are not included, since they are the author's copyrighted YouTube content; the video is linked by ID only. The 7 published seed words and short quotes from the description and comments are the author's own public material, reproduced in clues/author-posts.md.",
       "last_updated": "2026-08-16",
       "folder": "3-small-prizes/exitonly-challenge-14-30ksats"
-    },
-    {
-      "schema_version": 1,
-      "slug": "genesis-block-wallet-puzzle-142ksats",
-      "title": "Genesis Block Wallet Puzzle",
-      "tier": "small",
-      "status": "open",
-      "dead_end_reason": null,
-      "series": null,
-      "author": {
-        "name": "anonymous (on-chain only, OP_RETURN messages to the escrow)",
-        "handles": [],
-        "url": "https://mempool.space/address/bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj"
-      },
-      "published": {
-        "date": "2026-08-22",
-        "url": "https://mempool.space/tx/b691de3657880d9a1eabd2783b1a9fa8c5313ced338495bf10e85727012d7a77"
-      },
-      "chain": "bitcoin",
-      "prize": {
-        "amount": 168779,
-        "asset": "sats",
-        "usd_estimate": 106,
-        "usd_snapshot": "2026-08-16",
-        "note": "24 P2WSH outputs to one witness script; the jackpot grows because the author relays every paid question into the escrow (125,779 sats on 2026-08-24, 142,779 on 2026-08-29, 168,779 on 2026-09-12)"
-      },
-      "addresses": [
-        {
-          "address": "bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj",
-          "chain": "bitcoin",
-          "role": "escrow",
-          "label": "main (P2WSH, witness program 4dae67a9872f1402109f9670276afc2c0758f895aafddcd089795771b7964833)",
-          "explorer": "https://mempool.space/address/bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj",
-          "expected": "168779 sats in 24 outputs, growing",
-          "verified_on": "2026-09-12",
-          "verified_state": "funded-unspent"
-        }
-      ],
-      "puzzle_type": [
-        "multisig",
-        "raw-private-key"
-      ],
-      "target_format": "P2WSH v0; witness script OP_2 <keyA> <keyB> OP_2 OP_CHECKMULTISIG; both keys derived from one genesis-block field (reported: the coinbase text) without hashing; the author's derivation rule names the BIP48 levels m/48'/0'/account'/script_type'",
-      "derivation": {
-        "summary": "derive two secp256k1 keys from one field of the genesis block (author's hints: the coinbase text readable in The Times, no hash, keys independent, a BIP48-shaped path with a genesis value as account), build the 2-of-2 witness script in either key order, sha256 it, and compare with the published 32-byte witness program",
-        "oracle": "tools/oracle.py",
-        "oracle_certified": true,
-        "certified_against": "the BIP-173 P2WSH test vector, and a real 2-of-2 P2WSH spent in block 963629 (tx 47ded3504e855ce418e46eeca4694b55a623d1e23a8e3c83292abbcf9cee9f7a, input 0) whose revealed keys rebuild the script and hash to the spent address; private key 1 to the generator point; negative control against the escrow"
-      },
-      "difficulty_left": "insight",
-      "difficulty_note": "the lock is fully characterized (2-of-2 P2WSH, exact offline oracle) and the corpus is 285 public bytes; passes 1 and 2 (2026-08-29) exhausted the mechanical readings of the August hints (611,008 keys, 5.7e11 ordered pairs, 0 match with witnesses); the author's answers of 2026-09-10 and 2026-09-11, bought by a reader with the questions drafted here, name the root: a 12-word BIP39 mnemonic with entropy taken from the genesis block, a passphrase, and a genesis value as the BIP48 account; pass 3 (2026-09-12, 1.57 million keys, 2.46e12 pairs, witnesses re-found) shows the passphrase is none of 53 obvious readings of the block; it is the one thing the author has not described",
-      "tested_total": {
-        "candidates": 573973795610,
-        "families": 8,
-        "certified": true
-      },
-      "leads": [
-        {
-          "rank": 1,
-          "title": "ask the author about the passphrase's nature on chain (79-byte draft in the README); pass 3 shows it is none of 53 obvious readings of the block",
-          "cost": "needs-a-person",
-          "status": "open"
-        },
-        {
-          "rank": 2,
-          "title": "pass 3 wave 2: text variants and every coinbase-text substring as passphrase",
-          "cost": "minutes on one rented GPU",
-          "status": "open"
-        },
-        {
-          "rank": 3,
-          "title": "watch the escrow for new OP_RETURN hints or a spend before any work",
-          "cost": "minutes",
-          "status": "open"
-        },
-        {
-          "rank": 4,
-          "title": "pass 3: 16-byte genesis windows as 12-word entropy, 53 passphrases, genesis integers as BIP48 account, script types 0/1/2, keys paired (2.46e12 pairs)",
-          "cost": "minutes",
-          "status": "killed"
-        },
-        {
-          "rank": 5,
-          "title": "pass 2: library-specific roots (hashed roots, raw 64-byte extended key, raw key with zero chain code) along the same 214 paths",
-          "cost": "minutes",
-          "status": "killed"
-        },
-        {
-          "rank": 6,
-          "title": "pass 1: literal readings of the 2026-08-28 hints, families A to D",
-          "cost": "minutes",
-          "status": "killed"
-        }
-      ],
-      "solutions": [],
-      "artifacts": [],
-      "sources": [
-        {
-          "title": "Announcement transaction, block 963629",
-          "url": "https://mempool.space/tx/b691de3657880d9a1eabd2783b1a9fa8c5313ced338495bf10e85727012d7a77",
-          "date": "2026-08-22",
-          "archived": null
-        },
-        {
-          "title": "Escrow address and full on-chain dialogue",
-          "url": "https://mempool.space/address/bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj",
-          "date": "2026-08-29",
-          "archived": null
-        },
-        {
-          "title": "Galaxy Research, first public report (X)",
-          "url": "https://x.com/glxyresearch/status/2091349771952742566",
-          "date": "2026-08-23",
-          "archived": null
-        },
-        {
-          "title": "crypto.news, Bitcoin puzzle hides wallet key in Genesis Block data",
-          "url": "https://crypto.news/bitcoin-puzzle-hides-wallet-key-in-genesis-block-data/",
-          "date": "2026-08-23",
-          "archived": null
-        },
-        {
-          "title": "U.Today, Satoshi's Code Reopened",
-          "url": "https://u.today/satoshis-code-reopened-someone-just-deciphered-bitcoin-puzzle-into-genesis-block-data",
-          "date": "2026-08-23",
-          "archived": null
-        },
-        {
-          "title": "Blockmedia (Korean)",
-          "url": "https://www.blockmedia.co.kr/archives/1131026",
-          "date": "2026-08-23",
-          "archived": null
-        }
-      ],
-      "third_party_material": "none: the genesis block and the author's OP_RETURN messages are public chain data; press articles are linked, not reproduced",
-      "last_updated": "2026-09-12",
-      "folder": "3-small-prizes/genesis-block-wallet-puzzle-142ksats"
     },
     {
       "schema_version": 1,
@@ -4454,6 +3998,140 @@
     },
     {
       "schema_version": 1,
+      "slug": "arweave-puzzle-12-400ar",
+      "title": "Arweave Puzzle Weave #12",
+      "tier": "solved",
+      "status": "solved",
+      "dead_end_reason": null,
+      "series": "arweave-puzzles",
+      "author": {
+        "name": "Tiamat",
+        "handles": [
+          "twitter:@ArweaveP"
+        ],
+        "url": "https://twitter.com/arweavep"
+      },
+      "published": {
+        "date": "2020-05-05",
+        "url": "https://twitter.com/arweavep/status/1257613928185675776"
+      },
+      "chain": "arweave",
+      "prize": {
+        "amount": 400.00248121,
+        "asset": "AR",
+        "usd_estimate": 724,
+        "usd_snapshot": "2026-08-16",
+        "note": "the small amount above 400 AR is unsolicited dust received after the 2020-04-14 funding, not a partial withdrawal"
+      },
+      "addresses": [
+        {
+          "address": "XRGEfkMbCMHeTY9mZI9Lh6hf8EmA8RstmBFUjDm40fg",
+          "chain": "arweave",
+          "role": "escrow",
+          "label": "main",
+          "explorer": "https://viewblock.io/arweave/address/XRGEfkMbCMHeTY9mZI9Lh6hf8EmA8RstmBFUjDm40fg",
+          "expected": "400.00248121 AR",
+          "verified_on": "2026-10-18",
+          "verified_state": "swept"
+        }
+      ],
+      "puzzle_type": [
+        "word-selection",
+        "geometry",
+        "text-cipher"
+      ],
+      "target_format": "one 58-character answer, case-sensitive, the concatenation of 4 jigsaw sub-answers with no separator, SHA-512 applied 11,513 times, CryptoJS AES-OpenSSL decrypt (non-standard 1024-bit key, 38-round Rijndael), plaintext must contain the literal \"kty\":\"RSA\"",
+      "derivation": {
+        "summary": "read each of the 4 jigsaw pieces (flags, a whale and a date, shapes with digit strings, hatched letters) into its own sub-answer, concatenate with no separator into an exact 58-character case-sensitive string, stretch with SHA-512 x11513, use the result as an EvpKDF/AES-OpenSSL password to decrypt the page's ciphertext into an Arweave RSA wallet keyfile",
+        "oracle": "tools/oracle.py",
+        "oracle_certified": true,
+        "certified_against": "solved sibling Arweave Puzzle Weave #8 (answer RasputinWilhelmAlekhine), reproduced byte-for-byte against the puzzle's own decrypt routine"
+      },
+      "difficulty_left": "none",
+      "difficulty_note": "The escrow was swept; the solution method is not public.",
+      "tested_total": {
+        "candidates": 3148564,
+        "families": 21,
+        "certified": true
+      },
+      "leads": [
+        {
+          "rank": 1,
+          "title": "piece 2 as a non-name encoding (symbol, number, acronym) now that every source-material 18-character name pairing is dead",
+          "cost": "hours",
+          "status": "open"
+        },
+        {
+          "rank": 2,
+          "title": "leftover piece-1 encodings of length 4 or 6, which force 42- and 40-character piece-2 strings; an ETH address is 42 characters but the drawn date was not an on-chain transfer",
+          "cost": "hours",
+          "status": "open"
+        }
+      ],
+      "solutions": [
+        {
+          "lot": "main",
+          "date": "2026-10-04",
+          "payout_txid": "gx0Ws1TPZhmgTRk6j6UjMuaHiX4vYvfoqjzzW6Os7wo",
+          "payout_amount": "398.75 AR",
+          "payout_to": "WDV6N4IzALBE9UaTbyG-L5QMi1MNgWV-FdqhsM8dOR8",
+          "explorer": "https://viewblock.io/arweave/tx/gx0Ws1TPZhmgTRk6j6UjMuaHiX4vYvfoqjzzW6Os7wo",
+          "answer": "The escrow was swept; the solution method is not public.",
+          "key_material_disclosed": false
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "clues/puzzle-image.jpg",
+          "sha256": "f299e805bd2f453328457ccd8ce40f199f0cd4d5caa30c67fd21e0fcfcc4d722",
+          "source": "https://arweave.net/gymumAAsxGlzqPL5HzoEB8Xryu61o174j7vHwx21Qoo",
+          "archived": null
+        }
+      ],
+      "sources": [
+        {
+          "title": "\"Puzzle 12 is here\"",
+          "url": "https://twitter.com/arweavep/status/1257613928185675776",
+          "date": "2020-05-05",
+          "archived": null
+        },
+        {
+          "title": "Live puzzle page",
+          "url": "https://arweave.net/gymumAAsxGlzqPL5HzoEB8Xryu61o174j7vHwx21Qoo",
+          "date": "2020-04-29",
+          "archived": null
+        },
+        {
+          "title": "\"58 chars CS\"",
+          "url": "https://twitter.com/arweavep/status/1264211142714499072",
+          "date": "2020-05-23",
+          "archived": null
+        },
+        {
+          "title": "\"1,2,4,8 = solved / 3,5,7,9 = not solved yet\"",
+          "url": "https://twitter.com/arweavep/status/1250036746802298885",
+          "date": "2020-04-14",
+          "archived": null
+        },
+        {
+          "title": "HomelessPhD/AR_Puzzles community repository, PZL12 entry",
+          "url": "https://github.com/HomelessPhD/AR_Puzzles/tree/main/PZL12",
+          "date": "2026-08-16",
+          "archived": null
+        },
+        {
+          "title": "Escrow wallet, viewblock.io",
+          "url": "https://viewblock.io/arweave/address/XRGEfkMbCMHeTY9mZI9Lh6hf8EmA8RstmBFUjDm40fg",
+          "date": "2026-08-16",
+          "archived": null
+        }
+      ],
+      "third_party_material": "the jigsaw image is the author's own puzzle material, published on the Arweave permaweb page; no book, audio, or video material",
+      "last_updated": "2026-10-18",
+      "folder": "4-solved/arweave-puzzle-12-400ar"
+    },
+    {
+      "schema_version": 1,
       "slug": "bc1q21-timelock-challenge-l5-100ksats",
       "title": "bc1q21 Time-Lock Challenge, Level 5",
       "tier": "solved",
@@ -4687,6 +4365,169 @@
         "verification": "analysis/payout-verification-2026-09-07.json"
       },
       "folder": "4-solved/bitcoin-movie-enigma-100ksats"
+    },
+    {
+      "schema_version": 1,
+      "slug": "caesarcoder-genesis-block-wallet-puzzle-947ksats",
+      "title": "CaesarCoder: Genesis Block Wallet Puzzle",
+      "tier": "solved",
+      "status": "solved",
+      "dead_end_reason": null,
+      "series": null,
+      "author": {
+        "name": "CaesarCoder (anonymous until a PGP signed OP_RETURN on 2026-10-17)",
+        "handles": [
+          "github:caesrcd",
+          "pgp:E2A0BF0D72D74483064D4FF9304952407A6E5C38"
+        ],
+        "url": "https://github.com/caesrcd"
+      },
+      "published": {
+        "date": "2026-08-22",
+        "url": "https://mempool.space/tx/b691de3657880d9a1eabd2783b1a9fa8c5313ced338495bf10e85727012d7a77"
+      },
+      "chain": "bitcoin",
+      "prize": {
+        "amount": 947620,
+        "asset": "sats",
+        "usd_estimate": 597,
+        "usd_snapshot": "2026-08-16",
+        "note": "the jackpot started at 25,000 sats and grew because the author relayed every paid question into the escrow; 947,620 sats in 120 outputs when it was swept on 2026-10-17"
+      },
+      "addresses": [
+        {
+          "address": "bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj",
+          "chain": "bitcoin",
+          "role": "escrow",
+          "label": "main (P2WSH, witness program 4dae67a9872f1402109f9670276afc2c0758f895aafddcd089795771b7964833)",
+          "explorer": "https://mempool.space/address/bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj",
+          "expected": "0 sats (947,620 sats until 2026-10-17)",
+          "verified_on": "2026-10-17",
+          "verified_state": "swept"
+        }
+      ],
+      "puzzle_type": [
+        "multisig",
+        "raw-private-key"
+      ],
+      "target_format": "P2WSH v0; witness script OP_2 <keyA> <keyB> OP_2 OP_CHECKMULTISIG; both keys derived from one genesis-block field (reported: the coinbase text) without hashing; the author's derivation rule names the BIP48 levels m/48'/0'/account'/script_type'",
+      "derivation": {
+        "summary": "derive two secp256k1 keys from one field of the genesis block (author's hints: the coinbase text readable in The Times, no hash, keys independent, a BIP48-shaped path with a genesis value as account), build the 2-of-2 witness script in either key order, sha256 it, and compare with the published 32-byte witness program",
+        "oracle": "tools/oracle.py",
+        "oracle_certified": true,
+        "certified_against": "the BIP-173 P2WSH test vector, and a real 2-of-2 P2WSH spent in block 963629 (tx 47ded3504e855ce418e46eeca4694b55a623d1e23a8e3c83292abbcf9cee9f7a, input 0) whose revealed keys rebuild the script and hash to the spent address; private key 1 to the generator point; negative control against the escrow"
+      },
+      "difficulty_left": "none",
+      "difficulty_note": "The payer swept the prize; the upstream solution record was contributed by Schum-io (PR #44). This is the same puzzle as the former Genesis Block Wallet entry.",
+      "tested_total": {
+        "candidates": 573973795610,
+        "families": 8,
+        "certified": true
+      },
+      "leads": [
+        {
+          "rank": 1,
+          "title": "ask the author about the passphrase's nature on chain (79-byte draft in the README); pass 3 shows it is none of 53 obvious readings of the block",
+          "cost": "needs-a-person",
+          "status": "open"
+        },
+        {
+          "rank": 2,
+          "title": "pass 3 wave 2: text variants and every coinbase-text substring as passphrase",
+          "cost": "minutes on one rented GPU",
+          "status": "open"
+        },
+        {
+          "rank": 3,
+          "title": "watch the escrow for new OP_RETURN hints or a spend before any work",
+          "cost": "minutes",
+          "status": "open"
+        },
+        {
+          "rank": 4,
+          "title": "pass 3: 16-byte genesis windows as 12-word entropy, 53 passphrases, genesis integers as BIP48 account, script types 0/1/2, keys paired (2.46e12 pairs)",
+          "cost": "minutes",
+          "status": "killed"
+        },
+        {
+          "rank": 5,
+          "title": "pass 2: library-specific roots (hashed roots, raw 64-byte extended key, raw key with zero chain code) along the same 214 paths",
+          "cost": "minutes",
+          "status": "killed"
+        },
+        {
+          "rank": 6,
+          "title": "pass 1: literal readings of the 2026-08-28 hints, families A to D",
+          "cost": "minutes",
+          "status": "killed"
+        }
+      ],
+      "solutions": [
+        {
+          "lot": "main",
+          "date": "2026-10-17",
+          "payout_txid": "1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b",
+          "payout_amount": "935266 sats",
+          "payout_to": "bc1qdu8mh9qjtjhy89mvhmcgf66ul6ld92rdr6qzad",
+          "explorer": "https://mempool.space/tx/1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b",
+          "answer": "The payer swept the prize; the upstream solution record was contributed by Schum-io (PR #44). This is the same puzzle as the former Genesis Block Wallet entry.",
+          "key_material_disclosed": false
+        }
+      ],
+      "artifacts": [],
+      "sources": [
+        {
+          "title": "Announcement transaction, block 963629",
+          "url": "https://mempool.space/tx/b691de3657880d9a1eabd2783b1a9fa8c5313ced338495bf10e85727012d7a77",
+          "date": "2026-08-22",
+          "archived": null
+        },
+        {
+          "title": "Escrow address and full on-chain dialogue",
+          "url": "https://mempool.space/address/bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj",
+          "date": "2026-08-29",
+          "archived": null
+        },
+        {
+          "title": "Galaxy Research, first public report (X)",
+          "url": "https://x.com/glxyresearch/status/2091349771952742566",
+          "date": "2026-08-23",
+          "archived": null
+        },
+        {
+          "title": "crypto.news, Bitcoin puzzle hides wallet key in Genesis Block data",
+          "url": "https://crypto.news/bitcoin-puzzle-hides-wallet-key-in-genesis-block-data/",
+          "date": "2026-08-23",
+          "archived": null
+        },
+        {
+          "title": "U.Today, Satoshi's Code Reopened",
+          "url": "https://u.today/satoshis-code-reopened-someone-just-deciphered-bitcoin-puzzle-into-genesis-block-data",
+          "date": "2026-08-23",
+          "archived": null
+        },
+        {
+          "title": "Blockmedia (Korean)",
+          "url": "https://www.blockmedia.co.kr/archives/1131026",
+          "date": "2026-08-23",
+          "archived": null
+        },
+        {
+          "title": "Sweep transaction",
+          "url": "https://mempool.space/tx/1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b",
+          "date": "2026-10-17",
+          "archived": null
+        },
+        {
+          "title": "Author PGP signed message",
+          "url": "https://mempool.space/tx/473a314bcb3f5abc8dc4500e8d0ab80525ff65a846d55406c1e1e10fa8c8e46c",
+          "date": "2026-10-17",
+          "archived": null
+        }
+      ],
+      "third_party_material": "none: the genesis block and the author's OP_RETURN messages are public chain data; press articles are linked, not reproduced",
+      "last_updated": "2026-10-18",
+      "folder": "4-solved/caesarcoder-genesis-block-wallet-puzzle-947ksats"
     },
     {
       "schema_version": 1,
@@ -5228,6 +5069,143 @@
     },
     {
       "schema_version": 1,
+      "slug": "logicbeach-powerful-moss-0-54eth",
+      "title": "LogicBeach: Powerful Moss",
+      "tier": "solved",
+      "status": "solved",
+      "dead_end_reason": null,
+      "series": null,
+      "author": {
+        "name": "LogicBeach",
+        "handles": [
+          "x:@Logic_Beach",
+          "instagram:null_atomo",
+          "ens:logicbeach.eth"
+        ],
+        "url": "https://logicbeach.xyz/powerfulmoss"
+      },
+      "published": {
+        "date": "2025-01-17",
+        "url": "https://logicbeach.xyz/powerfulmoss"
+      },
+      "chain": "base",
+      "prize": {
+        "amount": 0.55,
+        "asset": "ETH",
+        "usd_estimate": 1034,
+        "usd_snapshot": "2026-08-16",
+        "note": "the pot grows over time toward the contract's full balance; it was 0.54 ETH at the private research folder's prior check and 0.55 ETH on 2026-08-16, consistent with the contract's own time-based ramp, not a partial claim"
+      },
+      "addresses": [
+        {
+          "address": "0x831102C7eb86f9EC8f79dF891bDeA187D54344Dd",
+          "chain": "base",
+          "role": "escrow",
+          "label": "prize contract",
+          "explorer": "https://basescan.org/address/0x831102C7eb86f9EC8f79dF891bDeA187D54344Dd",
+          "expected": "0.25 ETH minimum, growing toward the full contract balance",
+          "verified_on": "2026-10-18",
+          "verified_state": "swept"
+        }
+      ],
+      "puzzle_type": [
+        "image-stego",
+        "bip39-seed",
+        "word-selection",
+        "smart-contract"
+      ],
+      "target_format": "BIP39 12 words (English), BIP44 m/44'/60'/0'/0/0, no passphrase, address must equal the winner wallet authorized to call withdraw()",
+      "derivation": {
+        "summary": "read 12 words in clock order off the POAP clock-and-wordlist image, derive the BIP44 m/44'/60'/0'/0/0 address (plus a small account/index neighbor sweep), and compare it to the winner wallet the prize contract's withdraw() function accepts",
+        "oracle": "tools/oracle.py",
+        "oracle_certified": true,
+        "certified_against": "the public BIP39 all-zero-entropy test vector and the artist's own prior solved 'Bifurcations' BIP84 vector"
+      },
+      "difficulty_left": "none",
+      "difficulty_note": "The prize was claimed by the designated winner wallet; the solution method is not public.",
+      "tested_total": {
+        "candidates": 3319137,
+        "families": 3,
+        "certified": true
+      },
+      "leads": [
+        {
+          "rank": 1,
+          "title": "re-run the grid enumeration at a wider row window, one doubtful hour at a time",
+          "cost": "hours",
+          "status": "open"
+        },
+        {
+          "rank": 2,
+          "title": "resample at the numeral's bottom pixel instead of its centroid",
+          "cost": "minutes",
+          "status": "open"
+        },
+        {
+          "rank": 3,
+          "title": "test the sunburst ray length as an alternative per-hour selector",
+          "cost": "hours",
+          "status": "open"
+        }
+      ],
+      "solutions": [
+        {
+          "lot": "main",
+          "date": "2026-10-05",
+          "payout_txid": "0xae42fac96356a739ac387779d66d2386aad1cf868066ab58c7e23f661539f98f",
+          "payout_amount": "0.55 ETH",
+          "payout_to": "0x635739254BDE27d28301f25aD57c3cAC3C3468f3",
+          "explorer": "https://basescan.org/tx/0xae42fac96356a739ac387779d66d2386aad1cf868066ab58c7e23f661539f98f",
+          "answer": "The prize was claimed by the designated winner wallet; the solution method is not public.",
+          "key_material_disclosed": false
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "clues/powerfulmoss-poap.png",
+          "sha256": "6742c3c85987e6509d8e9c4691c740dddc2b43d5c469eb47e5044da9a6ea985d",
+          "source": "https://assets.poap.xyz/b655b40f-722e-4d6f-9a74-5bea17c539a3.png",
+          "archived": null
+        }
+      ],
+      "sources": [
+        {
+          "title": "LogicBeach, Powerful Moss puzzle page",
+          "url": "https://logicbeach.xyz/powerfulmoss",
+          "date": "2025-01-17",
+          "archived": null
+        },
+        {
+          "title": "LogicBeach, launch-period tweet (8 people have discovered the POAP)",
+          "url": "https://x.com/Logic_Beach/status/1882824094854557885",
+          "date": "2025-01-24",
+          "archived": null
+        },
+        {
+          "title": "POAP drop, PowerfulMoss By LogicBeach.eth",
+          "url": "https://poap.gallery/drops/183468",
+          "date": "2026-08-16",
+          "archived": null
+        },
+        {
+          "title": "Bifurcations solve write-up (prior puzzle, method precedent only)",
+          "url": "https://elronvhubbard.medium.com/logic-beach-bifurcations-album-puzzle-write-up-1e1094d41038",
+          "date": "2026-08-16",
+          "archived": null
+        },
+        {
+          "title": "2021 ETH puzzle write-up (prior puzzle, method precedent only)",
+          "url": "https://l0gicbeach.medium.com/logicbeach-eth-album-puzzle-2021-57acaf1910db",
+          "date": "2026-08-16",
+          "archived": null
+        }
+      ],
+      "third_party_material": "the POAP artwork in clues/ is the author's own published puzzle material; the album audio, video, and stems are the artist's commercial work and are not included, only our own text findings about them; the 2 prior-puzzle write-ups are cited by URL for method precedent, not reproduced",
+      "last_updated": "2026-10-18",
+      "folder": "4-solved/logicbeach-powerful-moss-0-54eth"
+    },
+    {
+      "schema_version": 1,
       "slug": "luckylurker-seed-riddles-80ksats",
       "title": "LuckyLurker Seed Riddles",
       "tier": "solved",
@@ -5580,6 +5558,121 @@
       "third_party_material": "the rules and show description are the author's own published text, quoted verbatim in clues/author-posts.md; no recording, script, or programme scan exists to include",
       "last_updated": "2026-08-16",
       "folder": "4-solved/wonderabbit-prometheus-1msats"
+    },
+    {
+      "schema_version": 1,
+      "slug": "zden-haluska-halv-312ksats",
+      "title": "Zden Level HALV",
+      "tier": "solved",
+      "status": "solved",
+      "dead_end_reason": null,
+      "series": "Zden's crypto.haluska.sk puzzle series",
+      "author": {
+        "name": "Zden (Zdenek Haluska)",
+        "handles": [
+          "x:@Zd3N"
+        ],
+        "url": "https://crypto.haluska.sk/"
+      },
+      "published": {
+        "date": "2024-04-20",
+        "url": "https://twitter.com/Zd3N/status/1781475361160663236"
+      },
+      "chain": "bitcoin",
+      "prize": {
+        "amount": 312500,
+        "asset": "sats",
+        "usd_estimate": 197,
+        "usd_snapshot": "2026-08-16",
+        "note": ""
+      },
+      "addresses": [
+        {
+          "address": "1crypto24HCr178iMcKd5iUi5D4rsg1nK",
+          "chain": "bitcoin",
+          "role": "escrow",
+          "label": "main",
+          "explorer": "https://mempool.space/address/1crypto24HCr178iMcKd5iUi5D4rsg1nK",
+          "expected": "0 sats (312,500 sats until 2026-11-19)",
+          "verified_on": "2026-11-25",
+          "verified_state": "swept"
+        }
+      ],
+      "puzzle_type": [
+        "geometry",
+        "raw-private-key"
+      ],
+      "target_format": "256-bit private key as direct hex, P2PKH",
+      "derivation": {
+        "summary": "read the shape (circle or diamond) of each of 59 waveform lobes and any other channel needed, turn that reading into a 256-bit private key, derive P2PKH and compare to the escrow",
+        "oracle": "tools/oracle.py",
+        "oracle_certified": true,
+        "certified_against": "a standard public vector, private key 1 (the generator point); the puzzle's own waveform reading is not itself certified"
+      },
+      "difficulty_left": "none",
+      "difficulty_note": "The published solution is credited to its author and Will Adcox in the upstream record.",
+      "tested_total": {
+        "candidates": 500000400,
+        "families": 5,
+        "certified": false
+      },
+      "leads": [
+        {
+          "rank": 1,
+          "title": "a hint published by the author (none exists yet for this puzzle)",
+          "cost": "needs a person",
+          "status": "open"
+        },
+        {
+          "rank": 2,
+          "title": "certify the oracle with a known-good vector",
+          "cost": "minutes, already done in this folder",
+          "status": "open"
+        }
+      ],
+      "solutions": [
+        {
+          "lot": "main",
+          "date": "2026-11-19",
+          "payout_txid": "b7fe480c68c1e600355393bc8005e01526340e2db3218aabe82a9439ead34439",
+          "payout_amount": "311600 sats",
+          "payout_to": "bc1q8s0s2aurnr3737na8kjgyt2wct9ymsa3c4qnp9",
+          "explorer": "https://mempool.space/tx/b7fe480c68c1e600355393bc8005e01526340e2db3218aabe82a9439ead34439",
+          "answer": "The published solution is credited to its author and Will Adcox in the upstream record.",
+          "key_material_disclosed": false
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "clues/cryptoHALV.png",
+          "sha256": "3a487ebaeb4801137f09159a2d533046936cd395f4e2f7d115ac554607790e95",
+          "source": "https://crypto.haluska.sk/",
+          "archived": null
+        }
+      ],
+      "sources": [
+        {
+          "title": "Zden, original announcement",
+          "url": "https://twitter.com/Zd3N/status/1781475361160663236",
+          "date": "2024-04-20",
+          "archived": null
+        },
+        {
+          "title": "Zden's puzzle site",
+          "url": "https://crypto.haluska.sk/",
+          "date": "2026-08-16",
+          "archived": null
+        },
+        {
+          "title": "Solver write-up, echo.ls",
+          "url": "https://echo.ls/zden-level-halv/",
+          "date": "2026-11-20",
+          "archived": null
+        }
+      ],
+      "third_party_material": "",
+      "last_updated": "2026-11-25",
+      "folder": "4-solved/zden-haluska-halv-312ksats"
     },
     {
       "schema_version": 1,

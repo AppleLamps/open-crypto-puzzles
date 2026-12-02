@@ -1,4 +1,6 @@
-# Genesis Block Wallet Puzzle (168,779 sats, [OPEN])
+# CaesarCoder: Genesis Block Wallet Puzzle (947,620 sats, [SOLVED])
+
+**Solved and paid.** Earlier research below is retained as a pre-payout record.
 
 On 2026-08-22 an anonymous author published a 252-byte OP_RETURN message in block 963,629:
 a Bitcoin wallet generated only from data in Satoshi's genesis block, "extremely low"
@@ -20,15 +22,15 @@ block plus a passphrase.
 |---|---|
 | Author | anonymous, on-chain only (every message is an OP_RETURN sent to the escrow) |
 | Published | 2026-08-22, OP_RETURN in block 963,629 ([transaction](https://mempool.space/tx/b691de3657880d9a1eabd2783b1a9fa8c5313ced338495bf10e85727012d7a77)) |
-| Prize | 168,779 sats (about $106 at BTC = $63,000, the 2026-08-16 snapshot; about $130 at the 2026-09-12 price); 142,779 sats on 2026-08-29, growing with each paid question |
+| Prize | 947,620 sats before payout |
 | Chain | bitcoin |
 | Escrow | `bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj` ([explorer](https://mempool.space/address/bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj)) |
-| Last on-chain check | 2026-08-29: funded and unspent, 18 outputs, 0 spent, confirmed on mempool.space and blockstream.info |
-| Status | OPEN |
+| Last on-chain check | 2026-10-17 (upstream): swept on 2026-10-17 |
+| Status | SOLVED |
 | Puzzle type | multisig, raw-private-key |
 | Target format | P2WSH (v0), witness script `OP_2 <keyA> <keyB> OP_2 OP_CHECKMULTISIG`, both keys derived from one genesis-block field |
 | Certified oracle | yes: `tools/oracle.py --selftest` (certified against the BIP-173 P2WSH vector and a real 2-of-2 spent in block 963,629) |
-| What remains | insight: the meaning of "root" and "genesis_data" in the author's rule (one paid question); the mechanical readings are exhausted |
+| What remains | Nothing; payout recorded below. |
 | Series | none |
 
 ## The puzzle as published
@@ -195,6 +197,8 @@ windows, readings and derivation paths. Reproduce with `tools/candidates.py --wr
 
 ## Open leads, ranked
 
+These are historical leads, not an active prize.
+
 1. **Ask the author for the passphrase's nature** (needs a person; 10,000 sats bought each
    September answer within the hour). Pass 3 (below, 2026-09-12) says that under the
    September model the passphrase is none of 53 obvious readings of the block, so it is the
@@ -210,6 +214,13 @@ windows, readings and derivation paths. Reproduce with `tools/candidates.py --wr
    a new OP_RETURN from the author's change chain is a new constraint; a spend closes the
    puzzle. The author's current change address (unspent on 2026-09-12) is
    `bc1qw720l9e6g4a675vfraghzm93gvyw8s2fjgtdxy`; it moves with every message.
+
+## Solution
+
+The payer swept the prize; the upstream solution record was contributed by Schum-io (PR #44). This is the same puzzle as the former Genesis Block Wallet entry.
+
+- Payout: [935266 sats on 2026-10-17](https://mempool.space/tx/1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b).
+- Source: [upstream solved record](https://github.com/floflo777/open-crypto-puzzles/tree/7de768108516846ff6f694737c325b8744e77377/4-solved/caesarcoder-genesis-block-wallet-puzzle-947ksats).
 
 ## Files in this folder
 
