@@ -135,9 +135,11 @@ Full ledger in [analysis/tested.md](analysis/tested.md). Summary:
 | Somebody already solved a challenge of the current deployment | full transaction history of the registry since 2026-05-01 | every transaction to the registry inspected | 0 locks, 0 claims, one reverted `withdraw()` by a non-admin | uncertified: no positive transaction-history control is retained here | 2026-08-17 |
 | Round 2 was claimed at some point in its 2 years and 10 months | full internal transaction history of the round 2 registry | every value-bearing internal transfer inspected | 0 claims, only the admin withdrawal | uncertified: no positive transfer-history control is retained here | 2026-08-17 |
 
-No candidate move sequence has been tested against the current 7 contracts, and no compiler
-level search has been run. The negatives above are about the state of the chain, not about
-the space of possible defects.
+| The 7 deployed challenges agree with the reference 15-puzzle rules | 11,275,600 moves, 282,534 `isSolved()` calls, 18 out-of-range indices and 1,500 random selectors per contract; breadth first search of 60,000 states to depth 15 from the start board | the deployed bytecode run in a local EVM, compared with a reference model after every call | 0 divergence on all 7, no solved state reached | yes: a one-move board is solved by the same code, and a planted adjacency fault is detected on all 7 | 2026-12-02 |
+
+The lock validator was stubbed, so this is about the 7 game contracts and not the registry,
+and it is a sample, not a proof over the 1.05e13 reachable states. No compiler level search
+has been run. The earlier rows are about the state of the chain, not the space of defects.
 
 ## Open leads, ranked
 

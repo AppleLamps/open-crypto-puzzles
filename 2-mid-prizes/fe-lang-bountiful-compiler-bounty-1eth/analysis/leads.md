@@ -18,7 +18,11 @@ carries the full notes behind each entry. Order leads by cost to test, then by e
   in `tools/oracle.py` reject, or where the two disagree on the resulting board.
 - **What would kill it**: a line by line reconciliation of all 7 tables against the reference
   adjacency, with the offsets recomputed rather than read.
-- **Status**: open
+- **Status**: partly done 2026-12-02. The deployed `GameBitboard` table was read from the chain
+  and matches the grid on all 16 entries, and the deployed bytecode of all 7 contracts agrees
+  with the reference on 11,275,600 moves (see `tested.md`), which covers the adjacency data of
+  every contract behaviourally. A source line by line read of the tables is still open but
+  now has a low prior.
 
 ## 2. Differential testing against a reference implementation
 
@@ -35,7 +39,12 @@ carries the full notes behind each entry. Order leads by cost to test, then by e
 - **What would kill it**: nothing kills it outright. A large sample without divergence bounds
   the defect to the parts of the compiler that these 7 contracts do not exercise, which is
   useful to state with the sample size.
-- **Status**: open
+- **Status**: done on the deployed bytecode instead of a local build, 2026-12-02: 0 divergence
+  in 11,275,600 moves and 282,534 `isSolved()` calls over the 7 contracts, with planted-fault
+  witnesses (`tested.md`). What it does not cover: constructs the 7 contracts never run, and
+  anything that needs a real lock. The authors ship the same kind of test
+  (`test/ExploitSearch.t.sol` in the bountiful repository), so a repeat of the random-walk
+  idea is low value; the remaining room is the compiler itself.
 
 ## 3. Rebuild the two contracts Sourcify does not cover
 
@@ -51,7 +60,11 @@ carries the full notes behind each entry. Order leads by cost to test, then by e
   runtime code that is not explained by metadata or constructor arguments.
 - **What would kill it**: a byte for byte match, or a later Sourcify verification by the
   author.
-- **Status**: open
+- **Status**: open, and blocked in my sandbox: the pinned compiler cannot be downloaded or built
+  there (release downloads and the crate registry are refused). It needs a machine with fe 26.1.0.
+  The behavioural test above is a partial substitute for these two contracts, since it ran
+  their deployed bytecode, but a byte comparison against a local build is still the only way
+  to learn whether what is deployed is what is published.
 
 ## 4. Attack the registry rather than a game
 
@@ -68,3 +81,11 @@ carries the full notes behind each entry. Order leads by cost to test, then by e
 - **What would kill it**: a full reading of the registry source against its compiled output,
   covering the lock accounting and the two raw calls.
 - **Status**: open
+
+Registry read, 2026-12-02 (no defect found, not certified): I read `registry.fe` end to end.
+`claim` closes the challenge before the external `isSolved()` call and pays after it, the lock
+and challenge words pack and unpack consistently (`Lock` is claimer << 96 plus a 96-bit block,
+`Challenge` is the open bit plus the prize at bit 128), only the admin can register a challenge
+so the `isSolved()` target is never attacker controlled, `lock` refuses while a lock is
+active, and re-entry from the prize transfer finds the challenge closed. The negative is a
+reading, not a run, so it is uncertified.
