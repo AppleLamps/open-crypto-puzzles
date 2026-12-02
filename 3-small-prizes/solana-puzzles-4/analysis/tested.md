@@ -69,3 +69,12 @@ exact 11-bit values reliably in this environment: both contour and column-projec
 segmentation fail on the low-contrast `0` rings. Extracting these indices needs either a
 cleaner render of the image or careful manual pixel work. No seed assembled; candidate count
 against the escrow remains 0.
+
+## Update 2026-12-02 (3): keyed shifts and prime positions on the grid
+
+| # | Hypothesis / check | Space | Method | Result | Witness | Date |
+|---|---|---|---|---|---|---|
+| 8 | The 6x11 grid is a Vigenere text keyed by the audio phrase or another page word | 9 keys (EVIDENT, AGENDA, EVIDENTAGENDA, AGENDAEVIDENT, MIRROR, BITCOIN, SOLANA, PERSEPHONE, MOONLIGHT) x encrypt and decrypt, then every ray in 8 directions, words of 4 to 8 letters | apply the key over the grid letters in reading order, match rays against BIP-39 | 0 coherent word sets; one chance word (`cost`) under SOLANA | yes: the same matcher fires on real BIP-39 words when present (`cost`, and `pond`/`team` in row 7) | 2026-12-02 |
+| 9 | Hint 7: the grid letters at prime positions of the flattened grid carry the words | positions 2,3,5,...,61 (18 picks), 26 Caesar shifts | pick, shift, match BIP-39 words of 3 or more letters | the picks `D?D19ODFCDS2CA1P0E` contain digits and a `?`, and no shift gives a word | n/a, structural: too few letters to hold 12 words | 2026-12-02 |
+
+The grid stays unexplained by every simple operation tried. It may be a decoy layer.

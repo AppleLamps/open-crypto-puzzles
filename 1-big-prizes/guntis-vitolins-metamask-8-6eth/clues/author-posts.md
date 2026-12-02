@@ -201,3 +201,52 @@ That reply is not in this video's comments, which are fully read, so it is unver
 under a 2026 comment that states "1, 5, 12 are fixed" and "yes there are decoy words" is
 signed by its writer as "another aspiring solver"; it is not the author and carries no weight.
 
+
+## What the author said under the hint 5 video, read 2026-12-02
+
+Source: the comments of the hint 5 video (`ZjBJKooVmuE`), read through its public comment
+listing: both pages of top-level comments (27) and the reply threads listed below. Its YouTube
+count of 66 includes replies. The first reply thread (the 11-reply one with "usa" and
+"necceseraly") was already quoted above; these are the author's other replies there, spelling
+his. None of them was in this folder before.
+
+- Under a Latvian comment asking whether all the keywords are simply to be found and their
+  order guessed (the commenter's own wording, with a smiley), the author wrote:
+  "Visi keyword atrodas zem video on blog post"
+  My reading of the Latvian: "All the keywords are under the video and [in the] blog post",
+  taking "on" as a slip for "un" (and). Under a video, the place below it is the description.
+  A reader asked back whether that means no keyword is inside the video itself, on the screen,
+  and everything is below the video. The author did not answer that follow-up.
+- Under a comment asking whether this would be the last keyword: "Last hint". Two readers
+  asked whether that meant no more words, or only the order for hint 4 and this hint. The
+  author did not answer them. It fits the folder's record that there are 5 published hints.
+- His own top-level comment on that video reads: "Thank you for taking time to watch the
+  video. Competition seed phrase key word in video. ETH giveaway as promised, please follow the
+  instructions in video description." This says the video gives a keyword of the competition;
+  it is the hint video, and the hints are the keywords it hands out. It is not a statement that
+  the 12 seed words are spoken or shown in the video.
+
+What these change, and what they do not:
+
+- The Latvian reply supports the channel set already in use: the written text below the videos
+  and the blog post. It agrees with the reply on the challenge video that only written words
+  are needed, and it counts against the spoken channel. It does not exclude words shown on the
+  screen, which is the question the reader put and the author left open.
+- It does not say how many of the 12 are in the post and how many in the descriptions, and it
+  does not say anything about order.
+- "Last hint" confirms nothing about position.
+
+Reply threads read without any author text: the "fork" thread (two readers, one of them
+repeating that `fork` was once a tag on the blog post, which matches the Wayback capture
+recorded in this folder), the thread about the search being unprofitable, the "derivation
+path" thread (a reader guesses a later account index as a joke), the 3-reply thread under the
+last-keyword question apart from the author's two words, and the 11th and last reply of the
+big thread. The pinned author comment on the other hint video (`03wXiMczCXk`, a GPU mining
+video) has 11 replies, of which I read 10: all about memory timings and graphics cards, with
+the author answering only technical questions.
+
+The quote solvers attribute to him ("they have to be exact and order", about "hunter" giving
+"hunt") is still not found. It is not on this video's first reply threads, nor on the
+challenge video, so it is unverified. The video of the mining guide (`03wXiMczCXk`) has 229
+comments, of which I read the newest 20 top-level ones and the pinned thread; the rest is
+unread.

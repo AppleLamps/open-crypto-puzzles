@@ -368,3 +368,15 @@ been covered elsewhere. Replies by other people are not evidence of
 what the author meant; one such reply, signed by its writer as another solver, makes claims
 (decoys, fixed positions) that are not the author's.
 
+## The hint 5 video's comment section, 2026-12-02
+
+| Hypothesis / check | Space | Method | Result | Witness | Date |
+|---|---|---|---|---|---|
+| The author answered the "exact and order" question (about "hunter" giving "hunt") under a hint video | hint 5 video `ZjBJKooVmuE`: 27 top-level comments, 9 reply threads opened (every one that carried a puzzle question or was addressed to the author; the other 6 of the 15 threads with replies, on DeFi chat and greetings, were not opened); mining-guide video `03wXiMczCXk`: newest 20 of 229 comments plus the pinned author thread (10 of 11 replies) | read through the public comment listing, keep the rows where `author_is_creator` is true | not found: no such reply in anything read. Two author replies not previously on record were found (see `clues/author-posts.md`): all keywords are "under the video and [in the] blog post" (my reading of his Latvian), and "Last hint" | yes: the same reader returned the author's already-known "usa" and "necceseraly" replies in the first thread, so the filter does return his text when it is there | 2026-12-02 |
+
+Scope. The statement that all keywords sit under the video and in the post supports the written
+channel set and counts against the spoken channel; it leaves on-screen words open, the very point
+a reader asked and he left unanswered. It does not change any search space by itself. The
+unread parts: 209 top-level comments of the mining-guide video, the blog post's own comments
+if any, and the other hint videos.
+

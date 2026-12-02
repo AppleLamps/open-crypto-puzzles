@@ -235,8 +235,15 @@ that have replies; the one left is a spam comment). The author wrote 14 replies 
 the puzzle, and all 9 are quoted in `clues/author-posts.md`. There is nothing more to get from
 that page.
 
-**What would still help**, in order of cost: the comment sections of the hint videos, where the
-reply solvers quote ("exact and order") may sit, and of the blog post; and the video's
+**2026-12-02, later**: the hint 5 video's comments are now read (27 top-level comments and 9 reply
+threads, all those with a puzzle question). Two new author replies came out of it, quoted in `clues/author-posts.md`:
+all keywords are under the video and in the blog post, and "Last hint". The "exact and order" reply
+is still not found. What remains unread is the mining-guide hint video (209 of its 229 comments)
+and the blog post's comments, if it has any.
+
+**What would still help**, in order of cost: the rest of the mining-guide video's comments, the
+other hint videos and the blog post's comments, where the reply solvers quote ("exact and order")
+may sit; and the video's
 on-screen words restricted to written text, with a multi-slot sweep sized from that list. The
 sweep is not something I can run here: the box has 4 CPU cores and no GPU.
 

@@ -246,8 +246,9 @@ word identification and re-orders the leads below.
    top to be harder", and that the phrase must be in the right order. The comment section is
    fully read (62 top-level comments and 32 of the 33 comments that have replies; the one
    left is a spam comment): 14 replies by the author in all, 9 about the puzzle and all quoted. There
-   is no further author text there. His reply about "exact and order" that solvers quote is
-   not on this video, so it is unverified.
+   is no further author text there. The hint 5 video's comments add two more replies (all keywords
+   are under the video and in the blog post; "Last hint"). His reply about "exact and order"
+   that solvers quote is not on either video, so it is unverified.
 
 Full notes: [analysis/leads.md](analysis/leads.md).
 
