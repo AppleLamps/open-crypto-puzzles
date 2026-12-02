@@ -19,6 +19,16 @@
     "decoded": "https://www.youtube.com/watch?v=QhXQo-h0lwc",
     "decoder": "OpenCV QRCodeDetector, reproduced here",
     "target": "YouTube video 'Numbers Station - Persephone 2 3' (a numbers-station audio); a spoken-number channel, not yet transcribed",
+    "video_metadata": {
+      "note": "Pulled with yt-dlp via the proxy 2026-12-02. The video is NOT the puzzle author's: it is a pre-existing public clip the author pointed the QR at.",
+      "uploader": "maintenance tunnels",
+      "upload_date": "2013-06-08",
+      "duration_s": 221,
+      "description": "A mysterious numbers station transmission",
+      "tags": ["numbers station", "creepy", "unexplained"],
+      "captions": "none (no subtitles, no auto-captions)",
+      "audio_access": "blocked here: YouTube returns HTTP 403 on the media CDN to this datacenter IP across all player clients (needs logged-in cookies); third-party download/transcript proxies are blocked by the session's tool policy. The raw audio was not retrieved."
+    },
     "confidence": "high"
   },
   "decoded_text": [

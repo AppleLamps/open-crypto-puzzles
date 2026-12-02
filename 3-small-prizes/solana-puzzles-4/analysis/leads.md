@@ -52,9 +52,20 @@ the structure to work, not a solution.
 
 1. **Transcribe the numbers-station audio behind the QR** (minutes once fetched). Spoken
    numbers are a clean channel; under the image's own `1=1..5=5` map and A1Z26 they likely
-   give one or more words directly. Needs the audio pulled from the YouTube link; this
-   container cannot reach YouTube, so it needs a machine that can, or an archived transcript.
-   Confirm: words that the oracle accepts in combination with the others.
+   give one or more words directly. Confirm: words that the oracle accepts in combination with
+   the others.
+   - 2026-12-02 update: the video metadata is now pulled (yt-dlp works through the proxy). The
+     video is `QhXQo-h0lwc`, "Numbers Station - Persephone 2 3", a **pre-existing public clip**
+     uploaded 2013-06-08 by "maintenance tunnels" (221 s, described "A mysterious numbers
+     station transmission", tags: numbers station / creepy / unexplained). So the author did
+     not record it; they reused it, and the clue is the spoken number groups and/or the title
+     "Persephone 2 3". It has no captions, so there is no transcript to pull.
+   - **Blocked here**: the audio bytes could not be retrieved. YouTube returns HTTP 403 on its
+     media CDN to this datacenter IP across every player client (it wants logged-in cookies),
+     and third-party downloader/transcript services are blocked by the session's tool policy.
+     This needs a machine that can play the video (or a logged-in `yt-dlp --cookies`), then
+     Whisper or a by-ear transcription of the number groups. Numbers-station ASR is itself
+     noisy, so a careful human read of the groups is more reliable than raw Whisper.
 2. **Solve the 6x11 word-search under a Caesar shift** (hours). Enumerate shifts 0-25 of the
    grid, and at each shift scan all 8 directions for BIP-39 words of length >= 3. The grid has
    66 cells; this is a bounded, offline search. Confirm: a consistent set of words that the
