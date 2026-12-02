@@ -243,8 +243,11 @@ word identification and re-orders the leads below.
    The comments hold his own replies from 2020, none of them previously in this folder, quoted
    in `clues/author-posts.md`. They say that only written words are needed (so the spoken
    channel is not part of the puzzle), that there are 12 words and "might be couple added on
-   top to be harder", and that the phrase must be in the right order. 84 of 138 top-level
-   comments are unread; an author reply could be under one.
+   top to be harder", and that the phrase must be in the right order. The comment section is
+   fully read (62 top-level comments and 32 of the 33 comments that have replies; the one
+   left is a spam comment): 14 replies by the author in all, 9 about the puzzle and all quoted. There
+   is no further author text there. His reply about "exact and order" that solvers quote is
+   not on this video, so it is unverified.
 
 Full notes: [analysis/leads.md](analysis/leads.md).
 

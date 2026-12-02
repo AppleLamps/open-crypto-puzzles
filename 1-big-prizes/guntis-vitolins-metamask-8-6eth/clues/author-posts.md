@@ -136,9 +136,10 @@ in `tools/oracle.py`.
 ## What the author said in the comments of the challenge video itself
 
 Read 2026-12-02 from the comment section of
-https://www.youtube.com/watch?v=w4mpiuBP_aY (138 top-level comments; I read the top-sorted
-list, 54 comments, and every reply thread under the 2020 solver questions on it). These are
-replies by the channel owner, marked `author_is_creator` by the YouTube data, which YouTube
+https://www.youtube.com/watch?v=w4mpiuBP_aY (62 top-level comments and 32 of the 33 comments
+that have replies; YouTube's count of 138 includes replies; the one unread thread is under a
+spam comment). The channel owner wrote 14 replies there, 9 of them about the puzzle, all quoted
+below. These are replies by the channel owner, marked `author_is_creator` by the YouTube data, which YouTube
 dates "6 years ago", so 2020. They are separate from the hint-5 video threads quoted above.
 Spelling is his.
 
@@ -196,7 +197,7 @@ What these change and do not change:
 
 Two quotes in circulation are not here. In 2026 several solvers write that in 2020 the author
 answered "they have to be exact and order" when asked whether "hunter" could give "hunt".
-I did not find that reply on this video's top-sorted threads, so it is unverified. One reply
+That reply is not in this video's comments, which are fully read, so it is unverified; it may be on a hint video or on the blog post. One reply
 under a 2026 comment that states "1, 5, 12 are fixed" and "yes there are decoy words" is
 signed by its writer as "another aspiring solver"; it is not the author and carries no weight.
 

@@ -230,10 +230,13 @@ Read together with the existing hints:
 - "Yes they have to be in the right order." About unlocking, so it supports phrase order
   mattering, which every sweep here assumes.
 
-**What would still help**, in order of cost: the 84 unread top-level comments of the challenge
-video (about 40 credits of Firecrawl reads) for any further author reply, in particular the
-"exact and order" reply that solvers quote and that I did not find; the comment sections of the
-hint videos for the same; and the video's on-screen words restricted to written text, with a
-multi-slot sweep sized from that list. None of these is a sweep I could run here: the box has
-4 CPU cores and no GPU.
+**The challenge video's comments are now fully read** (62 top-level comments, 32 of the 33 comments
+that have replies; the one left is a spam comment). The author wrote 14 replies there, 9 about
+the puzzle, and all 9 are quoted in `clues/author-posts.md`. There is nothing more to get from
+that page.
+
+**What would still help**, in order of cost: the comment sections of the hint videos, where the
+reply solvers quote ("exact and order") may sit, and of the blog post; and the video's
+on-screen words restricted to written text, with a multi-slot sweep sized from that list. The
+sweep is not something I can run here: the box has 4 CPU cores and no GPU.
 

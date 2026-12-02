@@ -351,13 +351,20 @@ negative here changes which leads remain.
 | Hypothesis | Space | Method | Result | Witness | Date |
 |---|---|---|---|---|---|
 | The challenge video's YouTube tags contain a BIP-0039 word absent from every swept pool | 10 tags, 13 distinct tokens | read `og:video:tag` and the `keywords` list from the live page (Firecrawl) and from the Wayback capture of 2020-06-13, identical in both; tokenised, intersected with the wordlist, minus the words in `data/reading-order-pool.json` and `data/video-onscreen-words.json` (`tools/check_video_tags.py`) | 0 new word. The only dictionary word is `top` (from "top altcoins"), already swept. Lead 5 is closed | yes: the same code on the post's tags (archived 2020-05-28) re-finds `fork` and `round`, and a planted word is reported as new | 2026-12-02 |
-| The author answered solver questions in the challenge video's comments with structural information not in this folder | 54 top-level comments read of 138, 24 reply threads read, 9 creator-authored replies with content | YouTube comment data, `author_is_creator` true only | Yes, 5 new author statements, quoted in `clues/author-posts.md`: only written words are needed; "12 words, might be couple added on top to be harder"; right order; import into MetaMask | n/a, a read, not a search | 2026-12-02 |
+| The author answered solver questions in the challenge video's comments with structural information not in this folder | the whole comment section: 62 top-level comments (YouTube's 138 counts replies too) and 32 of the 33 comments that have replies, 14 creator-authored replies in all, 9 of them about the puzzle | YouTube comment data, `author_is_creator` true only | Yes, 5 new author statements, quoted in `clues/author-posts.md`: only written words are needed; "12 words, might be couple added on top to be harder"; right order; import into MetaMask | n/a, a read, not a search | 2026-12-02 |
 
 Scope. The tags are the 10 on the page; YouTube shows tags only through the page source, so
 this is what the page serves, and the 2020-06-13 capture is the earliest I could reach (4
-months after publication). The comment read is partial: 84 top-level comments, mostly 2026
-and newer, were not read, and an author reply could sit under one. The quote solvers attribute
-to him about "hunter" and "hunt" was not found. Replies by other people are not evidence of
+months after publication). The comment read is complete for the top-level comments and for replies
+but one: the single reply thread not read is under a spam comment. A messaging-app recovery-scam
+advertisement from one account was posted under four threads that I did read; I ignored it.
+The author wrote no reply in any thread read after the first batch. The quote
+solvers attribute to him about "hunter" and "hunt" is not on this video, so it is
+unverified; it may be on a hint video or on the blog post. Several 2026 solvers report searches
+of their own (one claims 2.5 trillion combinations on 4 GPUs with the confirmed words plus 18
+video and 23 post words; another 1.75 billion on a CPU), all negative; these are unverified
+claims by people I cannot identify and I give them no weight beyond showing the same space has
+been covered elsewhere. Replies by other people are not evidence of
 what the author meant; one such reply, signed by its writer as another solver, makes claims
 (decoys, fixed positions) that are not the author's.
 
