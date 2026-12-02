@@ -3796,7 +3796,7 @@
           "role": "escrow",
           "explorer": "https://solscan.io/account/DmDBmb7AEm6xRxkoBYq1mJYqsZP263gmXB53zA2dqjne",
           "expected": "834000000 lamports (0.834 SOL); explorer displays 2 incoming transfers of 0.417 SOL and no outgoing transfer.",
-          "verified_on": "2026-10-01",
+          "verified_on": "2026-12-02",
           "verified_state": "funded-unspent"
         }
       ],
@@ -3805,14 +3805,14 @@
         "image-stego",
         "word-selection"
       ],
-      "target_format": "12-word seed phrase inferred from an image; the site names Phantom, but the exact derivation path and optional passphrase are not established.",
+      "target_format": "12-word BIP-39 seed phrase entered into Phantom; derivation path m/44'/501'/0'/0' (Phantom default, SLIP-0010 ed25519), empty passphrase. The path is now reproduced and certified; a non-default path or passphrase is not excluded.",
       "derivation": {
-        "summary": "The fresh explorer page displays 0.834 SOL and two incoming transfers. An independent earlier finalized RPC observation on 2026-10-01 at slot 452162643 reported 834000000 lamports. The timer and first funding suggest approximately September 2025, but neither establishes an exact public launch date. Phantom's name alone does not certify a derivation path or optional passphrase.",
-        "oracle": null,
-        "oracle_certified": false
+        "summary": "Phantom default: phrase -> BIP-39 seed (empty passphrase) -> SLIP-0010 ed25519 at m/44'/501'/0'/0' -> ed25519 public key -> base58 Solana address. tools/oracle.py reproduces the official SLIP-0010 ed25519 and BIP-39 test vectors and agrees with bip_utils end to end, so a NO MATCH under this convention is a certified negative. The site naming Phantom fixes this path and the empty passphrase but does not exclude another path.",
+        "oracle": "tools/oracle.py",
+        "oracle_certified": true
       },
       "difficulty_left": "insight",
-      "difficulty_note": "The public page is marked ACTIVE and supplies twelve hints. Address derivation is unverified; no candidate seeds or certified negatives are claimed.",
+      "difficulty_note": "The page is ACTIVE with twelve hints. The derivation is now certified (tools/oracle.py). What remains is reading the twelve words out of the image and the numbers-station audio behind the QR; several channels are deliberately noised. No candidate seed assembled yet.",
       "tested_total": {
         "candidates": 0,
         "families": 0,
@@ -3821,8 +3821,32 @@
       "leads": [
         {
           "rank": 1,
-          "title": "Establish the exact address-derivation convention from public author material before interpreting any seed search. A self-test matching a known author example would be needed before a negative could count as certified.",
-          "cost": "Public-source review; no compute estimate established.",
+          "title": "Transcribe the numbers-station audio behind the QR (youtube QhXQo-h0lwc) and convert under the image's own 1=1..5=5 / A1Z26 conventions.",
+          "cost": "Minutes once fetched; needs a machine that can reach YouTube.",
+          "status": "open"
+        },
+        {
+          "rank": 2,
+          "title": "Solve the 6x11 word-search grid under a Caesar shift (0-25), scanning all 8 directions for BIP-39 words.",
+          "cost": "Bounded offline search, hours.",
+          "status": "open"
+        },
+        {
+          "rank": 3,
+          "title": "Combine the two binary blocks by set difference / XOR per the 'remove what both share' hint; read as ASCII or wordlist indices.",
+          "cost": "Minutes.",
+          "status": "open"
+        },
+        {
+          "rank": 4,
+          "title": "Pixel-inspect the cat's eyes and the envelopes for embedded values.",
+          "cost": "Minutes.",
+          "status": "open"
+        },
+        {
+          "rank": 5,
+          "title": "Assemble accumulating words and test through tools/oracle.py; the built-in BIP-39 checksum filter rejects most wrong orderings.",
+          "cost": "Seconds per candidate.",
           "status": "open"
         }
       ],
@@ -3845,10 +3869,22 @@
           "url": "https://api.coingecko.com/api/v3/coins/solana/history?date=16-08-2026",
           "date": "2026-10-01",
           "archived": null
+        },
+        {
+          "title": "Puzzle image, fetched and hashed 2026-12-02 (sha256 bf21291e...)",
+          "url": "https://solanapuzzles.com/images/puzzle4.png",
+          "date": "2026-12-02",
+          "archived": null
+        },
+        {
+          "title": "Escrow balance recheck by RPC, slot 476456864",
+          "url": "https://api.mainnet-beta.solana.com",
+          "date": "2026-12-02",
+          "archived": null
         }
       ],
       "third_party_material": "Original puzzle and source material remain the respective authors' property. Only links, attributed summaries and a small balance observation are included; no clue image, article, forum dump, seed, decrypted key or wordlist is copied.",
-      "last_updated": "2026-10-01",
+      "last_updated": "2026-12-02",
       "folder": "3-small-prizes/solana-puzzles-4"
     },
     {

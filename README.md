@@ -108,7 +108,7 @@ grouped by prize, is in the tables below.
 | Puzzle | Prize | USD | Chain | Type | What remains | Escrow checked | Status |
 |---|---|---|---|---|---|---|---|
 | [Crypto Puzzles 2018: Puzzle #2](3-small-prizes/crypto-puzzles-2018-puzzle-2-0-05eth/) | 0.05 ETH | 94 | ethereum | raw-private-key, image-stego, video-series | external-info | 2026-08-16 | open |
-| [Solana Puzzles #4](3-small-prizes/solana-puzzles-4/) | 0.834 SOL | 63 | solana | bip39-seed, image-stego, word-selection | insight | 2026-10-01 | open |
+| [Solana Puzzles #4](3-small-prizes/solana-puzzles-4/) | 0.834 SOL | 63 | solana | bip39-seed, image-stego, word-selection | insight | 2026-12-02 | open |
 | [Exitonly Bitcoin Challenge 14](3-small-prizes/exitonly-challenge-14-30ksats/) | 30,000 sats | 18.90 | bitcoin | bip39-seed, word-selection | uneconomic | 2026-08-16 | open |
 
 ## Solved and cashed
