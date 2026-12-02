@@ -135,3 +135,15 @@ below is: what 16, or 8, or 24 characters exactly does it produce.
 - **`colors_on_leaves` names a track to be found.** It is on neither of the author's two
   albums and is not published anywhere, which is consistent with clue 7 being an image rather
   than audio. The other three IVs are tracks.
+- **`beach` is the "Good Vibrations" code from "Lost".** Tested 2026-12-02, see
+  `tested.md`. Clue 6 is named `beach`, its carrier is `Beach.png`, "Good Vibrations" is a
+  Beach Boys song, and the poem's "change the channel / traverse to lost dimensions" (with
+  the TV icon on clue 8) points at the series "Lost", whose Looking Glass code is the
+  sixteen numbers `5458775543776113` -- the right length for `beach`, beginning on 5, which
+  the poem's "our pattern starts with the sun" (sol, the fifth degree) predicts for free.
+  Attractive, but refuted: 0 match against the full 10^8 repeated-block space and all
+  7,124,619 two-format calendar dates for `imagine`, both witness-certified. It is also
+  contradicted by the established FFT measurement that the game audio is the author's own
+  soundtrack, not "Good Vibrations". If anyone still wants to pursue it, the only untested
+  room is a non-date reading of `imagine` (lead 2 above) crossed with this exact 16-digit
+  `beach`; the date readings are closed.
