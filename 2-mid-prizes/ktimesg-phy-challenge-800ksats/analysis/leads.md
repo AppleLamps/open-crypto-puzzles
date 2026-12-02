@@ -123,7 +123,16 @@ the mirrored glyph fits. Rebuild with `tools/emoji_table/`. What it established:
   accepts.
 - **What would kill it**: the hex string cannot be reproduced from the published material, or
   it is not the intermediate value of any key that leads to the escrow.
-- **Status**: open
+- **Status**: open, but the reproducibility half is now answered in the negative. The 9 byte
+  indices (91, 137, 11, 41, 43, 161, 171, 217, 177) are confirmed to be exactly the 9 bytes of
+  `s`. Mapping them, 1- and 0-based, into seven public orderings of the 256 emojis (the image
+  `i` order, the spiral pair-order on each arm and their reverses, and angle order and its
+  reverse) does not reproduce NotATether's `1dffd7ff0d400f0a...` under any low-byte or all-byte
+  concatenation (`analysis/tested.md`, 2026-12-02). The index-to-emoji map is the forum
+  member's own numbering, whose source repository is private, so `H` cannot be rebuilt from
+  published material alone. Separately, the forum's exact `H.x` as a scalar, and its byte
+  permutations, have been run as both the key and the nonce and all miss
+  (`tools/scalar_nonce_readings.py`).
 
 ## 3. Ask the author a narrow question in the thread
 

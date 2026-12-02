@@ -143,6 +143,8 @@ ledger in `analysis/tested.md`.
 | The nonce is tied to the key, `k = a*d + b` | `a` in -16..16, `b` below 2^40 | baby-step giant-step | 0 match | yes: planted `a = 3`, `b = -987654321098` re-found | 2026-10-08 |
 | The private key is below 2^40 | 2^41 keys | baby-step giant-step | 0 match | yes: 2 planted keys re-found | 2026-10-08 |
 | 32 consecutive emojis, one byte each, give `k` or the key | 6,596 readings | `d = (s*k - z)/r` | 0 match | yes: planted window re-found | 2026-10-08 |
+| "Inside-out" byte permutations of a published scalar (`Hx`, `Hy`, `r`, `s`, `z`) are the key or the nonce | 525 candidates | byte reverse / nibble swap / bit reverse / inside-out pairing, then as `d`, `k`, `-k`; `tools/scalar_nonce_readings.py` | 0 match | yes: planted key and nonce re-found, near-miss rejected | 2026-12-02 |
+| The forum `s`-selects-9-emojis -> `H` step, under a public emoji ordering | 7 orderings x 2 index bases | reproduce `H.x` from the bytes of `s` | not reproduced; needs the forum's private numbering | n/a, structural | 2026-12-02 |
 
 ## Open leads, ranked
 
@@ -169,6 +171,7 @@ ledger in `analysis/tested.md`.
 | `analysis/tested.md` | the negatives ledger |
 | `analysis/leads.md` | the full lead notes |
 | `tools/oracle.py` | recovery check and candidate checker, standard library only |
+| `tools/scalar_nonce_readings.py` | the "inside-out" nonce-reading family: byte permutations of the published scalars run as key and nonce, self-testing, built on `oracle.py` |
 | `data/emoji-table.json` | the 256 emojis measured from the image: centre, matched Apple glyph (Unicode sequence), skin tone, mirror margin, match scores |
 | `data/spiral-geometry.json` | the two-armed spiral the emojis sit on: symmetry centre, radius law, divergence angle, each emoji's pair index, arm and offset, and the offset test result |
 | `tools/emoji_table/` | the pipeline that rebuilds `data/emoji-table.json` (reference glyphs fetched from npm, not stored here) |
