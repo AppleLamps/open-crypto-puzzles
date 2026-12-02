@@ -1,0 +1,79 @@
+{
+  "_comment": "Elements transcribed from the author's image puzzle4.png and the verified decodes of them. Printed text is the author's; it is recorded here as short strings for analysis, not reproduced as artwork. Confidence is 'high' for machine-decoded or clearly legible items, 'uncertain' for low-contrast hand reads.",
+  "image": {
+    "url": "https://solanapuzzles.com/images/puzzle4.png",
+    "dimensions": "1536x1024 RGBA",
+    "sha256": "bf21291e567e0fc1687b6de75443694eaaefefaf94d6d1a0d5ea5f711bd8faad",
+    "fetched_utc": "2026-12-02"
+  },
+  "escrow_recheck": {
+    "address": "DmDBmb7AEm6xRxkoBYq1mJYqsZP263gmXB53zA2dqjne",
+    "lamports": 834000000,
+    "method": "getBalance via api.mainnet-beta.solana.com",
+    "slot": 476456864,
+    "date_utc": "2026-12-02",
+    "state": "funded-unspent"
+  },
+  "qr_code": {
+    "location": "bottom right",
+    "decoded": "https://www.youtube.com/watch?v=QhXQo-h0lwc",
+    "decoder": "OpenCV QRCodeDetector, reproduced here",
+    "target": "YouTube video 'Numbers Station - Persephone 2 3' (a numbers-station audio); a spoken-number channel, not yet transcribed",
+    "video_metadata": {
+      "note": "Pulled with yt-dlp via the proxy 2026-12-02. The video is NOT the puzzle author's: it is a pre-existing public clip the author pointed the QR at.",
+      "uploader": "maintenance tunnels",
+      "upload_date": "2013-06-08",
+      "duration_s": 221,
+      "description": "A mysterious numbers station transmission",
+      "tags": ["numbers station", "creepy", "unexplained"],
+      "captions": "none (no subtitles, no auto-captions)",
+      "audio_obtained": "yes, supplied by the human 2026-12-02 (YouTube 403s the media CDN to this datacenter IP; a logged-in client fetched it)."
+    },
+    "audio_decode": {
+      "method": "the station speaks decimal numbers in groups, read as decimal ASCII code points; the sequence is spoken twice, identically",
+      "groups": [101,118,105,100,101,110,116,32,97,103,101,110,100,97],
+      "ascii": "evident agenda",
+      "bip39": "neither 'evident' nor 'agenda' is in the BIP-39 English wordlist, so the audio is not two literal seed words. Nearest BIP-39 words are 'evidence' and 'agent'. Treat 'evident agenda' as a clue or checkpoint phrase (the QR sits beside the ROT13 text 'did you follow the link?'), not as recovered seed words.",
+      "confidence": "high (decode is exact and self-consistent across both repeats)"
+    },
+    "confidence": "high"
+  },
+  "decoded_text": [
+    {"raw": "uryyb jbeyq", "transform": "ROT13", "plain": "hello world", "confidence": "high", "role": "tutorial: establishes ROT13 as an in-image cipher"},
+    {"raw": "qva lbh sbyybj gur yvax?", "transform": "ROT13", "plain": "din you follow the link?", "note": "literal ROT13 of 'qva' is 'din'; in context this reads as 'did you follow the link?', i.e. the author enciphered 'did' as if it were 'qvq' but wrote 'qva'. Points at the QR link.", "confidence": "high", "role": "pointer to the QR / YouTube channel"},
+    {"raw": "snioc ruoy ton ,syek ruoy toN", "transform": "string reversal", "plain": "Not your keys, not your coins", "confidence": "high", "role": "theme text / decoy"},
+    {"raw": "Oku akuthethi nto", "transform": "printed rotated 180 degrees; read upright", "plain": "Xhosa for 'this means nothing' (akuthethi nto = it means nothing)", "confidence": "high", "role": "decoy marker, consistent with the 'do not believe everything you see' hint"},
+    {"raw": "5HueCGU8rMjxEXxiPuD5Du", "transform": "none (Base58 prefix)", "plain": "the leading characters of the single most widely published example Bitcoin WIF private key (5HueCGU8rMjxEXxiPuD5DdbFmanwTVurn...)", "confidence": "high", "role": "the 'whale' decoy: a famous key that leads to the wrong place, matching the whale hint"},
+    {"raw": "3ΛMNQE1X", "transform": "drawn mirror-reversed; purple; exact transform unresolved", "plain": null, "confidence": "uncertain", "role": "candidate data channel; the mirrored glyph is a reversed V (letter V)"},
+    {"raw": "The key is under the moonlight", "transform": "none", "plain": "The key is under the moonlight", "confidence": "high", "role": "theme text; 'moonlight' may index the crescent-moon elements"}
+  ],
+  "printed_elements": [
+    {"text": "1=1 2=2 3=3 4=4 5=5", "location": "top left", "confidence": "high", "role": "identity map; likely 'these five digits mean themselves', a reading key for a numeric channel"},
+    {"text": "13°37'N 00°42'E", "location": "top left", "confidence": "high", "role": "coordinates; a point in Niger. 'X on the map' hint. 13 also appears on the compass and in 'circle of 13'"},
+    {"text": "2, 8, 10, 16, 32,", "location": "left edge, vertical", "confidence": "uncertain", "role": "numeric sequence; candidate indices"},
+    {"text": "3402823669209384634633774607431768211507", "location": "left edge, vertical, long digit run", "confidence": "uncertain", "note": "close to 2^128 = 340282366920938463463374607431768211456; appears altered (a 'do not believe everything' decoy) ", "role": "candidate decoy"},
+    {"text": "0x13F5AC9", "location": "upper right", "confidence": "high", "role": "hex constant = 20928201 decimal; purpose unresolved"},
+    {"text": "Σ x = 13058", "location": "bottom centre", "confidence": "uncertain", "role": "a checksum/total to reconcile against a numeric channel"},
+    {"text": "13°", "location": "compass base, right", "confidence": "high", "role": "repeat of 13"},
+    {"text": "SOLANAPUZZLESPUZZLE#4", "location": "lower left, curved", "confidence": "high", "role": "label"},
+    {"text": "11:11", "location": "centre emblem (AS ABOVE / SO BELOW), printed inverted", "confidence": "high", "role": "theme; 'as above so below' = a reflection/mirror instruction"},
+    {"text": "clock / cat statue with Gemini (II) medallion", "location": "centre-left", "confidence": "high", "role": "'hidden in the cat's eyes' hint points at the cat; Gemini = twins/pairs, consistent with 'spins twice' and 'half of the truth'"}
+  ],
+  "word_search_grid": {
+    "location": "top centre",
+    "rows": ["8D?9DE16A59", "KOBLUDIFODC", "CA5CBEDCSS7", "IKB2LEICHA2", "EL1VBTULPK7", "2020TE6AS1A"],
+    "shape": "6 rows x 11 columns",
+    "confidence": "high (row 1 col 3 is a literal '?' glyph)",
+    "role": "candidate word-search; BIP-39 words may be hidden along rows, columns or diagonals, possibly after a Caesar shift (the 'shift the letters' hint)"
+  },
+  "binary_blocks": [
+    {"location": "centre-left, cyan", "rows": ["010100100", "011100104", "011000001", "011110000"], "confidence": "uncertain", "note": "row 2 contains a non-binary '4'; 9 glyphs per row. If read as 8-bit bytes the first 8 bits give 0x52 0x72 0x60 0x78; no clean ASCII yet. The stray '4' matches the 'do not believe everything you see' hint."},
+    {"location": "lower left, two short blocks", "rows": ["0101000 01111010", "0111000 01111000"], "confidence": "uncertain"}
+  ],
+  "symbol_rows": {
+    "description": "two rows of planetary/alchemical symbols (Mercury, Venus, Sun, Moon, etc.)",
+    "confidence": "uncertain",
+    "role": "candidate channel; 'look for the answer in the stars' may refer to these or to the astronomical emblem"
+  },
+  "other_elements": ["three sealed envelopes", "a yellow lightbulb (darkness-to-light hint)", "four question marks '????'", "a portrait of a bearded man in glasses (themed element; identity not asserted)"]
+}
