@@ -71,14 +71,20 @@ the structure to work, not a solution.
      "evident agenda" govern the *order* of the other words ("agenda" = sequence, "evident" =
      given plainly), or is it flavor inherited from the original 2013 clip? Do not treat it as
      solved seed words.
-2. **Solve the 6x11 word-search under a Caesar shift** (hours). Enumerate shifts 0-25 of the
-   grid, and at each shift scan all 8 directions for BIP-39 words of length >= 3. The grid has
-   66 cells; this is a bounded, offline search. Confirm: a consistent set of words that the
-   oracle accepts. Kill: no shift yields a coherent overlapping word set.
-3. **Resolve the two binary blocks by set difference / XOR** (minutes). Hint 10 plus the
-   deliberate non-binary digit suggest the two blocks are meant to be combined, not read
-   independently. Transcribe both to the bit, align, XOR, and read as ASCII or as wordlist
-   indices.
+2. ~~**Solve the 6x11 word-search under a Caesar shift**~~ **(done 2026-12-02: negative).** The
+   full sweep (26 shifts x 8 directions, contiguous and digit-skipping rays) found no coherent
+   BIP-39 word set, only isolated chance words (`pond`, `team`). The grid is not a plain
+   Caesar word-search; a different operation governs it (Vigenere, a positional pick under the
+   primes / "read between the lines" hints, or it is a decoy layer). See `analysis/tested.md`.
+3. **Read the binary blocks as 11-bit BIP-39 indices** (now the key open lead). BIP-39 indices
+   are exactly 11 bits (2048 = 2^11) and this is a 12-word BIP-39 seed, so the blocks most
+   plausibly encode word indices, not ASCII (ASCII gives non-words). **Blocked in this
+   environment**: the image renders the binary too faintly for reliable automated bit
+   extraction (the low-contrast `0` rings defeat both contour and column-projection
+   segmentation), and manual reading leaves the exact 11-bit values uncertain. Needs a cleaner
+   render, or a careful human bit-by-bit transcription, then grouping into 11-bit indices
+   (watch for the deliberate stray non-binary digit, a decoy). The two blocks may combine by
+   XOR first (hint 10, "remove what both share").
 4. **Pixel-inspect the cat's eyes and the envelopes** (minutes). Hint 5 is explicit. A
    full-resolution look at those regions may surface a number or two-letter code.
 5. **Map coordinates and symbols to single words** (minutes each). The coordinates may name a

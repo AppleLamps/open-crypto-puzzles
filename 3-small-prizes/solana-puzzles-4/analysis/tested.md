@@ -53,3 +53,19 @@ follow the link?"). Nearest BIP-39 words are "evidence" and "agent". Whether the
 those two words, governs the order of the other channels' words, or is flavor inherited from
 the original 2013 clip is unresolved. No seed phrase assembled; candidate count against the
 escrow remains 0.
+
+## Update 2026-12-02 (2): word-search sweep and the binary channel
+
+| # | Hypothesis / check | Space | Method | Result | Witness | Date |
+|---|---|---|---|---|---|---|
+| 7 | The 6x11 grid is a Caesar-shifted word-search holding BIP-39 words | 26 shifts x 8 directions x 66 start cells, contiguous-letter and digit-skipping rays, word lengths 3-8 | enumerate every shift and ray, match every substring against the BIP-39 English wordlist | no coherent word set at any shift: the best shift yields a single isolated 4-letter word (`pond` at shift 11, `team` at shift 12), consistent with chance | yes: the matcher does fire on real BIP-39 words when present (it returns the isolated hits above), so a near-empty result is a true negative, not a broken matcher | 2026-12-02 |
+
+**Binary channel (unresolved, likely partly decoy).** The cyan centre-left block is four rows
+of roughly 9 bits; read as 8-bit ASCII they give non-words (`R r ` x`-type bytes), and the
+rows carry a deliberate stray non-binary digit (the "do not believe everything you see" hint).
+A more promising reading is that the blocks encode **11-bit BIP-39 word indices** (2048 = 2^11,
+and this is a 12-word BIP-39 seed), but the image renders the bits too faintly to extract the
+exact 11-bit values reliably in this environment: both contour and column-projection digit
+segmentation fail on the low-contrast `0` rings. Extracting these indices needs either a
+cleaner render of the image or careful manual pixel work. No seed assembled; candidate count
+against the escrow remains 0.
