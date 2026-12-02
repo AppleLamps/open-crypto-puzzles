@@ -60,12 +60,17 @@ the structure to work, not a solution.
      station transmission", tags: numbers station / creepy / unexplained). So the author did
      not record it; they reused it, and the clue is the spoken number groups and/or the title
      "Persephone 2 3". It has no captions, so there is no transcript to pull.
-   - **Blocked here**: the audio bytes could not be retrieved. YouTube returns HTTP 403 on its
-     media CDN to this datacenter IP across every player client (it wants logged-in cookies),
-     and third-party downloader/transcript services are blocked by the session's tool policy.
-     This needs a machine that can play the video (or a logged-in `yt-dlp --cookies`), then
-     Whisper or a by-ear transcription of the number groups. Numbers-station ASR is itself
-     noisy, so a careful human read of the groups is more reliable than raw Whisper.
+   - **DONE, 2026-12-02**: the audio was obtained (supplied by the human; YouTube 403s the
+     media CDN to this datacenter IP). The station speaks decimal numbers in groups, twice and
+     identically. Read as decimal ASCII the groups
+     `101 118 105 100 101 110 116 32 97 103 101 110 100 97` decode to **"evident agenda"**.
+   - **What it is**: neither "evident" nor "agenda" is a BIP-39 word, so the audio is **not two
+     literal seed words**. It reads as a clue/checkpoint phrase, which fits its placement (the
+     QR sits next to the ROT13 line "did you follow the link?"). Nearest BIP-39 cousins are
+     "evidence" and "agent", but mapping the phrase to those is unproven. Open question: does
+     "evident agenda" govern the *order* of the other words ("agenda" = sequence, "evident" =
+     given plainly), or is it flavor inherited from the original 2013 clip? Do not treat it as
+     solved seed words.
 2. **Solve the 6x11 word-search under a Caesar shift** (hours). Enumerate shifts 0-25 of the
    grid, and at each shift scan all 8 directions for BIP-39 words of length >= 3. The grid has
    66 cells; this is a bounded, offline search. Confirm: a consistent set of words that the

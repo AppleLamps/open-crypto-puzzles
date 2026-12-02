@@ -27,7 +27,14 @@
       "description": "A mysterious numbers station transmission",
       "tags": ["numbers station", "creepy", "unexplained"],
       "captions": "none (no subtitles, no auto-captions)",
-      "audio_access": "blocked here: YouTube returns HTTP 403 on the media CDN to this datacenter IP across all player clients (needs logged-in cookies); third-party download/transcript proxies are blocked by the session's tool policy. The raw audio was not retrieved."
+      "audio_obtained": "yes, supplied by the human 2026-12-02 (YouTube 403s the media CDN to this datacenter IP; a logged-in client fetched it)."
+    },
+    "audio_decode": {
+      "method": "the station speaks decimal numbers in groups, read as decimal ASCII code points; the sequence is spoken twice, identically",
+      "groups": [101,118,105,100,101,110,116,32,97,103,101,110,100,97],
+      "ascii": "evident agenda",
+      "bip39": "neither 'evident' nor 'agenda' is in the BIP-39 English wordlist, so the audio is not two literal seed words. Nearest BIP-39 words are 'evidence' and 'agent'. Treat 'evident agenda' as a clue or checkpoint phrase (the QR sits beside the ROT13 text 'did you follow the link?'), not as recovered seed words.",
+      "confidence": "high (decode is exact and self-consistent across both repeats)"
     },
     "confidence": "high"
   },

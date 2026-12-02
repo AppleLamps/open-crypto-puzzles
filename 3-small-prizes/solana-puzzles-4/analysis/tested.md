@@ -40,3 +40,16 @@ moon/"as above so below" reflection motifs. Several are deliberately noised, mat
 "do not believe everything you see" hint. `analysis/leads.md` maps each of the twelve hints
 onto these elements. Any assembled 12-word phrase goes through `tools/oracle.py`; a MATCH is
 the only thing that counts.
+
+## Update 2026-12-02: QR audio channel decoded
+
+| # | Hypothesis / check | Space | Method | Result | Witness | Date |
+|---|---|---|---|---|---|---|
+| 6 | The numbers-station audio behind the QR encodes data | 1 recording (221 s, spoken twice) | obtain the audio, read the spoken decimal groups as decimal ASCII code points | decodes exactly to "evident agenda" (`101 118 105 100 101 110 116 32 97 103 101 110 100 97`), identical on both repeats | n/a, deterministic decode, self-consistent across the two passes | 2026-12-02 |
+
+**Reading.** "evident" and "agenda" are **not** BIP-39 words, so the audio is not two literal
+seed words. It is a clue or checkpoint phrase (the QR sits beside the ROT13 line "did you
+follow the link?"). Nearest BIP-39 words are "evidence" and "agent". Whether the phrase names
+those two words, governs the order of the other channels' words, or is flavor inherited from
+the original 2013 clip is unresolved. No seed phrase assembled; candidate count against the
+escrow remains 0.
