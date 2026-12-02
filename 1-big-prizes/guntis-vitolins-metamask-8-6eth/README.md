@@ -172,6 +172,7 @@ Full ledger in [analysis/tested.md](analysis/tested.md). Summary:
 | Pool extended with short connecting words from the planted texts, fog-only, `fiber`+`fork` required | 18,657,475,200 derivations (of 298.5 billion enumerated) | checksum-aware CUDA engine (`engines/`) on a rented L40S, per-chunk witness protocol | 0 match | yes: 2 planted candidates recovered in every one of 412 chunks | 2026-08-23 |
 | RO1 plus `round` (the post's second planted tag) as a free post word | 7,860,627 derivations (of 125,766,000 arrangements) | reading-order enumeration, checksum, address compare | 0 match | yes: planted candidate containing `round` recovered | 2026-10-07 |
 | RO1 plus one free video word from the 181 untested on-screen and spoken words | 3,939,345,650 derivations (of 63,029,268,000 arrangements) | C enumerator cross-checked against the Python sweep, CUDA engine on 1 rented A100 | 0 match | yes: 3 planted targets found at the expected rows in all 816 units | 2026-10-07 |
+| Challenge video's YouTube tags, live page and 2020-06-13 capture | 10 tags, 13 tokens | tokenise, intersect with the wordlist, remove swept words | 0 new word (`top` only, already swept) | yes: the post's tags re-find `fork` and `round` | 2026-12-02 |
 
 Cumulative: approximately 35.4 billion candidate derivations tested across
 the metadata-era sweeps, all negative and individually witnessed, plus
@@ -231,13 +232,22 @@ word identification and re-orders the leads below.
    against it. About 2.78x10^11 derivations; the reading-order corner is
    already swept.
 
-5. **Read the challenge video's own YouTube tags** (minutes, by hand). The
-   author's written rules list "description, tags, title" as video channels, and
-   the post's planted tags are where `fork` and the unique tag `round` were found.
-   The swept pool indexes the video description only; no video tag has been read.
-   They sit in the page source of a 2020 archive capture of the video (look for
-   `"keywords"`). Confirmed by a tag word absent from the pool; killed by tags that
-   add nothing new.
+5. **KILLED 2026-12-02: read the challenge video's own YouTube tags.** The author's written
+   rules list "description, tags, title" as video channels. The 10 tags are in the page source
+   and are identical on the live page and in the Wayback capture of 2020-06-13: mining rig,
+   mining hardware, guntis vitolins, bitcoin, ethereum, top altcoins, altseason, portfolio,
+   altcoins for 2020, bitcoin generator. The only dictionary word is `top`, already swept.
+   Witnessed with the post's tags (`tools/check_video_tags.py --selftest`). Not read: the
+   video's tags as the author saw them before the 2020-06-13 capture.
+6. **New author statements from the challenge video's comments** (2026-12-02, no compute).
+   The comments hold his own replies from 2020, none of them previously in this folder, quoted
+   in `clues/author-posts.md`. They say that only written words are needed (so the spoken
+   channel is not part of the puzzle), that there are 12 words and "might be couple added on
+   top to be harder", and that the phrase must be in the right order. The comment section is
+   fully read (62 top-level comments and 32 of the 33 comments that have replies; the one
+   left is a spam comment): 14 replies by the author in all, 9 about the puzzle and all quoted. There
+   is no further author text there. His reply about "exact and order" that solvers quote is
+   not on this video, so it is unverified.
 
 Full notes: [analysis/leads.md](analysis/leads.md).
 
@@ -252,6 +262,7 @@ Full notes: [analysis/leads.md](analysis/leads.md).
 | `analysis/leads.md` | full notes behind the 4 ranked leads |
 | `images/01-seed-slot-grid.svg` | the 12-word seed grid, confirmed vs unknown |
 | `tools/oracle.py` | candidate checker, certified against the canonical BIP-0039 vector |
+| `tools/check_video_tags.py` | intersects the video's 10 YouTube tags with the wordlist and the swept pools; `--selftest` re-finds `fork` and `round` from the post's tags |
 | `tools/fig_slots.py` | generates images/01-seed-slot-grid.svg from data/seed-slots.json |
 | `tools/sweep_reading_order.py` | the reading-order sweep of `analysis/tested.md`; `--size` prints the closed form, `--selftest` plants and recovers a witness, `--run` is resumable |
 | `tools/floater_gen.c` | fast C enumerator for RO1 plus one free video word; emits checksum-valid rows in the same order as `sweep_coins.py` |

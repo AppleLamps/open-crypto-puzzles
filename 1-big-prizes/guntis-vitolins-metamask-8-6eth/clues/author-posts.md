@@ -132,3 +132,72 @@ Quoted from the hint 5 video description as archived by the Wayback Machine on
 The 6 and 6 split is therefore the author's own, not an inference. The escrow
 address given in the same rules block matches the address in `puzzle.json` and
 in `tools/oracle.py`.
+
+## What the author said in the comments of the challenge video itself
+
+Read 2026-12-02 from the comment section of
+https://www.youtube.com/watch?v=w4mpiuBP_aY (62 top-level comments and 32 of the 33 comments
+that have replies; YouTube's count of 138 includes replies; the one unread thread is under a
+spam comment). The channel owner wrote 14 replies there, 9 of them about the puzzle, all quoted
+below. These are replies by the channel owner, marked `author_is_creator` by the YouTube data, which YouTube
+dates "6 years ago", so 2020. They are separate from the hint-5 video threads quoted above.
+Spelling is his.
+
+On whether position matters, asked by a solver whether the word position counts for opening the wallet:
+
+> "Yes they have to be in the right order."
+
+On how many words there are, to a solver who counted about 36 dictionary words in the video
+text and kept producing valid but wrong phrases:
+
+> "There is 12 words , might be couple added on top to be harder."
+
+On whether the spoken part of the video is needed, to a solver who could not make out the last
+spoken word of the video:
+
+> "Youll need only written words."
+
+On how to use the phrase, to a solver who asked whether he had to post it:
+
+> "No you just open Ethereum wallet with 12 seed words"
+
+> "download metamask wallet to your browser. Click import wallet with seed words and then
+> insert 12seed words. That's it."
+
+On difficulty and hints, three separate replies (the second is quoted from its second half):
+
+> "I don't have so much to be so generous, it's sponsor ;) there will be hints in future
+> videos. It's quite large sum don't expect to be easy."
+
+To a solver who said the challenge could not be done, he answered that the word was wrong and added:
+
+> "... there will be hints later if none guessed ."
+
+> "nothing is easy in this life. But it can be done. There will be hints in future if nobody
+> will find answer."
+
+Asked whether he would post the solution once the address is emptied: "Yes of course, what
+makes you think I would ever do something like that."
+
+What these change and do not change:
+
+- "Youll need only written words" is the first direct author statement on the spoken channel.
+  It says the spoken captions are not needed. It is consistent with his spoken rules (on-screen
+  text, description, title, tags) and counts against treating the 110 spoken-only dictionary
+  words as free video slots. It does not exclude written text that appears on screen.
+- "might be couple added on top to be harder" is ambiguous. In context (the solver had just
+  counted 36 dictionary words in the video text) the natural reading is that a couple of extra
+  dictionary words were planted as decoys among the candidates; it can also be read as extra
+  words around the 12. It is not a statement about the position of any word.
+- "right order" answers a question about unlocking, that is, phrase order. It does not say
+  that reading order in the text equals phrase order; the hint 5 wording ("It's not
+  necessarily in its place in the order") is what supports that.
+- The MetaMask replies repeat that the wallet is imported from the 12 words, which is the
+  first account, `m/44'/60'/0'/0/0`. They do not rule out a later account.
+
+Two quotes in circulation are not here. In 2026 several solvers write that in 2020 the author
+answered "they have to be exact and order" when asked whether "hunter" could give "hunt".
+That reply is not in this video's comments, which are fully read, so it is unverified; it may be on a hint video or on the blog post. One reply
+under a 2026 comment that states "1, 5, 12 are fixed" and "yes there are decoy words" is
+signed by its writer as "another aspiring solver"; it is not the author and carries no weight.
+

@@ -207,3 +207,36 @@ in no authored 2020 surface. Verified against the archives on 2026-08-21
 a candidate because only `fog` appears in a written 2020 surface. This is what
 settles position 5 as `fog` (see "Retired: position 5 is settled" above) and it
 is the basis for `cloud` being dropped in sweep C1.
+
+## 2026-12-02: the video's tags are read, and the comments hold author replies
+
+**Lead 5, the video's own YouTube tags: killed.** Ten tags, identical on the live page and in
+the Wayback capture of 2020-06-13. One dictionary word, `top`, already swept. The post's tags
+were where `fork` and `round` came from; the video's add nothing. Witness and scope in
+`tested.md`. Not covered: the tags between 2020-02-12 and 2020-06-13.
+
+**New channel, read: the challenge video's comment section.** It contains replies by the
+author himself that this folder did not have; they are quoted in `clues/author-posts.md`.
+Read together with the existing hints:
+
+- "Youll need only written words." The spoken captions are not a channel. The 2026-10-07 sweep
+  treated 181 on-screen and spoken words as one free video slot; the 110 spoken-only words in
+  it are now unlikely, so a larger multi-slot sweep (lead 1, "2 or more of these words in the
+  same phrase", about 90 times larger) should be built from the on-screen words alone, which is
+  far smaller than 181. That is a sizing argument, not a result.
+- "There is 12 words , might be couple added on top to be harder." If it means planted decoy
+  dictionary words, they are among the text words already in the pool and change nothing about
+  which sweeps were run; they do mean a word that looks purposeful can be a decoy.
+- "Yes they have to be in the right order." About unlocking, so it supports phrase order
+  mattering, which every sweep here assumes.
+
+**The challenge video's comments are now fully read** (62 top-level comments, 32 of the 33 comments
+that have replies; the one left is a spam comment). The author wrote 14 replies there, 9 about
+the puzzle, and all 9 are quoted in `clues/author-posts.md`. There is nothing more to get from
+that page.
+
+**What would still help**, in order of cost: the comment sections of the hint videos, where the
+reply solvers quote ("exact and order") may sit, and of the blog post; and the video's
+on-screen words restricted to written text, with a multi-slot sweep sized from that list. The
+sweep is not something I can run here: the box has 4 CPU cores and no GPU.
+
