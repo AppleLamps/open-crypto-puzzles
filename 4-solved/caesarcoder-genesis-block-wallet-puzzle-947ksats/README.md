@@ -1,47 +1,41 @@
 # CaesarCoder: Genesis Block Wallet Puzzle (947,620 sats, [SOLVED])
 
-**Solved and paid.** Earlier research below is retained as a pre-payout record.
-
-On 2026-08-22 an anonymous author published a 252-byte OP_RETURN message in block 963,629:
-a Bitcoin wallet generated only from data in Satoshi's genesis block, "extremely low"
-entropy, nothing backed up. The prize sits in the first output of that same transaction, a
-P2WSH address, and it grows every time someone pays for a hint: the author answers questions
-on chain and relays every payment into the escrow. Eleven author messages so far fix the
-shape of the lock: a 2-of-2 multisig, both keys from one genesis field, no hash, a field you
-can read in The Times, the BIP48 level order, and since 2026-09-11 the root itself: a
-12-word BIP39 mnemonic whose entropy is genesis data, with a passphrase, and a genesis value
-as the BIP48 account number. The oracle is exact and offline. Two passes on 2026-08-29 had
-exhausted the mechanical readings of the earlier hints (611,008 keys, 5.7e11 ordered pairs,
-0 match, witnesses re-found); the two September answers, obtained by a reader who sent the
-exact questions drafted in this folder, re-bound the space to 128-bit windows of the genesis
-block plus a passphrase.
+On 2026-08-22 an author who at first stayed anonymous published a 252-byte OP_RETURN message in
+block 963,629: a Bitcoin wallet generated only from data in Satoshi's genesis block, "extremely
+low" entropy, nothing backed up. The prize was the first output of that same transaction, a 2-of-2
+P2WSH address, and it grew every time someone paid for a hint: the author answered questions on
+chain and relayed every payment into the escrow, from 25,000 sats to 947,620 sats in eight weeks
+and 123 transactions. On 2026-10-17 at 03:40 UTC a player swept all 117 outputs (935,266 sats net)
+and the author then signed a message with PGP: CaesarCoder, github.com/caesrcd. The solution was
+contributed by [Schum-io](https://github.com/Schum-io) (PR #44) and is replayed in
+`tools/verify_solution.py`: the coinbase text's hex, passphrase `Satoshi Nakamoto`, and one
+setting nobody searched, the PBKDF2 round count (181,505 and 200,913 instead of 2,048).
 
 ## At a glance
 
 | | |
 |---|---|
-| Author | anonymous, on-chain only (every message is an OP_RETURN sent to the escrow) |
+| Author | CaesarCoder ([github.com/caesrcd](https://github.com/caesrcd)), PGP fingerprint `E2A0 BF0D 72D7 4483 064D 4FF9 3049 5240 7A6E 5C38`, revealed on chain on 2026-10-17 |
 | Published | 2026-08-22, OP_RETURN in block 963,629 ([transaction](https://mempool.space/tx/b691de3657880d9a1eabd2783b1a9fa8c5313ced338495bf10e85727012d7a77)) |
-| Prize | 947,620 sats before payout |
+| Prize | 947,620 sats at the end (about $597 at BTC = $63,000, the 2026-08-16 snapshot); it started at 25,000 sats and grew with each paid question |
 | Chain | bitcoin |
 | Escrow | `bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj` ([explorer](https://mempool.space/address/bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj)) |
-| Last on-chain check | 2026-10-17 (upstream): swept on 2026-10-17 |
-| Status | SOLVED |
-| Puzzle type | multisig, raw-private-key |
-| Target format | P2WSH (v0), witness script `OP_2 <keyA> <keyB> OP_2 OP_CHECKMULTISIG`, both keys derived from one genesis-block field |
-| Certified oracle | yes: `tools/oracle.py --selftest` (certified against the BIP-173 P2WSH vector and a real 2-of-2 spent in block 963,629) |
-| What remains | Nothing; payout recorded below. |
+| Last on-chain check | 2026-10-17: 120 outputs funded, 120 spent, balance 0 |
+| Status | SOLVED; swept 2026-10-17, solution in this folder (contributed by Schum-io, PR #44) |
+| Puzzle type | multisig, bip39-seed |
+| Target format | P2WSH 2-of-2 (`OP_2 <keyA> <keyB> OP_2 OP_CHECKMULTISIG`), each key from its own 12-word BIP39 seed plus a passphrase, BIP48 path `m/48'/0'/account'/2'/<0;1>/*` |
+| Certified oracle | yes (`tools/oracle.py --selftest`); `tools/verify_solution.py` rebuilds both keys and reports MATCH |
+| What remains | nothing |
 | Series | none |
 
 ## The puzzle as published
 
-The author has no website, no forum thread and no handle. Everything is in OP_RETURN outputs
-of transactions paid to the escrow, readable by anyone. Verbatim texts with txids are in
-[clues/author-posts.md](clues/author-posts.md); the full ledger of the 18 transactions is in
+The author had no website, no forum thread and no handle until the end. Every message is an
+OP_RETURN in a transaction paid to the escrow. All 123 transactions, with every question and
+answer verbatim, are in [clues/author-posts.md](clues/author-posts.md) and
 [data/on-chain-dialogue.json](data/on-chain-dialogue.json).
 
-Announcement, 2026-08-22 19:45:38 UTC, block 963,629,
-`b691de3657880d9a1eabd2783b1a9fa8c5313ced338495bf10e85727012d7a77`:
+Announcement, 2026-08-22 19:45:38 UTC, block 963,629:
 
 > "I made a Bitcoin puzzle using information contained in the genesis block created by
 > Satoshi to generate the wallet. The entropy is extremely low. I didn't even need to back
@@ -53,195 +47,202 @@ Hint channel, 2026-08-23 01:51 UTC:
 > address, and I will reply with a hint. Larger payments receive better hints. Dust
 > transactions will be ignored."
 
-Answers given so far, in order (the questions are in the clues file):
+The answers that shaped the solution, in order (questions paraphrased, answers verbatim):
 
-| Date (UTC) | Author's answer |
-|---|---|
-| 2026-08-23 15:43 | "The witness script is a multisig." |
-| 2026-08-23 21:08 | "Two keys, both required. The rest is for you to derive." |
-| 2026-08-24 07:13 | "Yes, both keys use the same Genesis field, and there is no hash." |
-| 2026-08-24 14:32 | "Both keys are derived independently from Genesis." |
-| 2026-08-24 21:35 | "The Genesis Block is public. Which part of it matters is for you to discover." |
-| 2026-08-28 23:15 | "Solve it to find out. Maybe both. If you can't check the Genesis block, you can also use The Times newspaper!" (asked: "Prize Address? Genesis field 32 bytes or smaller?") |
-| 2026-08-28 23:50 | `Derivation rule: root -> multisig -> mainnet -> genesis_data -> script_type` (asked: "Can you give any hint about derivation offset/rule?") |
-| 2026-09-06 19:41 | "I can't give hints without a question. Low-value transactions get bad hints; dust will be ignored." (a player had sent 1,000 sats with "give another hint") |
-| 2026-09-10 21:33 | "root = the master key derived from the BIP39 seed; genesis_data = some data from the genesis block used as the BIP48 account number." (asked, 10,000 sats: "Root = Times text as BIP32 seed? BIP39? raw key? genesis_data = BIP48 account?") |
-| 2026-09-11 23:26 | "BIP39: 12 words; Passphrase: Y; Entropy: The data needed to solve it is publicly available in the genesis block." (asked, 10,000 sats: "BIP39 entropy: genesis bytes/puzzle text/img/other? words 12/24? passphrase Y/N?") |
-
-The corpus is the genesis block itself, 285 bytes, public since 2009-01-03
-([data/genesis-block.hex](data/genesis-block.hex)):
-
-| Field | Value | Size |
+| Date (UTC) | Question | Author's answer |
 |---|---|---|
-| version | 1 | 4 bytes |
-| previous block hash | 32 zero bytes | 32 bytes |
-| merkle root (also the coinbase txid) | `4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b` | 32 bytes |
-| time | 1231006505 (2009-01-03 18:15:05 UTC) | 4 bytes |
-| bits | 486604799 (`0x1d00ffff`) | 4 bytes |
-| nonce | 2083236893 (`0x7c2bac1d`) | 4 bytes |
-| block hash | `000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f` | 32 bytes |
-| coinbase scriptSig | `04ffff001d0104` + `45` + text | 77 bytes |
-| coinbase text | `The Times 03/Jan/2009 Chancellor on brink of second bailout for banks` | 69 bytes |
-| the newspaper's own headline | `Chancellor on brink of second bailout for banks` | 47 bytes |
-| coinbase output public key | `04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f` | 65 bytes |
+| 2026-08-23 | script type? | "The witness script is a multisig." |
+| 2026-08-23 | how many keys? | "Two keys, both required. The rest is for you to derive." |
+| 2026-08-28 | derivation rule? | `root -> multisig -> mainnet -> genesis_data -> script_type` (the BIP48 levels) |
+| 2026-09-10 | what is root? | "root = the master key derived from the BIP39 seed; genesis_data = some data from the genesis block used as the BIP48 account number." |
+| 2026-09-11 | words, passphrase? | "BIP39: 12 words; Passphrase: Y" |
+| 2026-09-14 | passphrase? | "Who received the first transaction?" |
+| 2026-09-15 | passphrase and entropy | "No, the passphrase is a name." and, on 2026-09-16, "It's a 128-bit digest." |
+| 2026-09-24 | both key origins (encrypted reply, decrypted by the buyer) | two different seeds, master fingerprints `0852014c` and `040e2791`, path `m/48'/0'/<account>'/2'` |
+| 2026-09-25 | what is hashed? | "It's a contiguous piece of the genesis block, exactly as a standard tool displays it" |
+| 2026-09-27 | which tools? | "bitcoin-cli, cut, jq, tr, sha256sum, iancoleman/bip39, OogaBoogaX/entropylab" |
+| 2026-09-30 to 10-03 | shape of the text | hex text, `cut -b N-M`, same length for both keys, passphrase letters and spaces only, same passphrase for both seeds |
+| 2026-10-05 | passphrase words | exactly two words, one space, each a given name or surname of the recipient |
+| 2026-10-06 | where the cut comes from | the raw block hex, copied from an explorer, the cut does not start at byte 1 |
+| 2026-10-07 | which explorer and length | mempool.space, the usual lowercase 570-character raw hex, hashed text of even length 66 or more |
+| 2026-10-09 | passphrase shape | the first word is shorter than the second; no word has exactly 3 letters |
+| 2026-10-10 | the "2^23" count of 2026-09-26 | cut ranges times passphrase forms |
+| 2026-10-14 | exact `tr` command | `tr -d '\n'` |
+| 2026-10-16 | counts | 1 to 32 passphrase forms, more than 2^17 cut ranges, no typo; both BIP48 accounts are the raw value of a named header field, one of them at least 2^22 |
+| 2026-10-16 and 17 | test vectors with "your own procedure and settings unchanged", passphrase `Test Example` | see "What is understood" |
 
 ## What is understood
 
 ### Mechanism
 
-The escrow is a native P2WSH output: the address encodes `sha256(witness script)`. The author
-states the witness script is a multisig with two keys, both required, so the script is
-`OP_2 <keyA> <keyB> OP_2 OP_CHECKMULTISIG` (71 bytes with compressed keys). The unknown is
-the pair of keys and their order in the script (two cases, both checked by the oracle).
+1. Take the raw genesis block as hex (570 characters, as served by mempool.space or
+   `bitcoin-cli getblock <hash> 0`), cut a contiguous range with `cut -b N-M`, strip the newline
+   with `tr -d '\n'`, and hash it with `sha256sum`.
+2. The first 32 hex digits of the digest are pasted into Ian Coleman's BIP39 tool as Hex entropy,
+   which gives 12 words. Two different cuts give the two cosigner seeds.
+3. A two-word name is the passphrase, the same for both seeds.
+4. Each seed gives a BIP48 account key `m/48'/0'/account'/2'`, the account being the raw value
+   of a header field (time 1231006505 or nonce 2083236893 are the fields above 2^22), and the
+   two account keys form `wsh(sortedmulti(2, ...))`.
 
-Reading of the hints, in the order they constrain the search:
+### The step everyone missed
 
-1. "You can also use The Times newspaper" points at the one genesis field a newspaper
-   contains: the coinbase text. Its first 32 bytes are exactly
-   `The Times 03/Jan/2009 Chancellor`, the size of a private key, which fits "Maybe both"
-   as an answer to "32 bytes or smaller": likely one key on 32 bytes, the other on fewer.
-2. "root -> multisig -> mainnet -> genesis_data -> script_type" is, word for word, the level
-   order of BIP48: `m / 48' / 0' / account' / script_type'`, with a genesis value in the
-   account slot. The nonce (2083236893), the timestamp and the bits value all fit under
-   2^31, so all three are valid hardened indexes. Script type 2' is native P2WSH.
-3. "Same field", "no hash", "derived independently": two roots built from the same text
-   without an explicit SHA-256 step (raw bytes, a BIP32 seed, or BIP39 entropy), then the
-   same BIP48 path; or one root and two accounts.
-4. Since 2026-09-10 and 2026-09-11 the root is named: "root" is the BIP32 master key of a
-   12-word BIP39 mnemonic, the mnemonic has a passphrase, its entropy is data from the
-   genesis block, and "genesis_data" is a genesis value used as the BIP48 account number.
-   A 12-word mnemonic carries 128 bits of entropy, so the entropy is a 16-byte window of
-   the 285-byte block (or of one field, since both keys use the same field). The passphrase
-   is the open unknown: the author says it exists, not what it is. The two keys being
-   "derived independently" from the same field now reads as two 16-byte windows of that
-   field (or one window with two accounts, or two passphrases). Passes 1 and 2 did not
-   cover a non-empty passphrase, so their negatives do not touch this model.
+On 2026-10-06 a player asked for a test vector: the text `000000000019d6689c08`, passphrase
+`Test Example`, "same wallet software as the puzzle". The author answered first word `host`,
+fingerprint `b7f4182b`, which is exactly the standard BIP39 result (PBKDF2-HMAC-SHA512, 2048
+rounds, salt `"mnemonic" + passphrase`). Searches were then run on that standard pipeline.
+
+On 2026-10-16 and 17 other players asked for vectors computed with "your own procedure and
+settings unchanged". For the same text and passphrase the author answered `3bc42789`, not
+`b7f4182b`. So the puzzle's own seed step differs from standard BIP39. Two hours after the last
+vector, the escrow was swept. The transaction that sent "My GPU searched everywhere except the
+PBKDF2 settings. Well played!" spends escrow outputs, so it comes from someone who held the keys.
+
+Author vectors for cosigner `0852014c`, passphrase `Test Example`, all computed with the puzzle
+settings:
+
+| Text fed to the pipeline | Master fingerprint |
+|---|---|
+| `cut -b 1-1` of the raw hex, or the literal text `0` | `e4caa034` |
+| `cut -b 2-2`, or the literal text `1` | `9fb54bad` |
+| `cut -b 3-3` | `e4caa034` |
+| `cut -b 1-4` | `e79c9765` |
+| `cut -b 1-66` | `9290f941` |
+| `cut -b 263-400` | `68ab4226` |
+| `cut -b 1-2000` | `8b9b2fea` |
+| `cut -b 2-67` | `c85bcea3` |
+| the literal text `000000000019d6689c08` | `3bc42789` (the 2026-10-06 standard answer was `b7f4182b`) |
+
+The missing setting is the PBKDF2 round count: 181,505 for cosigner `0852014c` (see
+"Solution"). With it, 8 of the 9 vectors above reproduce exactly, `3bc42789` included (2,048
+rounds gives `b7f4182b`). The one that does not is `c85bcea3` for `cut -b 2-67`: 181,505 rounds
+give `d463151e` (with a final newline `f1f02043`), so that answer looks like an author error. My
+earlier search had stopped at 30,000 rounds.
 
 ### Derivation and oracle
 
 ```
 python3 tools/oracle.py --selftest              # must print SELFTEST OK
 python3 tools/oracle.py <keyA hex> <keyB hex>   # 32-byte private keys or 33/65-byte public keys
-python3 tools/oracle.py --stdin                 # one "keyA keyB" pair per line
 ```
 
-The oracle rebuilds the 2-of-2 script in both key orders, hashes it, and compares all 32
-bytes with the published witness program
-`4dae67a9872f1402109f9670276afc2c0758f895aafddcd089795771b7964833`. No network, no false
-positive. Measured on one CPU core: about 1,200,000 pairs/s once public keys exist, about
-37,000 private-to-public derivations/s in Python.
-
-### Certified against
-
-1. The BIP-173 test vector for a P2WSH program
-   (`1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262` to
-   `bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3`).
-2. A real 2-of-2 P2WSH spent in the same block as the announcement, transaction
-   `47ded3504e855ce418e46eeca4694b55a623d1e23a8e3c83292abbcf9cee9f7a`, input 0: the two
-   public keys revealed in its witness, rebuilt into the script, hash to the address of the
-   output it spends, `bc1q6vpcc5vdrg0dh0k4edkuvamvn27mwr4crxgl94yva9v9z240vysqr89ddy`.
-3. Private key 1 derives the generator point, compressed and uncompressed.
-4. Negative control: that revealed pair does not match the escrow.
+The oracle rebuilds the 2-of-2 script in both key orders, hashes it, and compares all 32 bytes
+with the witness program `4dae67a9872f1402109f9670276afc2c0758f895aafddcd089795771b7964833`.
+Certified against the BIP-173 P2WSH vector and a real 2-of-2 spent in block 963,629
+(tx `47ded3504e855ce418e46eeca4694b55a623d1e23a8e3c83292abbcf9cee9f7a`).
 
 ### Established facts
 
-1. The escrow holds 168,779 sats in 24 unspent outputs as of 2026-09-12, checked on
-   mempool.space (142,779 sats in 18 outputs on 2026-08-29). The first funding (20,000 sats) confirmed in block
-   963,517 on 2026-08-22 02:45 UTC, 17 hours before the announcement.
-2. Every payment sent with a question ends up in the escrow. Four questions were paid
-   directly to the author's change addresses (12,909, 32,357, 6,465 and 12,963 sats); the
-   author re-posted each question to the escrow with the same amount minus fees, then
-   posted the answer. So the jackpot is the sum of all hint payments plus the author's
-   own 30,000 sats. Traced from the transaction inputs in `data/on-chain-dialogue.json`.
-3. The author uses a fresh P2WPKH change address for every message and keeps a separate
-   1,000,000 sats output untouched (`bc1qw8uecdjvuedtkg4s2kku4s2ak9r2cm59khclfr`, funded
-   2026-08-22 from the same source as the escrow). Response time to a paid question was
-   between 1 and 10 hours in every case so far.
-4. Only two wallets have asked questions: one asked 5 questions on 2026-08-23 and
-   2026-08-24 (about 77,000 sats paid in total), the other asked 3 on 2026-08-28. The
-   first one had split its coins into 5 equal outputs of 66,020 sats on 2026-08-06, 16
-   days before the puzzle existed. I record this as an observation only.
-5. The two 2026-08-28 answers ("The Times newspaper", the derivation rule) are absent from
-   every press article I found; the articles cover the announcement and the first two
-   answers, and report the jackpot at 125,779 sats, its value on 2026-08-24.
-6. The word "genesis_data" sits exactly where BIP48 puts the account index; the nonce is
-   the only genesis integer that lands under 2^31 by chance (time and bits do so by
-   construction).
-7. The literal readings of hints 7 and 8 do not produce the keys: 447,916 distinct public
-   keys built from the coinbase text and the other genesis fields (raw windows, BIP32 seeds
-   and BIP39 entropy along 214 paths including every BIP48 path with a genesis integer as
-   account), paired every way, give 0 match against the escrow, with the witness pair
-   re-found at head, middle and tail. 2.0e11 ordered pairs in 103 s on one RTX 5080,
-   2026-08-29 (`analysis/tested.md`). The two 2026-08-28 hints therefore describe a
-   construction with at least one step I have not modeled, most likely how "root" is built.
-8. The library-specific root constructions do not produce the keys either: hashed roots
-   (SHA-256, double SHA-256, hash160, SHA-512 of the text as key, seed or entropy), a raw
-   64-byte extended key cut from the text, and a raw key with a zero chain code, along the
-   same 214 paths, add 165,064 keys; the union of 611,008 keys paired every way gives 0
-   match, witnesses re-found, 3.7e11 ordered pairs in 89 s, 2026-08-29. "root" is therefore
-   not any standard function of the coinbase text on these paths.
+1. The escrow received 120 outputs, 947,620 sats in total, every one of them spent on
+   2026-10-17 (mempool.space, checked the same day).
+2. The sweep, `1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b` in block
+   971,803, spends 117 outputs and pays 935,266 sats to
+   `bc1qdu8mh9qjtjhy89mvhmcgf66ul6ld92rdr6qzad`. Two later transactions spend the last outputs:
+   `4b2d29ec` (with the PBKDF2 message) and `d25aa1b7`.
+3. The receiving address had asked two paid questions before: 10,000 sats on 2026-09-14 and
+   51,000 sats on 2026-09-24 for the two public keys. From that address alone the solver spent
+   about 62,000 sats including fees; it may have used other addresses too. On 2026-10-17 it sent
+   10,000 sats to the author's address and a thank-you note to the escrow.
+4. The author's PGP message (`473a314b`, 2026-10-17 17:01 UTC) names CaesarCoder and
+   github.com/caesrcd, whose public repositories are Bitcoin node tools.
+5. Several paid answers were encrypted to the asker and are unreadable to anyone else: the public
+   keys (three buyers), the BIP48 accounts (two buyers, likely declined: the author refused
+   every request for a value that isolates one secret), and one exchange with the solver on
+   2026-10-16.
 
 ## What has been tested
 
-Full ledger in [analysis/tested.md](analysis/tested.md), including the exact list of texts,
-windows, readings and derivation paths. Reproduce with `tools/candidates.py --write --pass 2`
-(about 17 s on 22 cores) and `engines/p2wsh_2of2_pairs` (about 90 s on one RTX 5080), then
-`tools/candidates.py --verify` on the hits file.
+Full ledger in [analysis/tested.md](analysis/tested.md). Every negative below assumed the
+standard BIP39 seed step (2,048 rounds). The last two rows did contain the right cut and the
+right passphrase, so the round count alone hid the answer from them.
 
 | Hypothesis | Space | Method | Result | Witness | Date |
 |---|---|---|---|---|---|
-| Pass 1, families A to D: literal readings of hints 7 and 8 (raw keys, BIP32 seeds, BIP39 entropy from the coinbase text and the other fields, 214 paths), every ordered pair | 447,916 keys, 200,634,118,084 ordered pairs | CPU key generation (`tools/candidates.py`), GPU pairing and SHA-256 (`engines/p2wsh_2of2_pairs.cu`), exact 32-byte compare, every hit re-derived on CPU | 0 match | yes: revealed 2-of-2 pair at head, middle and tail, 9 of 9 ordered combinations re-found, `exhausted=yes` | 2026-08-29 |
-| Pass 2, A to D plus E (hashed roots), F (raw 64-byte extended key from the text), G (raw key with zero chain code), same 214 paths, every ordered pair of the union | 611,008 keys, 373,338,108,196 ordered pairs | same pipeline, `tools/candidates.py --pass 2` | 0 match | yes: same witness protocol, 9 of 9 re-found, `exhausted=yes` | 2026-08-29 |
-| Six further constructions by @BorisLoveDev (PR #21): the texts directly as BIP39 sentences, the newspaper date as an integer seed, a date-prefix mnemonic, text bytes as derivation-path indices, zero roots, and 15 hardening patterns over m/48'/0'/account/script | about 42 million new ordered pairs across the six families (1,648,656 + 26,378,496 + 2,060,820 + 576 + 732,736 + 11,150,784) | CPU pairing on the same 2-of-2 program, exact 32-byte compare | 0 match | yes: revealed pair at head, middle and tail; I replayed all six locally with identical counts | 2026-09-05 |
-| Pass 3, the September model (2026-09-12): 12-word BIP39 mnemonic whose entropy is a 16-byte window of genesis data (every window of the raw 285-byte block, of the merkle root and block hash in both byte orders, of the coinbase text, headline, scriptSig, header and coinbase public key, plus the header integers zero-padded and as decimal strings: 329 entropies), 53 passphrases (empty as control, the coinbase text, the headline, The Times, Satoshi, genesis, bitcoin, the header integers, the hashes in hex and a dozen short words from the author's messages), BIP48 `m/48'/0'/a'/s'` with a in {0, 1, 2, 3, 50, 2009, 285, bits, time, nonce} and s in {0', 1', 2'}, suffix empty, /0/0 or /0/1; every ordered pair | 1,569,330 keys, 2.463e12 ordered pairs | CPU BIP39/BIP32 generation (25 s on 22 cores), GPU pairing and SHA-256 (`engines/p2wsh_2of2_pairs.cu`, 4.18e9 pairs/s, 589 s), exact 32-byte compare | 0 match | yes: revealed 2-of-2 pair at head, middle and tail, 9 of 9 ordered combinations re-found, `exhausted=yes` | 2026-09-12 |
+| Passes 1 and 2: literal readings of the August hints (raw keys, BIP32 seeds, BIP39 entropy, hashed roots, 214 paths), every ordered pair | 611,008 keys, 3.7e11 ordered pairs | CPU keys, GPU pairing, exact compare | 0 match | yes, 9 of 9 | 2026-08-29 |
+| Pass 3: 329 entropies from 16-byte windows times 53 passphrases times BIP48 accounts | 1.57e6 keys, 2.46e12 pairs | same | 0 match | yes, 9 of 9 | 2026-09-12 |
+| Seed fingerprints: every substring of every bitcoin-cli and explorer output line, as is or uppercase, with or without a newline, times up to 7.3 million name spellings (Hal Finney and Satoshi Nakamoto, case variants, hashcat rules) | 8.32e10 seeds over 28 runs (sum of the per-run reports) | GPU master fingerprint against `0852014c` and `040e2791` | 0 seed | yes, 3 of 3 per run | 2026-09-24 to 10-05 |
+| Every substring of the 570-character raw hex times 20 two-word names that fit the 2026-10-09 shape, 8 case forms each | 2.5e7 seeds | same | 0 seed | yes, 3 of 3 | 2026-10-11 |
 
 ## Open leads, ranked
 
-These are historical leads, not an active prize.
-
-1. **Ask the author for the passphrase's nature** (needs a person; 10,000 sats bought each
-   September answer within the hour). Pass 3 (below, 2026-09-12) says that under the
-   September model the passphrase is none of 53 obvious readings of the block, so it is the
-   one unknown left. Draft, 79 bytes:
-   `Passphrase: from genesis text/Times headline/other? Same 16 genesis bytes both keys?`
-   The two questions drafted here on 2026-08-29 were sent by a reader on 2026-09-10 and
-   2026-09-11 and both were answered; that is the working channel.
-2. **Pass 3 wave 2** (about 15 minutes on one GPU): the same model with the coinbase text
-   without spaces, lowercased, the hashes as hex ASCII, and every substring of the coinbase
-   text (3 to 69 bytes) as passphrase. Cheap, but it only tests more guesses at the same
-   unknown; the question above tests it directly.
-3. **Watch the channel** (minutes). Re-read the escrow's transactions before any work:
-   a new OP_RETURN from the author's change chain is a new constraint; a spend closes the
-   puzzle. The author's current change address (unspent on 2026-09-12) is
-   `bc1qw720l9e6g4a675vfraghzm93gvyw8s2fjgtdxy`; it moves with every message.
+None: the puzzle is solved and the solution is reproduced below.
 
 ## Solution
 
-The payer swept the prize; the upstream solution record was contributed by Schum-io (PR #44). This is the same puzzle as the former Genesis Block Wallet entry.
+Contributed by [Schum-io](https://github.com/Schum-io) in PR #44, opened 2026-10-17 06:18 UTC,
+under three hours after the sweep, when no other source had the answer. The author acknowledged
+the solve on chain ("Shoutout to the player who cracked the puzzle!").
 
-- Payout: [935266 sats on 2026-10-17](https://mempool.space/tx/1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b).
-- Source: [upstream solved record](https://github.com/floflo777/open-crypto-puzzles/tree/7de768108516846ff6f694737c325b8744e77377/4-solved/caesarcoder-genesis-block-wallet-puzzle-947ksats).
+| | |
+|---|---|
+| Date | 2026-10-17 03:40:20 UTC, block 971,803 |
+| Payout | 935,266 sats to `bc1qdu8mh9qjtjhy89mvhmcgf66ul6ld92rdr6qzad` ([transaction](https://mempool.space/tx/1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b)) |
+| Answer | mnemonic from `cut -b 263-400` of the raw hex, passphrase `Satoshi Nakamoto`, PBKDF2 rounds 181,505 and 200,913, both keys at `m/48'/0'/1231006505'/2'/0/0` |
+| Key material disclosed | yes (the escrow is empty) |
+
+1. Take the raw genesis block as one lowercase hex line of 570 characters
+   ([data/genesis-block.hex](data/genesis-block.hex), the same bytes mempool.space serves at
+   `/api/block/<hash>/raw`).
+2. `cut -b 263-400 | tr -d '\n'`: the 138 hex characters of the coinbase text,
+   `5468652054696d6573...62616e6b73`, which decode to
+   `The Times 03/Jan/2009 Chancellor on brink of second bailout for banks`.
+3. `sha256sum` of those 138 ASCII characters; the first 32 hex digits of the digest are the
+   128-bit entropy `c020f55f60b8193bd5cac836769dbf76`.
+4. The entropy as 12 English BIP39 words:
+
+```
+scan amateur fit scrap light over fire flip cushion reject hurt ugly
+```
+
+5. BIP39 passphrase `Satoshi Nakamoto` (capital initials, one space), the same for both cosigners.
+6. Seed = PBKDF2-HMAC-SHA512(mnemonic, "mnemonic" + passphrase, rounds, 64 bytes) with a
+   non-standard round count per cosigner; the two cosigners share one mnemonic:
+
+| Cosigner | PBKDF2 rounds | Reading | Master fingerprint | Public key at `m/48'/0'/1231006505'/2'/0/0` |
+|---|---|---|---|---|
+| A | 181505 | 18:15:05 UTC, the genesis time | `0852014c` | `027b497b1d82986ebe11bca71108ca43446c00edb069cc839638a0b76529130906` |
+| B | 200913 | 2009/1/3, the genesis date | `040e2791` | `033614b02e8e3aeeed9e14ac67839f85d54b694eafd91ca07f1afeb06510832ec1` |
+
+7. Witness script `OP_2 <A> <B> OP_2 OP_CHECKMULTISIG`; its SHA-256 is the escrow's witness
+   program, so `tools/oracle.py` reports `MATCH order=AB`.
+
+```
+python3 tools/verify_solution.py   # replays steps 1 to 7 and asserts every intermediate value
+```
+
+Checked independently on 2026-10-18: both public keys give a MATCH with a separate oracle, and
+the round count reproduces the author's published test vectors (see "The step everyone missed").
+
+What it teaches: the one parameter nobody searched is one that a BIP39 tool exposes as a custom
+field. Several passes here had the right cut and the right passphrase; the round count was never
+asked about. When an author names the tools, enumerate every setting those tools let a user
+change, not only the ones the BIPs fix. And a test vector certifies a setting only when it is
+computed with the puzzle's own settings: the 2026-10-06 vector was standard, the 2026-10-16
+vectors were not.
 
 ## Files in this folder
 
 | Path | What it is |
 |---|---|
-| `clues/author-posts.md` | every OP_RETURN of the dialogue, verbatim, with txid, block and time |
-| `data/genesis-block.hex` | the raw genesis block, 285 bytes, as served by any node or explorer |
-| `data/on-chain-dialogue.json` | the 24 escrow transactions: sender attribution, amounts, decoded OP_RETURN, fetched 2026-09-12 |
-| `analysis/tested.md` | the negatives ledger: passes 1 and 2 in full, with their exact scope |
-| `analysis/leads.md` | full notes behind the ranked leads, with family sizes and the two killed passes |
-| `tools/oracle.py` | candidate checker: two keys to 2-of-2 P2WSH, both orders, exact match; `--selftest` |
-| `tools/candidates.py` | key generator for passes 1 and 2 (families A to G, labeled), witness insertion, targets file, CPU re-derivation of GPU hits |
+| `clues/author-posts.md` | all 123 escrow transactions with their OP_RETURN text, verbatim |
+| `data/on-chain-dialogue.json` | the same ledger as data: attribution, amounts, inputs, text, fetched 2026-10-17 |
+| `data/genesis-block.hex` | the raw genesis block, 285 bytes |
+| `analysis/tested.md` | the negatives ledger with exact scope |
+| `analysis/leads.md` | notes behind the leads, kept as written while the puzzle was open |
+| `tools/oracle.py` | two keys to 2-of-2 P2WSH, both orders, exact match; `--selftest` |
+| `tools/verify_solution.py` | rebuilds both keys from `data/genesis-block.hex` and checks them with the oracle (by Schum-io, PR #44) |
+| `tools/candidates.py` and the `check_*.py` scripts | key generators for passes 1 to 3 and the contributed constructions |
 
 ## Sources
 
 - Announcement transaction, block 963,629, 2026-08-22: https://mempool.space/tx/b691de3657880d9a1eabd2783b1a9fa8c5313ced338495bf10e85727012d7a77
 - Escrow address and full dialogue: https://mempool.space/address/bc1qfkhx02v89u2qyyyljeczw6hu9sr437y44t7ae5yf09thrdukfqesnjg2wj
+- Sweep transaction, 2026-10-17: https://mempool.space/tx/1c70c4745fad5bf891b9ee2a9f8b0b5cd3f328eb847eb09c9bebb92f5f7e900b
+- Author's signed message, 2026-10-17: https://mempool.space/tx/473a314bcb3f5abc8dc4500e8d0ab80525ff65a846d55406c1e1e10fa8c8e46c
+- Author on GitHub: https://github.com/caesrcd
 - Galaxy Research, first public report, X, 2026-08-23: https://x.com/glxyresearch/status/2091349771952742566
-- crypto.news, "Bitcoin puzzle hides wallet key in Genesis Block data", 2026-08-23: https://crypto.news/bitcoin-puzzle-hides-wallet-key-in-genesis-block-data/
-- U.Today, 2026-08-23: https://u.today/satoshis-code-reopened-someone-just-deciphered-bitcoin-puzzle-into-genesis-block-data
-- Blockmedia (Korean), 2026-08-23: https://www.blockmedia.co.kr/archives/1131026
-- Genesis block, Bitcoin Wiki: https://en.bitcoin.it/wiki/Genesis_block
+- crypto.news, 2026-08-23: https://crypto.news/bitcoin-puzzle-hides-wallet-key-in-genesis-block-data/
+- Tools named by the author: https://iancoleman.io/bip39/ and https://github.com/OogaBoogaX/entropylab
 
-Credits: @BorisLoveDev (PR #21): the six 2026-09-05 bounded constructions and their scripts.
+Credits: @Schum-io (PR #44) for the solution and `tools/verify_solution.py`; @BorisLoveDev (PR #21) for the six 2026-09-05 bounded constructions; the players who
+paid for the questions quoted above.

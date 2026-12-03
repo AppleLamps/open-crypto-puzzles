@@ -250,3 +250,25 @@ The quote solvers attribute to him ("they have to be exact and order", about "hu
 challenge video, so it is unverified. The video of the mining guide (`03wXiMczCXk`) has 229
 comments, of which I read the newest 20 top-level ones and the pinned thread; the rest is
 unread.
+
+
+## Reported by profesor1234 (issue #38, 2026-10-18)
+
+Verified 2026-12-02: the "only written words" reply below is real. It is in the comments of the
+challenge video and is quoted verbatim, with its thread, in "What the author said in the comments
+of the challenge video itself" above. The hint 5 wording that follows is as reported in issue #38
+and has not been re-checked against the video here.
+
+Author reply that retires the spoken-audio channel of lead 1, on the challenge video
+https://www.youtube.com/watch?v=w4mpiuBP_aY :
+
+- @ZeIronDucK: "I really can't hear what's the last word you saying in video ... and I guess Im needing it"
+- @GuntisVitolins: "Youll need only written words."
+
+Hint-5 verbatim, https://www.youtube.com/watch?v=ZjBJKooVmuE at 17:25:
+
+> "so the last hint we are giving out is a keyboard fork so it's f o r k that's a keyword it's not
+> necessarily uh in order um it's one of the keywords from the seed wallet"
+
+This is the primary support for treating `fork` as a literal list member at a free position. Minor
+timestamp corrections on the current uploads: hint 4 at 15:15 (not 15:26), hint 5 at 17:25 (not 17:28).

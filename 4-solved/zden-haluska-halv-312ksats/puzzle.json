@@ -48,8 +48,8 @@
     "oracle_certified": true,
     "certified_against": "a standard public vector, private key 1 (the generator point); the puzzle's own waveform reading is not itself certified"
   },
-  "difficulty_left": "none",
-  "difficulty_note": "The published solution is credited to its author and Will Adcox in the upstream record.",
+  "difficulty_left": "external-info",
+  "difficulty_note": "solved on 2026-11-19; the waveform is 8 halving sections of 32 columns, each column one of 4 levels; rotate section s by 4s columns, weight it by the block subsidy 50 / 2^s, sum per column and round to get one key byte; my 59-lobe reading and its 118-bit capacity limit were wrong",
   "tested_total": {
     "candidates": 500000400,
     "families": 5,
@@ -60,25 +60,25 @@
       "rank": 1,
       "title": "a hint published by the author (none exists yet for this puzzle)",
       "cost": "needs a person",
-      "status": "open"
+      "status": "closed"
     },
     {
       "rank": 2,
       "title": "certify the oracle with a known-good vector",
       "cost": "minutes, already done in this folder",
-      "status": "open"
+      "status": "closed"
     }
   ],
   "solutions": [
     {
       "lot": "main",
       "date": "2026-11-19",
+      "answer": "d27c417d97ccdc0e2ce3291e47b1ee836a5354c4d68f554393dd8d6c4862c999",
+      "key_material_disclosed": true,
       "payout_txid": "b7fe480c68c1e600355393bc8005e01526340e2db3218aabe82a9439ead34439",
       "payout_amount": "311600 sats",
       "payout_to": "bc1q8s0s2aurnr3737na8kjgyt2wct9ymsa3c4qnp9",
-      "explorer": "https://mempool.space/tx/b7fe480c68c1e600355393bc8005e01526340e2db3218aabe82a9439ead34439",
-      "answer": "The published solution is credited to its author and Will Adcox in the upstream record.",
-      "key_material_disclosed": false
+      "explorer": "https://mempool.space/tx/b7fe480c68c1e600355393bc8005e01526340e2db3218aabe82a9439ead34439"
     }
   ],
   "artifacts": [
@@ -100,6 +100,12 @@
       "title": "Zden's puzzle site",
       "url": "https://crypto.haluska.sk/",
       "date": "2026-08-16",
+      "archived": null
+    },
+    {
+      "title": "issue #62, sweep reported by DevinDking",
+      "url": "https://github.com/floflo777/open-crypto-puzzles/issues/62",
+      "date": "2026-11-19",
       "archived": null
     },
     {
