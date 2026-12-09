@@ -26,6 +26,17 @@ accounts). Confirms: a word not present in any prior candidate pool turns up and
 the others, derives the target. Kills: a systematic relisting reproduces the same pool already
 tested, closing this as a source of new candidates.
 
+Done 2026-12-09, mostly killed: I relisted every word on the collage from the image itself
+(`data/word-inventory.json`, 140 distinct words, each tagged BIP39, old-Electrum, both or
+neither, with the region it sits in). Every word that carries a visible marking device
+(underline, case change, label on a hand or shaft, extra word, odd colour) is already in a tested
+pool. The one new marked element is `After` in the micro-text, drawn in a second, larger hand;
+it is not a BIP39 word, and as a passphrase on the main pinned shape it gives 0 match
+(`analysis/tested.md`). The relist did not surface any word that would change the pools. The
+dial rule from the rune decode ("sum of two numbers") is already how the contributed campaign
+assigns slots 1, 3, 9, 11 and 13, with one or two open slots over the full list run clean; what
+that rule leaves open is 3 or more unknown words, or a different reading of slots 9 and 11.
+
 Contributed 2026-11-04: a clue-by-clue reading of the image, with crops and what each reading
 was searched against, is in [Desalzes/bnw-0.2btc-analysis](https://github.com/Desalzes/bnw-0.2btc-analysis#the-clues). It ranks words
 by visible hiding devices (tiny labels, case and colour changes) rather than by the community

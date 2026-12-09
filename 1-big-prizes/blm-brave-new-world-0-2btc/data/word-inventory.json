@@ -1,0 +1,1146 @@
+{
+ "date": "2026-12-09",
+ "method": "independent read of the published PNG at 2x to 6x zoom, region by region; wordlist membership checked against the BIP39 English and old-Electrum v1 lists",
+ "words": [
+  {
+   "word": "find",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "header (FIND THE SEED PHRASE IN THE THIS PICTURE)"
+   ]
+  },
+  {
+   "word": "the",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "header (FIND THE SEED PHRASE IN THE THIS PICTURE)",
+    "header (FIND THE SEED PHRASE IN THE THIS PICTURE)",
+    "title (WELCOME TO THE BRAVE NEW WORLD)",
+    "COVID sign and vial",
+    "Liberty tablet and faint text beside the statue",
+    "Liberty tablet and faint text beside the statue",
+    "monument: 13th Amendment section 1 ('subject' underlined)",
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "seed",
+   "lists": "bip39",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "header (FIND THE SEED PHRASE IN THE THIS PICTURE)"
+   ]
+  },
+  {
+   "word": "phrase",
+   "lists": "bip39",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "header (FIND THE SEED PHRASE IN THE THIS PICTURE)"
+   ]
+  },
+  {
+   "word": "in",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "header (FIND THE SEED PHRASE IN THE THIS PICTURE)"
+   ]
+  },
+  {
+   "word": "this",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "header (FIND THE SEED PHRASE IN THE THIS PICTURE)",
+    "Liberty tablet and faint text beside the statue",
+    "monument graffiti"
+   ]
+  },
+  {
+   "word": "picture",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "header (FIND THE SEED PHRASE IN THE THIS PICTURE)"
+   ]
+  },
+  {
+   "word": "welcome",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "title (WELCOME TO THE BRAVE NEW WORLD)"
+   ]
+  },
+  {
+   "word": "to",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "title (WELCOME TO THE BRAVE NEW WORLD)",
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "brave",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "title (WELCOME TO THE BRAVE NEW WORLD)"
+   ]
+  },
+  {
+   "word": "new",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "title (WELCOME TO THE BRAVE NEW WORLD)"
+   ]
+  },
+  {
+   "word": "world",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "title (WELCOME TO THE BRAVE NEW WORLD)"
+   ]
+  },
+  {
+   "word": "order",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "yellow script over the face-tracking line",
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  },
+  {
+   "word": "and",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "yellow script over the face-tracking line"
+   ]
+  },
+  {
+   "word": "stability",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "yellow script over the face-tracking line"
+   ]
+  },
+  {
+   "word": "covid",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "COVID sign and vial"
+   ]
+  },
+  {
+   "word": "is",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "COVID sign and vial",
+    "COVID sign and vial",
+    "Liberty tablet and faint text beside the statue"
+   ]
+  },
+  {
+   "word": "a",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "COVID sign and vial",
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "hoax",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "COVID sign and vial"
+   ]
+  },
+  {
+   "word": "killer",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "COVID sign and vial"
+   ]
+  },
+  {
+   "word": "stop",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "STOP sign with fist",
+    "slogan column"
+   ]
+  },
+  {
+   "word": "black",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "lives",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "matter",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "no",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "slogan column",
+    "slogan column"
+   ]
+  },
+  {
+   "word": "justice",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "peace",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "end",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "police",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "brutality",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "killing",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "us",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "not",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "one",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "more",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "slogan column"
+   ]
+  },
+  {
+   "word": "i",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "Floyd portrait caption"
+   ]
+  },
+  {
+   "word": "cant",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "Floyd portrait caption"
+   ]
+  },
+  {
+   "word": "breathe",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "Floyd portrait caption",
+    "bust neckerchief (partly legible)"
+   ]
+  },
+  {
+   "word": "blm",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "Liberty tablet and faint text beside the statue"
+   ]
+  },
+  {
+   "word": "pay",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "Liberty tablet and faint text beside the statue"
+   ]
+  },
+  {
+   "word": "for",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "Liberty tablet and faint text beside the statue",
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "future",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "Liberty tablet and faint text beside the statue"
+   ]
+  },
+  {
+   "word": "first",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "Liberty tablet and faint text beside the statue"
+   ]
+  },
+  {
+   "word": "prediction",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "Liberty tablet and faint text beside the statue"
+   ]
+  },
+  {
+   "word": "only",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "Liberty pedestal (lowercase 'real')"
+   ]
+  },
+  {
+   "word": "real",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "Liberty pedestal (lowercase 'real')"
+   ]
+  },
+  {
+   "word": "bitcoin",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "Liberty pedestal (lowercase 'real')"
+   ]
+  },
+  {
+   "word": "tower",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "dial hand labels",
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "moon",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "dial hand labels"
+   ]
+  },
+  {
+   "word": "food",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "Space Needle shaft label"
+   ]
+  },
+  {
+   "word": "rerum",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "cognoscere",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "causas",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "fiat",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "justitia",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "et",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "pereat",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "mundus",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "ubi",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "bene",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "ibi",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "patria",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "seal mottos (mirrored)"
+   ]
+  },
+  {
+   "word": "section",
+   "lists": "bip39",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "neither",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "slavery",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "nor",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "involuntary",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "servitude",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "except",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "as",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "punishment",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "crime",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "whereof",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "party",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "shall",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)",
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "have",
+   "lists": "bip39",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "been",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "duly",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "convicted",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "exist",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "within",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "united",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "states",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "or",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "any",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "place",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "subject",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "their",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "jurisdiction",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument: 13th Amendment section 1 ('subject' underlined)"
+   ]
+  },
+  {
+   "word": "vs",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "election panel and cipher row"
+   ]
+  },
+  {
+   "word": "tuesday",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "election panel and cipher row"
+   ]
+  },
+  {
+   "word": "fuck",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument graffiti"
+   ]
+  },
+  {
+   "word": "shit",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "monument graffiti"
+   ]
+  },
+  {
+   "word": "esse",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "bottom-right proverb"
+   ]
+  },
+  {
+   "word": "quam",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "bottom-right proverb"
+   ]
+  },
+  {
+   "word": "niger",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "bottom-right proverb"
+   ]
+  },
+  {
+   "word": "es",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "bottom-right proverb"
+   ]
+  },
+  {
+   "word": "sic",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "bottom-right proverb"
+   ]
+  },
+  {
+   "word": "dixit",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "bottom-right proverb"
+   ]
+  },
+  {
+   "word": "caccabus",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "bottom-right proverb"
+   ]
+  },
+  {
+   "word": "ollae",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "bottom-right proverb"
+   ]
+  },
+  {
+   "word": "mask",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "face",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "camera",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "flag",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "star",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "statue",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "liberty",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "torch",
+   "lists": "bip39",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "tablet",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "crown",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "needle",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "pyramid",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "eye",
+   "lists": "both",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "seal",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "coin",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "clock",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "hand",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "rifle",
+   "lists": "bip39",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "gun",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "map",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "chart",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "vial",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "virus",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "fist",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "wreath",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "bust",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "monument",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "crowd",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "hood",
+   "lists": "bip39",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "drawn objects (not written)"
+   ]
+  },
+  {
+   "word": "signing",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  },
+  {
+   "word": "introduce",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  },
+  {
+   "word": "trusted",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  },
+  {
+   "word": "double",
+   "lists": "both",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  },
+  {
+   "word": "absence",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  },
+  {
+   "word": "participants",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  },
+  {
+   "word": "which",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  },
+  {
+   "word": "proof",
+   "lists": "bip39",
+   "in_prior_fixed_pools": true,
+   "regions": [
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  },
+  {
+   "word": "transaction",
+   "lists": "neither",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  },
+  {
+   "word": "after",
+   "lists": "old-electrum",
+   "in_prior_fixed_pools": false,
+   "regions": [
+    "whitepaper micro-text, words the author misspelled or dropped (corrected form)"
+   ]
+  }
+ ]
+}
