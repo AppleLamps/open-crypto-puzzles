@@ -405,3 +405,40 @@ the 2.8e11 free-order substring space. B-CLOUD-A/B close both orientations of th
 question and are consistent with the existing retirement, not a reopening. B-FRAMES is the free-order
 counterpart to Bayols (issue #18) on a narrower pool. None of these touch the 77 dictionary words
 outside the pool of 29.
+
+## The video tags have no earlier archive, and the open multi-slot sweep is sized, 2026-12-09
+
+Neither row is a sweep. The first closes the one gap the 2026-12-02 tags read left open; the
+second replaces the community's "about 90 times larger" estimate for the remaining open lead
+with an exact count, and applies the author's "only written words" ruling to it.
+
+| Check | Space | Method | Result | Witness | Date |
+|---|---|---|---|---|---|
+| Is there a capture of the challenge video page from before the 2020-06-13 Wayback snapshot, which could carry different YouTube tags? | all 2020 captures of `youtube.com/watch?v=w4mpiuBP_aY` | Wayback CDX index query for the watch URL across 2020, collapsed by digest | No. The earliest capture is `20200613044150`; the three 2020 captures all post-date it by seconds or days. The tags cannot be read any closer to the 2020-02-12 publish date than the snapshot `tools/check_video_tags.py` already uses. Lead 5 is closed with no remaining archive to check | n/a, an index read | 2026-12-09 |
+| Exact size of the one open sweep lead: RO1 with two free video slots drawn from the on-screen word list ("two or more on-screen words in one phrase") | see closed form below | `tools/size_multislot.py`, which reuses `sweep_coins.video_layouts` and chooses two floater slots instead of one | not a result; a sizing. Over the 181-word list it is 5,066,489,736,000 arrangements (316,655,608,500 checksum-valid), which is the "about 90 times larger" the ledger named (80 times the one-floater run). Restricting the list to the 109 on-screen written words, per the author's "only written words" reply, gives 1,830,654,302,400 arrangements and 114,415,893,900 valid derivations | yes: with one floater slot the same code reproduces the committed one-floater count 63,029,268,000 for N=181 to the unit (`--selftest`) | 2026-12-09 |
+
+Closed form for the two-floater model (`tools/size_multislot.py`):
+
+```
+video arrangements per floater pair = 38,115   (same occupied-slot templates as the
+                                                 one-floater model, two of the four free
+                                                 video slots chosen as floaters)
+floater words                       = N*(N-1)   (ordered distinct pair into the two slots)
+post word sets                      = C(18,3) = 816
+fork slot choices                   = 5
+arrangements = 38,115 * N*(N-1) * 816 * 5
+  N = 181 :   5,066,489,736,000 arrangements,   316,655,608,500 checksum-valid
+  N = 109 :   1,830,654,302,400 arrangements,   114,415,893,900 checksum-valid
+```
+
+At the 425,386 derivations/second the 2026-10-07 run measured on a rented A100, the 109-word
+version is about 75 hours, roughly three days on one such card, and the 181-word version about
+nine days. This is bounded compute, but it is multi-day paid GPU time, not a CPU job: with
+N = 109 and t set to two hours, the AGENTS.md rule asks for a constraint that shrinks N, and the
+written-only ruling is the only one found. It cuts the space by a factor of 2.77 against the
+181-word list but does not bring it into CPU range. No sweep was run; this box has 4 CPU cores
+and no GPU, and I did not spend on rented compute.
+
+The escrow was re-checked on 2026-12-09 and is still funded and unspent: balance
+8.612541554265619929 ETH, nonce 7 (via `tools/check_escrows.py`, drpc.org). The nonce is
+unchanged from the 2026-08-16 check, so the author has not moved the key since.

@@ -254,3 +254,35 @@ may sit; and the video's
 on-screen words restricted to written text, with a multi-slot sweep sized from that list. The
 sweep is not something I can run here: the box has 4 CPU cores and no GPU.
 
+
+## 2026-12-09: the tags lead has no archive left, and the open sweep now has an exact size
+
+**Lead 5 is closed with nothing left to read.** The 2026-12-02 note said the one thing not
+covered was the video's tags between 2020-02-12 and the 2020-06-13 capture. There is no such
+capture. A Wayback CDX query for every 2020 snapshot of the watch URL returns the 2020-06-13
+snapshot as the earliest; the only other 2020 captures are seconds or days later. So the tags
+`tools/check_video_tags.py` reads are as close to publication as the archive reaches, and the
+sub-lead is unrecoverable rather than merely untried. Recorded in `analysis/tested.md`.
+
+**The one open sweep lead now has a number instead of an estimate, and the author's ruling
+shrinks it.** Lead 1's remaining open piece was "two or more on-screen words in the same
+phrase, about 90 times larger". `tools/size_multislot.py` gives the exact closed form: RO1 with
+two of the four free video slots drawn from the on-screen list is 38,115 * N*(N-1) * 816 * 5
+arrangements. Over the 181-word list of the 2026-10-07 sweep that is 5,066,489,736,000
+arrangements and 316,655,608,500 checksum-valid derivations, which is 80 times the one-floater
+run, so the "about 90" estimate was close.
+
+The author's own reply that only written words are needed (quoted above, read 2026-12-02)
+retires the auto-caption-only words. The floater list for this sweep should therefore be the
+109 on-screen words of `data/video-onscreen-words.json`, not the 181 on-screen-plus-spoken
+words. That brings the two-floater space to 1,830,654,302,400 arrangements and 114,415,893,900
+valid derivations, a factor of 2.77 smaller. At the A100 rate the 2026-10-07 run measured it is
+about three days on one card; at the 181-word list it is about nine. Multi-day paid GPU either
+way, and the written-only cut, the only constraint I found, does not reach CPU range. I did not
+run it: no GPU here, and no compute was purchased.
+
+So the ranking is unchanged in order but sharper in cost. The reading leads (the rest of the
+mining-guide video's comments, the blog post's comments, the "exact and order" author reply
+solvers quote but nobody has located) stay cheapest and could still change the pool or the
+model. The next sweep after them is the two-floater on-screen-written run above, now priced at
+about three A100-days.
