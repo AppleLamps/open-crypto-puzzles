@@ -1,6 +1,6 @@
 # Open leads, ranked
 
-## 1. Log the 3 already-launched btcrecover runs (minutes, free)
+## 1. Log the 3 already-launched btcrecover runs (closed 2026-12-09: inputs not preserved)
 
 Runs 1 to 3 (499,000,000 raw candidates; 274,000,000 close-word and typo variants of the 4
 refuted anchors; 880,000 candidates crossed with 50 thematic passphrases) were prepared and
@@ -8,6 +8,12 @@ launched against a pipeline whose own known-answer test passes, but the result o
 never written down. This is the fastest possible action: rerun each and record whether the
 tool printed a match. Confirms: any match ends the puzzle. Kills: a clean run on all 3
 confirms these particular candidate sets carry no signal, without spending new compute.
+
+Closed 2026-12-09: the run inputs (token lists, typo settings, passphrase list) are not in this
+repository or its git history, so the runs cannot be reproduced as launched, and their result
+stays "not recorded". All three sat on the 4 retracted anchors, so rebuilding them from the
+one-line descriptions would retest anchor space rather than recover the lost result. Lead 2 is
+now the first open lead.
 
 ## 2. Re-derive the word inventory from the image itself, not from community claims (hours)
 

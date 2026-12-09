@@ -139,10 +139,9 @@ has not been run (see "Open leads, ranked"). A contributed GPU campaign adds
 
 ## Open leads, ranked
 
-1. **Log the 3 already-launched btcrecover runs** (minutes, free). Prepared and executed
-   against a pipeline whose own known-answer test passes, but their result was never written
-   down. Confirmed if either rerun prints a match; killed as a source of new candidates once
-   both are logged clean.
+1. **Log the 3 already-launched btcrecover runs** (closed 2026-12-09). Their inputs (token
+   lists, typo settings, passphrase list) were never committed, so they cannot be rerun as
+   launched; their result stays "not recorded". All three sat on the 4 retracted anchors.
 2. **Re-derive the word inventory from the image itself** (hours). Every large campaign to
    date, including the anchor-free sweep, still uses a fixed candidate pool rather than a fresh,
    systematic relisting of every word visible on the collage. Confirmed if a word absent from

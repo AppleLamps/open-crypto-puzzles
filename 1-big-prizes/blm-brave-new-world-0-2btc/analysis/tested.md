@@ -33,16 +33,19 @@ informative about the anchor-free space.
 | Fixed anchor pool of 8 words, all orderings | 403,200 derivations | old-Electrum v1 | 0 match | yes | 2026-06-13 |
 | Wider anchored campaign, 462 word sets times all orderings | about 18,626,400 derivations | old-Electrum v1 | 0 match | yes | 2026-06-13 |
 | Alternate-position campaign, 126 word sets times all orderings | about 5,080,320 derivations | old-Electrum v1 | 0 match | yes | 2026-06-13 |
-| btcrecover run 1, raw permutation space | 499,000,000 candidates launched | BIP39 | not recorded | yes (tool's own known-answer test) | 2026-06-13 |
-| btcrecover run 2, close-word and typo variants of the anchors | 274,000,000 candidates launched | BIP39 | not recorded | yes | 2026-06-13 |
-| btcrecover run 3, 50 thematic passphrases | 880,000 candidates launched | BIP39 with passphrase | not recorded | yes | 2026-06-13 |
+| btcrecover run 1, raw permutation space | 499,000,000 candidates launched | BIP39 | not recorded; inputs not preserved | yes (tool's own known-answer test) | 2026-06-13 |
+| btcrecover run 2, close-word and typo variants of the anchors | 274,000,000 candidates launched | BIP39 | not recorded; inputs not preserved | yes | 2026-06-13 |
+| btcrecover run 3, 50 thematic passphrases | 880,000 candidates launched | BIP39 with passphrase | not recorded; inputs not preserved | yes | 2026-06-13 |
 | Community run, ac00300, one fixed 12-word set, all orderings | 479,001,600 permutations | BIP39, m/44' | 0 match | reported by the runner, not reproduced by me | 2020 to 2021 |
 | Community run, ArmaCorex, mnemonics with and without passphrase | 377,200,000,000 mnemonics | BIP39 | 0 match | reported by the runner, not reproduced by me | 2021 to 2022 |
 | Community run, demesmaeker, 6 word sets, all orderings each | 6 times 12 factorial | BIP39 | 0 match | reported by the runner, not reproduced by me | 2021 to 2022 |
 
 Runs 1 to 3 above (btcrecover) were launched and their result section was never filled in: this
-is "not recorded", not "0 match". Re-running them and logging the result is the fastest open
-lead (see "Open leads, ranked" in the README).
+is "not recorded", not "0 match". A 2026-12-09 attempt to rerun them found that their inputs
+(token lists, typo settings, the 50-passphrase list and the base set it was crossed with) were
+never committed to this repository or its history, so they cannot be rerun as launched. Their
+result stays unknown. All three were built on the 4 retracted anchors, so a rebuilt version
+would test a space this ledger already treats as uninformative.
 
 ## Anchor-free hypotheses
 
