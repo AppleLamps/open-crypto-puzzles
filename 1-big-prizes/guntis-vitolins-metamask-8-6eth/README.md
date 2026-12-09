@@ -173,6 +173,8 @@ Full ledger in [analysis/tested.md](analysis/tested.md). Summary:
 | RO1 plus `round` (the post's second planted tag) as a free post word | 7,860,627 derivations (of 125,766,000 arrangements) | reading-order enumeration, checksum, address compare | 0 match | yes: planted candidate containing `round` recovered | 2026-10-07 |
 | RO1 plus one free video word from the 181 untested on-screen and spoken words | 3,939,345,650 derivations (of 63,029,268,000 arrangements) | C enumerator cross-checked against the Python sweep, CUDA engine on 1 rented A100 | 0 match | yes: 3 planted targets found at the expected rows in all 816 units | 2026-10-07 |
 | Challenge video's YouTube tags, live page and 2020-06-13 capture | 10 tags, 13 tokens | tokenise, intersect with the wordlist, remove swept words | 0 new word (`top` only, already swept) | yes: the post's tags re-find `fork` and `round` | 2026-12-02 |
+| Any video capture before 2020-06-13 that could carry different tags | all 2020 captures of the watch URL | Wayback CDX index query, collapsed by digest | none exists; 2020-06-13 is the earliest, so the tags lead has no archive left and is fully closed | n/a, an index read | 2026-12-09 |
+| Exact size of the open multi-slot sweep (two on-screen words in one phrase), with the author's written-only ruling applied | closed form, not run | `tools/size_multislot.py`, two floater slots on the RO1 model | a sizing, not a result: 181-word list is 316,655,608,500 valid derivations; the 109 on-screen written words give 114,415,893,900 (about 3 A100-days) | yes: one floater slot reproduces the committed 63,029,268,000 | 2026-12-09 |
 
 Cumulative: approximately 35.4 billion candidate derivations tested across
 the metadata-era sweeps, all negative and individually witnessed, plus
@@ -237,8 +239,10 @@ word identification and re-orders the leads below.
    and are identical on the live page and in the Wayback capture of 2020-06-13: mining rig,
    mining hardware, guntis vitolins, bitcoin, ethereum, top altcoins, altseason, portfolio,
    altcoins for 2020, bitcoin generator. The only dictionary word is `top`, already swept.
-   Witnessed with the post's tags (`tools/check_video_tags.py --selftest`). Not read: the
-   video's tags as the author saw them before the 2020-06-13 capture.
+   Witnessed with the post's tags (`tools/check_video_tags.py --selftest`). Fully closed on
+   2026-12-09: a Wayback CDX query for every 2020 capture of the watch URL returns the
+   2020-06-13 snapshot as the earliest, so there is no earlier capture with possibly different
+   tags to read, and no archive left to check.
 6. **New author statements from the challenge video's comments** (2026-12-02, no compute).
    The comments hold his own replies from 2020, none of them previously in this folder, quoted
    in `clues/author-posts.md`. They say that only written words are needed (so the spoken
@@ -264,6 +268,7 @@ Full notes: [analysis/leads.md](analysis/leads.md).
 | `images/01-seed-slot-grid.svg` | the 12-word seed grid, confirmed vs unknown |
 | `tools/oracle.py` | candidate checker, certified against the canonical BIP-0039 vector |
 | `tools/check_video_tags.py` | intersects the video's 10 YouTube tags with the wordlist and the swept pools; `--selftest` re-finds `fork` and `round` from the post's tags |
+| `tools/size_multislot.py` | exact size of the open two-on-screen-word sweep, for 181 and for the 109 written-only words; `--selftest` reproduces the committed one-floater count |
 | `tools/fig_slots.py` | generates images/01-seed-slot-grid.svg from data/seed-slots.json |
 | `tools/sweep_reading_order.py` | the reading-order sweep of `analysis/tested.md`; `--size` prints the closed form, `--selftest` plants and recovers a witness, `--run` is resumable |
 | `tools/floater_gen.c` | fast C enumerator for RO1 plus one free video word; emits checksum-valid rows in the same order as `sweep_coins.py` |
