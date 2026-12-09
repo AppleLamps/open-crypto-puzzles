@@ -1,4 +1,4 @@
-# Smith, Lyle & Moore Hunt #2: Glimmer (0.031777 BTC, [OPEN])
+# Smith, Lyle & Moore Hunt #2: Glimmer (0.031777 BTC, [SOLVED])
 
 The band Smith, Lyle & Moore funded a second treasure hunt on their Wix site on 2022-07-29,
 after a first hunt a reader solved and swept. The site is a roughly 70-page maze of
@@ -10,6 +10,18 @@ lock and tested about 5,000 candidate answers with no hit. The published account
 confirms the wallet and derivation path; what is missing is the riddle answers, not the
 cryptography.
 
+**Swept on 2026-10-22.** The whole escrow (3,177,700 sats) left in one transaction at
+00:10 UTC, block 972,547 ([transaction](https://mempool.space/tx/8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44)),
+3,176,780 sats net to `1NJ37J3MtrBt9VdxHUTVbwusYB4VuLaCk9`. That is not the band's listed
+wallet, so I read it as a solve by someone else. The same day, Schum-io posted a write-up and a
+claimed seed in [upstream issue #41](https://github.com/floflo777/open-crypto-puzzles/issues/41);
+I have not yet run that claim through `tools/oracle.py`, so I do not count it as the solution
+here, and the three lock answers below are still unconfirmed. I missed the sweep at the time and
+caught it on 2026-12-09, when an independent full-node check by
+[Written in Bitcoin](https://writteninbitcoin.com/en/puzzles/glimmer) disagreed with my last
+recorded state; `tools/check_escrows.py` confirms it. The analysis below is kept as it stood
+before the sweep.
+
 ## At a glance
 
 | | |
@@ -19,12 +31,12 @@ cryptography.
 | Prize | 0.031777 BTC (about $2,002 at BTC = $63,000, 2026-08-16) |
 | Chain | bitcoin |
 | Escrow | `bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y` ([mempool.space](https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y)) |
-| Last on-chain check | 2026-08-16: funded and unspent (3,177,700 sats received, 0 spent, 1 transaction) |
-| Status | OPEN |
+| Last on-chain check | 2026-12-09: swept (3,177,700 sats received, 3,177,700 spent on 2026-10-22, balance 0) |
+| Status | SOLVED; swept 2026-10-22; a write-up claiming the solve (Schum-io, upstream issue #41) is not yet verified here |
 | Puzzle type | bip39-seed, password-pages, web-tree |
 | Target format | BIP39 12 words, English wordlist, plus a passphrase, BIP84 `m/84'/0'/0'/0/0`, P2WPKH |
 | Certified oracle | yes: `tools/oracle.py --selftest` (certified against the published account xpub, whose m/0/0 P2WPKH address equals the escrow; see "Certified against" for the scope this does and does not cover) |
-| What remains | the exact riddle answers for 3 password-gated pages; an insight problem, not a compute problem |
+| What remains | no prize; verify the claimed seed in upstream issue #41 against the oracle and fold the write-up in with credit |
 | Series | none (a first hunt on the same site, "Born to Be Wild", was solved and swept by another reader years ago; I use its known solution only as a template, see Mechanism) |
 
 ## The puzzle as published
@@ -144,6 +156,20 @@ lock's format).
    used on the West riddle ("unbridaled").
 
 Full notes: [analysis/leads.md](analysis/leads.md).
+
+## Solution
+
+Not yet confirmed here. The escrow was swept by someone other than the band, and Schum-io posted
+a write-up and a claimed seed in [upstream issue #41](https://github.com/floflo777/open-crypto-puzzles/issues/41)
+on the day of the sweep. Until that seed goes through `tools/oracle.py` and reports MATCH, I do
+not treat it as the answer.
+
+| | |
+|---|---|
+| Date | 2026-10-22 00:10:14 UTC, block 972,547 |
+| Payout | 3,176,780 sats to `1NJ37J3MtrBt9VdxHUTVbwusYB4VuLaCk9` ([transaction](https://mempool.space/tx/8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44)), after a 920-sat fee |
+| Answer | unverified (claimed in upstream issue #41) |
+| Key material disclosed | not in this folder |
 
 ## Files in this folder
 
