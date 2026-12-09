@@ -25,7 +25,7 @@ reproducible; what is missing is the password (or, on the older readings, a dire
 | Prize | 1.2563451 BTC at the prize address (about $79,150 at BTC = $63,000, 2026-08-16). A further 3.7505531 BTC, moved out at the two halvings, sits at the second address below with no published payout path and is not counted |
 | Chain | bitcoin |
 | Escrow | `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` ([explorer](https://mempool.space/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe)) and `17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa` ([explorer](https://mempool.space/address/17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa)) |
-| Last on-chain check | 2026-09-03: 1.25635374 BTC at the prize address and 3.75055856 BTC at the split-off address, both unspent since 2024-04-24; the excess over the 2026-08-16 snapshot is third-party dust |
+| Last on-chain check | 2026-12-09: 1.25659880 BTC at the prize address and 3.75057193 BTC at the split-off address, no spend since 2024-04-24; the growth since the 2026-08-16 snapshot (24,506 sats more at the prize address since 2026-09-03) is third-party dust, and an independent full-node check by [Written in Bitcoin](https://writteninbitcoin.com/en/puzzles/gsmg-io) reports the same prize-address balance |
 | Status | OPEN |
 | Puzzle type | text-cipher, pixel-code, web-tree, raw-private-key |
 | Target format | a candidate answer string X; password = sha256(X) hex; decrypts an OpenSSL "Salted__" AES-256-CBC blob printed on the final page; plaintext reduces to a 32-byte private key; uncompressed secp256k1 public key; P2PKH address |

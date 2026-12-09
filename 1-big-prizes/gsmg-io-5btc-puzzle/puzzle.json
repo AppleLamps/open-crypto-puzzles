@@ -30,8 +30,8 @@
       "role": "escrow",
       "label": "prize address (small blob gate)",
       "explorer": "https://mempool.space/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe",
-      "expected": "125635374 sats",
-      "verified_on": "2026-09-03",
+      "expected": "125659880 sats",
+      "verified_on": "2026-12-09",
       "verified_state": "partially-spent"
     },
     {
@@ -40,8 +40,8 @@
       "role": "escrow",
       "label": "halving split-off, creator controlled; not counted as prize (the Dualite-blob reading is unconfirmed)",
       "explorer": "https://mempool.space/address/17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa",
-      "expected": "375055856 sats",
-      "verified_on": "2026-09-03",
+      "expected": "375057193 sats",
+      "verified_on": "2026-12-09",
       "verified_state": "funded-unspent"
     }
   ],

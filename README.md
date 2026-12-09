@@ -12,15 +12,15 @@ to solve it and keep what is in it. This catalog tracks open puzzles, watchlist 
 <!-- totals:start -->
 | Asset | Open | Watchlist |
 |---|---:|---:|
-| BTC | 5.3500 | 7.7473 |
+| BTC | 5.3182 | 7.7473 |
 | ETH | 12.663 | 0.000 |
 | AR | 1,500.19 | 0.00 |
 | LTC | 3.026 | 0.000 |
 | SOL | 0.834 | 0.000 |
 | USDT | 0.00 | 0.00 |
 | USDC | 0.00 | 0.00 |
-| **Catalog entries** | **24** | **4** |
-| **Approx. USD** | **$363,799** | **$488,082** |
+| **Catalog entries** | **23** | **4** |
+| **Approx. USD** | **$361,797** | **$488,082** |
 
 Price snapshot 2026-08-16: BTC $63,000, ETH $1,880, AR $1.81, LTC $54, SOL $75.28. USD totals sum the catalog estimates; entries without a USD estimate still count as entries. Watchlist values are not included in the open total. Funding dates vary by entry; these are not live balances.
 <!-- totals:end -->
@@ -52,9 +52,9 @@ and two Arweave key-stretch engines. They ship as CUDA source plus Python host d
 self-tests; build them with `engines/build.sh` (nvcc), then point one at a puzzle's target.
 See [engines/README.md](engines/README.md).
 
-## Start here: ten to look at first
+## Start here: nine to look at first
 
-If you do not know where to begin, these eleven are the clearest to pick up. The full list,
+If you do not know where to begin, these nine are the clearest to pick up. The full list,
 grouped by prize, is in the tables below.
 
 | Puzzle | Prize | Why it is a good place to start |
@@ -67,7 +67,6 @@ grouped by prize, is in the tables below.
 | [Aoi Nakamoto Quizchain](1-big-prizes/aoi-nakamoto-quizchain-0-854btc/) | 0.854 BTC | The key comes from a Wattpad chapter run through MD5. The rule is certified on a solved sibling block. |
 | [BLM collage seed](1-big-prizes/blm-brave-new-world-0-2btc/) | 0.2 BTC | A whole seed hidden inside one large collage image: runes, micro-text, a clock. |
 | [Arweave Puzzle #11](2-mid-prizes/arweave-puzzle-11-1eth/) | 1 ETH | A single grayscale sketch that encodes a raw 64-hex private key. |
-| [Smith, Lyle & Moore Hunt #2](2-mid-prizes/smith-lyle-moore-hunt-2-0-032btc/) | 0.032 BTC | A tree of password-locked web pages; each page you open hands you a fragment of the seed. |
 | [Path to Greatness: Treasure Hunt](2-mid-prizes/path-to-greatness-treasure-hunt-3ltc/) | 3.03 LTC | The author drew his own encryption on one of the clue images: four independent two-answer locks, each with an exact test, so a guess is settled in microseconds. |
 
 <!-- generated:start -->
@@ -76,7 +75,7 @@ grouped by prize, is in the tables below.
 |---|---|---|---|---|---|---|---|
 | [Bitcoin Puzzle Transaction family (verified lot 71)](1-big-prizes/bitcoin-puzzle-transaction-family/) | 7.1019168 BTC | 447,421 | bitcoin | raw-private-key | bounded-compute | 2026-10-01 | watch |
 | [Ballet / Bobby Lee: Take Bobby's Bitcoin](1-big-prizes/ballet-bobby-lee-2btc-cards/) | 2.00007358 BTC | 126,005 | bitcoin | bip38, physical-object | external-info | 2026-08-16 | open |
-| [GSMG.io Puzzle](1-big-prizes/gsmg-io-5btc-puzzle/) | 1.2563451 BTC | 79,150 | bitcoin | text-cipher, pixel-code, web-tree, raw-private-key | insight | 2026-09-03 | open |
+| [GSMG.io Puzzle](1-big-prizes/gsmg-io-5btc-puzzle/) | 1.2563451 BTC | 79,150 | bitcoin | text-cipher, pixel-code, web-tree, raw-private-key | insight | 2026-12-09 | open |
 | [Bitaps Shamir Secret Sharing Challenge](1-big-prizes/bitaps-shamir-challenge-1btc/) | 1.00016775 BTC | 63,011 | bitcoin | shamir, bip39-seed | external-info | 2026-08-28 | open |
 | [Aoi Nakamoto Quizchain](1-big-prizes/aoi-nakamoto-quizchain-0-854btc/) | 0.777 BTC | 48,951 | bitcoin | bip39-seed, word-selection | external-info | 2026-08-27 | open |
 | [Peter Todd Hash Collision Bounties](1-big-prizes/peter-todd-hash-collision-bounties-0-59btc/) | 0.59364885 BTC | 37,400 | bitcoin | hash-collision | research-breakthrough | 2026-08-16 | watch |
@@ -88,7 +87,6 @@ grouped by prize, is in the tables below.
 |---|---|---|---|---|---|---|---|
 | [TeikhosBounty: Johan Nygren's Proof-of-Public-Key Puzzles](2-mid-prizes/teikhos-bipedaljoe-solver-bounties-2eth/) | 2.000006 ETH | 3,760 | ethereum | smart-contract, timelock | external-info | 2026-08-16 | open |
 | [bitplane hotel-drawer Bitcoin treasure hunt](2-mid-prizes/bitplane-hotel-drawer-bitcoin-treasure-hunt/) | 0.04645836 BTC | 2,927 | bitcoin | physical-object, raw-private-key, book | human-action | 2026-10-01 | watch |
-| [Smith, Lyle & Moore Hunt #2: Glimmer](2-mid-prizes/smith-lyle-moore-hunt-2-0-032btc/) | 0.031777 BTC | 2,002 | bitcoin | bip39-seed, password-pages, web-tree | insight | 2026-08-16 | open |
 | [Trithemius: Wealth in Poetry](2-mid-prizes/wealth-in-poetry-0-03btc/) | 3,124,630 sats | 1,969 | bitcoin | bip39-seed, text-cipher, brainwallet | insight | 2026-08-16 | open |
 | [Arweave Puzzle #11](2-mid-prizes/arweave-puzzle-11-1eth/) | 1 ETH | 1,880 | ethereum | image-stego, pixel-code, raw-private-key | insight | 2026-08-16 | open |
 | [Bountiful: the Fe compiler bug bounty](2-mid-prizes/fe-lang-bountiful-compiler-bounty-1eth/) | 1 ETH | 1,880 | ethereum | smart-contract, timelock | insight | 2026-08-17 | open |
@@ -114,6 +112,7 @@ grouped by prize, is in the tables below.
 ## Solved and cashed
 | Puzzle | Cashed | Payout tx | Date | Series lesson |
 |---|---|---|---|---|
+| [Smith, Lyle & Moore Hunt #2: Glimmer](4-solved/smith-lyle-moore-hunt-2-0-032btc/) | 3176780 sats | [8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44](https://mempool.space/tx/8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44) | 2026-10-22 | swept on 2026-10-22 to an address that is not the author's listed wallet, with a write-up claimed in upstream issue #41 but not yet verified here; before the sweep, the 12 words and passphrase are locked behind 3 password-gated pages, each requiring a specific author-intended answer to a riddle rather than a decodable cipher; about 5,000 candidates have been tried across the 3 locks with 0 hits, none of them a certified exhaustive negative |
 | [LogicBeach: Powerful Moss](4-solved/logicbeach-powerful-moss-0-54eth/) | 0.55 ETH | [0xae42fac96356a739ac387779d66d2386aad1cf868066ab58c7e23f661539f98f](https://basescan.org/tx/0xae42fac96356a739ac387779d66d2386aad1cf868066ab58c7e23f661539f98f) | 2026-10-05 | The prize was claimed by the designated winner wallet; the solution method is not public. |
 | [Arweave Puzzle Weave #12](4-solved/arweave-puzzle-12-400ar/) | 398.75 AR | [gx0Ws1TPZhmgTRk6j6UjMuaHiX4vYvfoqjzzW6Os7wo](https://viewblock.io/arweave/tx/gx0Ws1TPZhmgTRk6j6UjMuaHiX4vYvfoqjzzW6Os7wo) | 2026-10-04 | The escrow was swept; the solution method is not public. |
 | [Wonderabbit: Prometheus](4-solved/wonderabbit-prometheus-1msats/) | 1030810 sats | [2f5f60f69779e32c87829203d000ebfe5fbf6dd82707a560d7f252d3b462365c](https://mempool.space/tx/2f5f60f69779e32c87829203d000ebfe5fbf6dd82707a560d7f252d3b462365c) | 2026-09-28 | the encoding rules are fully published by the author, but the companion puzzle programme that turns those rules into an actual 12-word phrase has never appeared online; nothing is computable until it is obtained |
