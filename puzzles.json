@@ -657,13 +657,13 @@
           "rank": 1,
           "title": "log the 3 already-launched btcrecover runs",
           "cost": "minutes",
-          "status": "open"
+          "status": "closed"
         },
         {
           "rank": 2,
           "title": "re-derive the word inventory from the image itself",
           "cost": "hours",
-          "status": "open"
+          "status": "closed"
         },
         {
           "rank": 3,

@@ -1,6 +1,6 @@
 # Open leads, ranked
 
-## 1. Log the 3 already-launched btcrecover runs (minutes, free)
+## 1. Log the 3 already-launched btcrecover runs (closed 2026-12-09: inputs not preserved)
 
 Runs 1 to 3 (499,000,000 raw candidates; 274,000,000 close-word and typo variants of the 4
 refuted anchors; 880,000 candidates crossed with 50 thematic passphrases) were prepared and
@@ -8,6 +8,12 @@ launched against a pipeline whose own known-answer test passes, but the result o
 never written down. This is the fastest possible action: rerun each and record whether the
 tool printed a match. Confirms: any match ends the puzzle. Kills: a clean run on all 3
 confirms these particular candidate sets carry no signal, without spending new compute.
+
+Closed 2026-12-09: the run inputs (token lists, typo settings, passphrase list) are not in this
+repository or its git history, so the runs cannot be reproduced as launched, and their result
+stays "not recorded". All three sat on the 4 retracted anchors, so rebuilding them from the
+one-line descriptions would retest anchor space rather than recover the lost result. Lead 2 is
+now the first open lead.
 
 ## 2. Re-derive the word inventory from the image itself, not from community claims (hours)
 
@@ -19,6 +25,17 @@ of the word lists used in past runs (several of which trace back to the 2 unconf
 accounts). Confirms: a word not present in any prior candidate pool turns up and, combined with
 the others, derives the target. Kills: a systematic relisting reproduces the same pool already
 tested, closing this as a source of new candidates.
+
+Done 2026-12-09, mostly killed: I relisted every word on the collage from the image itself
+(`data/word-inventory.json`, 140 distinct words, each tagged BIP39, old-Electrum, both or
+neither, with the region it sits in). Every word that carries a visible marking device
+(underline, case change, label on a hand or shaft, extra word, odd colour) is already in a tested
+pool. The one new marked element is `After` in the micro-text, drawn in a second, larger hand;
+it is not a BIP39 word, and as a passphrase on the main pinned shape it gives 0 match
+(`analysis/tested.md`). The relist did not surface any word that would change the pools. The
+dial rule from the rune decode ("sum of two numbers") is already how the contributed campaign
+assigns slots 1, 3, 9, 11 and 13, with one or two open slots over the full list run clean; what
+that rule leaves open is 3 or more unknown words, or a different reading of slots 9 and 11.
 
 Contributed 2026-11-04: a clue-by-clue reading of the image, with crops and what each reading
 was searched against, is in [Desalzes/bnw-0.2btc-analysis](https://github.com/Desalzes/bnw-0.2btc-analysis#the-clues). It ranks words

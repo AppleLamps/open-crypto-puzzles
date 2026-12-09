@@ -33,16 +33,19 @@ informative about the anchor-free space.
 | Fixed anchor pool of 8 words, all orderings | 403,200 derivations | old-Electrum v1 | 0 match | yes | 2026-06-13 |
 | Wider anchored campaign, 462 word sets times all orderings | about 18,626,400 derivations | old-Electrum v1 | 0 match | yes | 2026-06-13 |
 | Alternate-position campaign, 126 word sets times all orderings | about 5,080,320 derivations | old-Electrum v1 | 0 match | yes | 2026-06-13 |
-| btcrecover run 1, raw permutation space | 499,000,000 candidates launched | BIP39 | not recorded | yes (tool's own known-answer test) | 2026-06-13 |
-| btcrecover run 2, close-word and typo variants of the anchors | 274,000,000 candidates launched | BIP39 | not recorded | yes | 2026-06-13 |
-| btcrecover run 3, 50 thematic passphrases | 880,000 candidates launched | BIP39 with passphrase | not recorded | yes | 2026-06-13 |
+| btcrecover run 1, raw permutation space | 499,000,000 candidates launched | BIP39 | not recorded; inputs not preserved | yes (tool's own known-answer test) | 2026-06-13 |
+| btcrecover run 2, close-word and typo variants of the anchors | 274,000,000 candidates launched | BIP39 | not recorded; inputs not preserved | yes | 2026-06-13 |
+| btcrecover run 3, 50 thematic passphrases | 880,000 candidates launched | BIP39 with passphrase | not recorded; inputs not preserved | yes | 2026-06-13 |
 | Community run, ac00300, one fixed 12-word set, all orderings | 479,001,600 permutations | BIP39, m/44' | 0 match | reported by the runner, not reproduced by me | 2020 to 2021 |
 | Community run, ArmaCorex, mnemonics with and without passphrase | 377,200,000,000 mnemonics | BIP39 | 0 match | reported by the runner, not reproduced by me | 2021 to 2022 |
 | Community run, demesmaeker, 6 word sets, all orderings each | 6 times 12 factorial | BIP39 | 0 match | reported by the runner, not reproduced by me | 2021 to 2022 |
 
 Runs 1 to 3 above (btcrecover) were launched and their result section was never filled in: this
-is "not recorded", not "0 match". Re-running them and logging the result is the fastest open
-lead (see "Open leads, ranked" in the README).
+is "not recorded", not "0 match". A 2026-12-09 attempt to rerun them found that their inputs
+(token lists, typo settings, the 50-passphrase list and the base set it was crossed with) were
+never committed to this repository or its history, so they cannot be rerun as launched. Their
+result stays unknown. All three were built on the 4 retracted anchors, so a rebuilt version
+would test a space this ledger already treats as uninformative.
 
 ## Anchor-free hypotheses
 
@@ -107,13 +110,20 @@ one-open shapes. Compressed and uncompressed keys.
 
 The families overlap, so the total overstates distinct coverage.
 
+## Fresh word relist and one follow-up test (2026-12-09)
+
+| Hypothesis | Space | Method | Result | Witness | Date |
+|---|---|---|---|---|---|
+| Fresh relist of every word on the collage, independent of the community pools (`data/word-inventory.json`) | 140 distinct words across 19 regions: 18 BIP39-only, 11 old-Electrum-only, 32 on both lists, 79 on neither | read region by region at 2x to 6x zoom; wordlist membership checked in code | every word with a visible marking device (`subject`, `real`, `this`, `food`, `tower`, `moon`, `one`, `order`, `black`) is already in a tested pool; no new marked word except `After` (next row) | n/a (inventory, not a search) | 2026-12-09 |
+| `After` in the whitepaper micro-text is drawn in a second, larger hand over `double-spending`; it is old-Electrum-only, so under BIP39 it can only be a passphrase. Tried as the passphrase on the main pinned shape (`subject` 1, `tower` 3, `eye` 9, `black` 10, `pyramid` 11, `vote` 12, `food this real one order` plus one open word over the full list in slots 2 and 4 to 8) | 1,474,560 sequences, 91,712 checksum-valid, times 3 spellings (`After`, `after`, `AFTER`), 4 paths, comp/uncomp | BIP39 with passphrase, `tools/shape_passphrase.py`, about 2,900 derivations/s on 4 CPU cores, 95 s | 0 match | yes: a planted candidate from the same space re-found in each run | 2026-12-09 |
+
 ## Steganography and cipher channels (all ruled out as separate carriers, not as word sources)
 
 | Hypothesis | Space | Method | Result | Witness | Date |
 |---|---|---|---|---|---|
 | Hidden data in file structure (EXIF, appended bytes, LSB plane, alpha channel) | full file | binwalk, EXIF read, LSB histogram, zsteg | 0 EXIF fields, 0 appended bytes, LSB about 0.5 (noise), alpha 100 percent opaque, zsteg empty | yes (clean-file baseline) | 2026-06-13 |
 | Geometric rune script (3 locations, about 85 glyphs) as an independent seed source | 85 glyphs transcribed | monoalphabetic substitution, index-of-coincidence check | decodes as Russian-language prose, not seed words | yes (index of coincidence matches natural-language text) | 2026-08-02 |
-| 3 Latin mottos on the coin | 3 phrases | direct translation | ordinary Latin mottos ("know the causes of things", "let justice be done though the world perish", a proverb about a pot calling a kettle black), no seed words | yes | 2026-06-13 |
+| 3 Latin mottos on the coin, plus the bottom-right proverb | 4 phrases | direct translation | ordinary Latin: the mirrored coin reads `RERUM COGNOSCERE CAUSAS` ("know the causes of things"), `FIAT JUSTITIA ET PEREAT MUNDUS` ("let justice be done though the world perish") and `UBI BENE IBI PATRIA` ("where it is good, there is my homeland"); the proverb about a pot calling a kettle black is a separate line at the bottom right, not on the coin (corrected 2026-12-09). No seed words | yes | 2026-06-13 |
 | Bill Cipher fragment above the Trump/Biden panel | 1 fragment | direct decode | read as "DAY" on 2026-08-02; @Desalzes reads all 7 glyphs as "TUESDAY" against the public Bill Cipher chart ([reading](https://github.com/Desalzes/bnw-0.2btc-analysis#9-trump-biden-vs-and-the-cipher-row)), reported; the 2020-11-03 election on the image fell on a Tuesday | yes | 2026-08-02 |
 
 ## Geometry measurements that refute the 4 anchors independently
