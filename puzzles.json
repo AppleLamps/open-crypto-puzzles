@@ -2572,7 +2572,7 @@
           "label": "prize",
           "explorer": "https://litecoinspace.org/address/LUtL7qnm3gzxKjHcfVLSjydqhhinTVmTmS",
           "expected": "302,608,794 litoshis received over 8 transactions, 0 spent",
-          "verified_on": "2026-10-01",
+          "verified_on": "2026-09-12",
           "verified_state": "funded-unspent"
         }
       ],
@@ -2625,6 +2625,12 @@
           "rank": 5,
           "title": "Segment 2: identify the six pictograms of clue 5",
           "cost": "needs a person who recognises the drawings",
+          "status": "open"
+        },
+        {
+          "rank": 6,
+          "title": "The sand text of Beach.png (two coordinate pairs with strings, one without) as a worked example for clue 3",
+          "cost": "minutes per reading",
           "status": "open"
         }
       ],
@@ -2705,12 +2711,6 @@
       ],
       "sources": [
         {
-          "title": "BlockCypher Litecoin balance API, read 2026-10-01; exact timestamp in data/evidence-2026-10-01.json",
-          "url": "https://api.blockcypher.com/v1/ltc/main/addrs/LUtL7qnm3gzxKjHcfVLSjydqhhinTVmTmS/balance",
-          "date": "2026-10-01",
-          "archived": null
-        },
-        {
           "title": "I made a treasure hunt with a crypto prize, r/ARG announcement",
           "url": "https://reddit.com/r/ARG/comments/orgh1k/i_made_a_treasure_hunt_with_a_crypto_prize/",
           "date": "2021-07-25",
@@ -2766,7 +2766,7 @@
         }
       ],
       "third_party_material": "Only the author's own published puzzle files are shipped here: the nine clue images served by p2gtreasure.com, the site banner, and the two lossless carriers Beach.png and Ship.png that his QR codes point at. Not shipped, and not to be added: the game demo p2g_demo.zip (134 MB, Google Drive, the author's own but far over the repository size limits), the album audio embedded in it or published on Spotify and iTunes, any frame or transcript of the 1997 film Titanic that the clue 7 montage is built from, and the audio of the author's YouTube video EojQgdZeTyM. All four are linked by URL instead. The clue poems are quoted in short excerpts only, in clues/author-posts.md.",
-      "last_updated": "2026-10-01",
+      "last_updated": "2026-12-11",
       "folder": "2-mid-prizes/path-to-greatness-treasure-hunt-3ltc"
     },
     {
@@ -2806,7 +2806,12 @@
           "explorer": "https://etherscan.io/address/0x18f87ec9c527aba1db44f715456bf28b0dae478d",
           "expected": "1 NFT (Magic Internet moneyGAN, 445/512)",
           "verified_on": "2026-08-16",
-          "verified_state": "funded-unspent"
+          "verified_state": "funded-unspent",
+          "token": {
+            "standard": "erc1155",
+            "contract": "0x495f947276749Ce646f68AC8c248420045cb7b5e",
+            "id": "38543999587180483086453667688708911953853707150137941511194370325563503017985"
+          }
         }
       ],
       "puzzle_type": [
@@ -4566,7 +4571,7 @@
         "asset": "USDT",
         "usd_estimate": 306,
         "usd_snapshot": "2026-08-16",
-        "note": "ERC-20 USDT plus later paid-checker top-ups; the escrow's native ETH balance was 0 until solvers sent gas. Swept 2026-09-10: 310.37 USDT and 20.04 USDC left the wallet"
+        "note": "ERC-20 USDT; 310.372091 USDT at the time of the sweep (the 305.930218 snapshot plus later small deposits)"
       },
       "addresses": [
         {
@@ -4575,9 +4580,14 @@
           "role": "escrow",
           "label": "main",
           "explorer": "https://etherscan.io/address/0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc",
-          "expected": "305.930218 USDT",
-          "verified_on": "2026-09-15",
-          "verified_state": "swept"
+          "expected": "0 USDT (310.372091 USDT until 2026-09-10)",
+          "verified_on": "2026-12-11",
+          "verified_state": "swept",
+          "token": {
+            "standard": "erc20",
+            "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+            "decimals": 6
+          }
         }
       ],
       "puzzle_type": [
@@ -4592,36 +4602,42 @@
         "certified_against": "the author's own published worked example, mnemonic 'claim cycle staff clump domain judge boy session razor tiny shoulder coconut' deriving to 0x50D7e097e61121140c19871F06eA6FeB6d14105b"
       },
       "difficulty_left": "none",
-      "difficulty_note": "solved by a reader after publication, not by me",
+      "difficulty_note": "swept on 2026-09-10 by the escrow's own key (310.372091 USDT and 20.04 USDC out through a router call, then the remaining ETH); the author's Season 2 page is reported to say the game has been solved (issue #65); the 12 words have not been published; the readings and negatives stay as a record",
       "leads": [
         {
           "rank": 1,
-          "title": "apply the remaining live-page mechanics (Photopea on the Game 1 PSD, Game 2 two yellow thumbnails, Game 3 SW 1881 grids, Game 5 stage-2 12x12 block, Game 8 A9759, Game 10 four-city cluster); games 9/11/7 have working readings can/airport/nice",
-          "cost": "hours",
+          "title": "the solver posts the 12 words; credit goes to them",
+          "cost": "needs a person",
           "status": "open"
         },
         {
           "rank": 2,
-          "title": "Game 12 audio as notes-to-digits; the page is live at the no-spaces hash and links FTPK.wav (43.6 s, no metadata, no spectrogram image)",
+          "title": "apply the remaining live-page mechanics (Photopea on the Game 1 PSD, Game 2 two yellow thumbnails, Game 3 SW 1881 grids, Game 5 stage-2 12x12 block, Game 8 A9759, Game 10 four-city cluster); games 9/11/7 have working readings can/airport/nice",
           "cost": "hours",
-          "status": "open"
+          "status": "closed"
         },
         {
           "rank": 3,
+          "title": "Game 12 audio as notes-to-digits; the page is live at the no-spaces hash and links FTPK.wav (43.6 s, no metadata, no spectrogram image)",
+          "cost": "hours",
+          "status": "closed"
+        },
+        {
+          "rank": 4,
           "title": "author 8-of-12 offer on new.html is not a substitute for the 12-word on-chain oracle; use it only after eight oracle-grade words",
           "cost": "hours",
-          "status": "open"
+          "status": "closed"
         }
       ],
       "solutions": [
         {
           "lot": "main",
           "date": "2026-09-10",
-          "answer": "not published by the solver",
+          "answer": "unknown (swept without a published solution)",
           "key_material_disclosed": false,
           "payout_txid": "0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971",
-          "payout_amount": "310.37 USDT",
-          "payout_to": "0x14AaF6444DaA7ae0cB6C669F11D70578d465BFCB",
+          "payout_amount": "310.372091 USDT",
+          "payout_to": "0xb92fe925DC43a0ECdE6c8b1a2709c170Ec4fFf4f",
           "explorer": "https://etherscan.io/tx/0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971"
         }
       ],
@@ -4688,26 +4704,20 @@
           "archived": null
         },
         {
-          "title": "Author, Season 2 solved by @real_avi_eth",
-          "url": "https://x.com/FTPKgame/status/2098108242807169062",
-          "date": "2026-09-10",
-          "archived": null
-        },
-        {
           "title": "Escrow wallet, etherscan.io",
           "url": "https://etherscan.io/address/0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc",
-          "date": "2026-09-15",
+          "date": "2026-08-27",
           "archived": null
         },
         {
-          "title": "USDT sweep via Relay",
-          "url": "https://etherscan.io/tx/0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971",
-          "date": "2026-09-10",
+          "title": "issue #65, solve reported by Vespeuz",
+          "url": "https://github.com/floflo777/open-crypto-puzzles/issues/65",
+          "date": "2026-12-09",
           "archived": null
         }
       ],
       "third_party_material": "no images, audio, or video shipped; the Game 12 audio track is a real music recording of undetermined origin and is not reproduced here; only short quoted author text and the site's own rule text are included",
-      "last_updated": "2026-09-15",
+      "last_updated": "2026-12-11",
       "folder": "4-solved/ftpk-season-2-300usdt"
     },
     {
@@ -4746,7 +4756,12 @@
           "explorer": "https://etherscan.io/address/0xa468335485cE853F21A44451755bd88364e9d618",
           "expected": "166.000000 USDC",
           "verified_on": "2026-08-21",
-          "verified_state": "swept"
+          "verified_state": "swept",
+          "token": {
+            "standard": "erc20",
+            "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "decimals": 6
+          }
         }
       ],
       "puzzle_type": [
@@ -5245,7 +5260,7 @@
         "asset": "BTC",
         "usd_estimate": 2002,
         "usd_snapshot": "2026-08-16",
-        "note": "3,177,700 sats, funded in a single transaction on 2022-07-29; swept in one transaction on 2026-10-22 (block 972,547), 3,176,780 sats net after a 920-sat fee"
+        "note": "3,177,700 sats, funded in a single transaction on 2022-07-29, swept on 2026-10-22"
       },
       "addresses": [
         {
@@ -5255,18 +5270,8 @@
           "label": "main",
           "explorer": "https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y",
           "expected": "0 sats (3,177,700 sats until 2026-10-22)",
-          "verified_on": "2026-12-09",
+          "verified_on": "2026-12-11",
           "verified_state": "swept"
-        },
-        {
-          "address": "bc1qax0hsnwnxl7393awtc3hsy0ftm6tg4tyk2nfja",
-          "chain": "bitcoin",
-          "role": "payout",
-          "label": "my wallet (destination if solved)",
-          "explorer": "https://mempool.space/address/bc1qax0hsnwnxl7393awtc3hsy0ftm6tg4tyk2nfja",
-          "expected": "n/a",
-          "verified_on": "2026-12-09",
-          "verified_state": "partially-spent"
         }
       ],
       "puzzle_type": [
@@ -5279,10 +5284,10 @@
         "summary": "12 BIP39 words plus a passphrase, scattered across 3 password-gated web pages, derived along BIP84 to a P2WPKH address matching the escrow; the author separately published the account xpub",
         "oracle": "tools/oracle.py",
         "oracle_certified": true,
-        "certified_against": "the published account xpub, whose m/0/0 P2WPKH address equals the escrow; a known-wrong BIP39 test vector is also confirmed to produce NO MATCH. The BIP39-mnemonic-to-seed leg has no known-good vector, since 0 of 12 words are held"
+        "certified_against": "the published account xpub, whose m/0/0 P2WPKH address equals the escrow; a known-wrong BIP39 test vector is also confirmed to produce NO MATCH; since the 2026-10-22 solve, the published 12 words plus passphrase reproduce the xpub and the escrow end to end"
       },
       "difficulty_left": "none",
-      "difficulty_note": "swept on 2026-10-22 to an address that is not the author's listed wallet, with a write-up claimed in upstream issue #41 but not yet verified here; before the sweep, the 12 words and passphrase are locked behind 3 password-gated pages, each requiring a specific author-intended answer to a riddle rather than a decodable cipher; about 5,000 candidates have been tried across the 3 locks with 0 hits, none of them a certified exhaustive negative",
+      "difficulty_note": "swept on 2026-10-22 (block 972,547, 3,176,780 sats to 1NJ37J3MtrBt9VdxHUTVbwusYB4VuLaCk9); a write-up posted in issue #51 gives the 12 words and the passphrase, which I reproduced against the published xpub and the escrow; the 12th word fails the BIP39 checksum; my lock negatives stay as a record of what the three riddle answers are not",
       "tested_total": {
         "candidates": 5000,
         "families": 6,
@@ -5291,41 +5296,35 @@
       "leads": [
         {
           "rank": 1,
-          "title": "verify the seed claimed in upstream issue #41 (Schum-io, 2026-10-22) with tools/oracle.py and integrate the write-up with credit",
+          "title": "retry the West lock in Title Case",
           "cost": "minutes",
-          "status": "open"
+          "status": "closed"
         },
         {
           "rank": 2,
-          "title": "retry the West lock in Title Case",
+          "title": "retry the East lock on the exact Gandalf 'journey doesn't end here' phrasing",
           "cost": "minutes",
-          "status": "open"
+          "status": "closed"
         },
         {
           "rank": 3,
-          "title": "retry the East lock on the exact Gandalf 'journey doesn't end here' phrasing",
-          "cost": "minutes",
-          "status": "open"
+          "title": "reverse image search the LifeFlashBeforeEyes.mp4 clip stills",
+          "cost": "hours",
+          "status": "closed"
         },
         {
           "rank": 4,
-          "title": "reverse image search the LifeFlashBeforeEyes.mp4 clip stills",
-          "cost": "hours",
-          "status": "open"
-        },
-        {
-          "rank": 5,
           "title": "a fresh reading of the South lock's own slug pun",
           "cost": "needs new information",
-          "status": "open"
+          "status": "closed"
         }
       ],
       "solutions": [
         {
           "lot": "main",
           "date": "2026-10-22",
-          "answer": "unverified: a write-up and claimed seed were posted by Schum-io in upstream issue #41 on 2026-10-22, not yet checked with tools/oracle.py",
-          "key_material_disclosed": false,
+          "answer": "when you depart find mystery discover music need love fortune safe sea, passphrase immortal (BIP84 m/84'/0'/0'/0/0; the phrase fails the BIP39 checksum)",
+          "key_material_disclosed": true,
           "payout_txid": "8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44",
           "payout_amount": "3176780 sats",
           "payout_to": "1NJ37J3MtrBt9VdxHUTVbwusYB4VuLaCk9",
@@ -5353,26 +5352,26 @@
           "archived": null
         },
         {
-          "title": "Upstream issue #41, Glimmer thread with the claimed write-up (Schum-io)",
-          "url": "https://github.com/floflo777/open-crypto-puzzles/issues/41",
+          "title": "issue #50, sweep reported by cinclancr",
+          "url": "https://github.com/floflo777/open-crypto-puzzles/issues/50",
           "date": "2026-10-22",
           "archived": null
         },
         {
-          "title": "Sweep transaction, block 972547",
-          "url": "https://mempool.space/tx/8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44",
-          "date": "2026-10-22",
+          "title": "issue #51, sweep reported by gpt4omni, solver write-up posted by doyoindah7",
+          "url": "https://github.com/floflo777/open-crypto-puzzles/issues/51",
+          "date": "2026-10-24",
           "archived": null
         },
         {
-          "title": "Written in Bitcoin, independent full-node escrow check (flagged the sweep)",
-          "url": "https://writteninbitcoin.com/en/puzzles/glimmer",
-          "date": "2026-12-09",
+          "title": "Solver write-up, The Misnumbered Bottle and the Midnight Vampire",
+          "url": "https://github.com/user-attachments/files/33898362/WRITEUP_PUBLIC_STORY_EN.md",
+          "date": "2026-10-24",
           "archived": null
         }
       ],
       "third_party_material": "no Wix page mirrors, no audio/video files, no Instagram media shipped; only 3 short verbatim riddle quotes (about 220 words total) with the site URL, and my own derived structure/pipeline data",
-      "last_updated": "2026-12-09",
+      "last_updated": "2026-12-11",
       "folder": "4-solved/smith-lyle-moore-hunt-2-0-032btc"
     },
     {

@@ -1,18 +1,23 @@
 # FTPK Season 2: Never-Ending (305.930218 USDT, [SOLVED])
 
+Solved on 2026-09-10 by someone else. The escrow signed its own transactions that day: the full
+USDT balance left in [tx `0x06d2e114`](https://etherscan.io/tx/0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971),
+so whoever moved it held the key the 12 words derive. Reported in
+[issue #65](https://github.com/floflo777/open-crypto-puzzles/issues/65) by Vespeuz. The 12 words
+have not been published. The research is kept as it stood.
+
 FTPKgame (@FTPKgame on X) launched the second season of this puzzle series on
 2025-05-19: 12 mini-games, each worth one English BIP39 word, that together derive the
 private key for an Ethereum wallet holding USDT. I mapped the site, certified the
 derivation against the author's own worked example, and broke the page-naming scheme,
 which hides a 13th URL for a 12th game. On 2026-08-27 I fetched the live Season 2
-pages and the Season 4 hint map. Eleven listed games plus extras were up. The Game 12
-page was live after all: its name is the sha256 of the 11-word sentence with the spaces
+pages and the Season 4 hint map. Eleven listed games plus extras are up. The Game 12
+page is live after all: its name is the sha256 of the 11-word sentence with the spaces
 removed, not of the spaced sentence I probed in August (issue #17, @deviceio121). Game
-5's first step was settled: the visual diagonal of the rendered 13x25 block,
-`5509589357423`, names a live stage-2 page (issue #23, @CyberCalculus). Three games had a
-single-list-word reading (Game 9 `can`, Game 11 `airport`, Game 7 `nice`). A reader swept
-the escrow on 2026-09-10 before any 12-word MATCH was recorded here. The answer was not
-published.
+5's first step is settled: the visual diagonal of the rendered 13x25 block,
+`5509589357423`, names a live stage-2 page (issue #23, @CyberCalculus). Three games now have a single-list-word reading (Game 9
+`can`, Game 11 `airport`, Game 7 `nice`). None of the 12 words is confirmed via the
+on-chain oracle yet.
 
 ## At a glance
 
@@ -23,12 +28,12 @@ published.
 | Prize | 305.930218 USDT (about $306, stablecoin, 2026-08-16) |
 | Chain | ethereum |
 | Escrow | `0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc` ([explorer](https://etherscan.io/address/0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc)) |
-| Last on-chain check | 2026-09-15: escrow emptied, native ETH 0, nonce 6 |
+| Last on-chain check | 2026-12-11: swept on 2026-09-10, USDT balance 0 (0 outgoing transactions before that day) |
 | Status | SOLVED |
 | Puzzle type | bip39-seed, word-selection |
 | Target format | 12 English BIP39 words, BIP44 `m/44'/60'/0'/0/0`, no passphrase |
 | Certified oracle | yes: `tools/oracle.py --selftest` (certified against the author's own Game 11 worked example) |
-| What remains | nothing; solved and paid out |
+| What remains | 3 working readings (can, airport, nice), not a MATCH; Game 12 audio is blocked by a 404 |
 | Series | FTPK (this folder covers Season 2 only) |
 
 ## The puzzle as published
@@ -39,8 +44,8 @@ manual, paid answer checker the site itself does not require, since the escrow a
 a free and exact offline oracle. Each game page is named `sha256(word).html`, where
 `word` is that game's own answer; reading the 11 known page names in order spells "the
 last game has for url this sentence that is hashed", which names the URL of a 12th,
-otherwise unlisted game. That page is live at the no-spaces spelling of the sentence
-(see Established facts, item 3); the eleven listed games are still up. The word-order helper states that once all 12 words are known,
+otherwise unlisted game. That hashed Game 12 path returns Vercel 404 as of 2026-08-27;
+the eleven listed games are still up. The word-order helper states that once all 12 words are known,
 visiting a page named by their literal concatenation (no spaces) confirms the correct
 order. On a page the author built for Season 4 to cross-reference Season 2, found by
 breaking the same naming scheme, the author wrote: "game number 7 is the weakest game,
@@ -79,10 +84,9 @@ reproduced exactly.
 
 ### Established facts
 
-1. On 2026-08-27 the escrow held 305.930218 USDT and 0 native ETH, with 0 outgoing
-   transactions. On 2026-09-10 a reader imported the seed and swept 310.37 USDT plus
-   20.04 USDC of paid-checker deposits. Rechecked 2026-09-15: native ETH 0, nonce 6,
-   USDT 0.
+1. The escrow holds 305.930218 USDT and 0 native ETH, with 0 outgoing transactions ever,
+   checked via `eth_call` to the USDT contract and `eth_getTransactionCount` on
+   2026-08-27.
 2. The BIP44 derivation is certified against the author's own published example.
 3. The page-naming scheme, `sha256(word)`, is broken: the 11 known preimages spell a
    sentence that names the URL of a 12th, hidden game page. The live page is
@@ -134,22 +138,43 @@ Full ledger in [analysis/tested.md](analysis/tested.md). Summary:
 
 ## Open leads, ranked
 
-None. The puzzle is solved; see the Solution section.
+1. **Apply the 2026-08-27 live pages** (hours). Full transcription and three working
+   readings (`can`, `airport`, `nice`) in [analysis/leads.md](analysis/leads.md).
+   Still unread: Photopea on Game 1's `/image1.psd`; Game 2's two yellow thumbnails;
+   Game 3's grids plus `SW 1881`; Game 5's stage-2 12x12 block; Game 8's `A9759`; Game
+   10's four-city cluster. Confirmed by a 12-word MATCH; killed only by exhausting those
+   readings.
+2. **Game 12 audio as notes-to-digits** (hours). The page is live at the no-spaces
+   hash and links the Drive file `FTPK.wav` (43.6 s, 48 kHz, 24-bit stereo, no metadata
+   chunks, no spectrogram image). Notes-to-digits matches Season 1's `kplo.html` grammar.
+   A player called the track "the Jungle"; identifying the song is the other reading.
+3. **Use the author's 8-of-12 offer only after eight oracle-grade words are held**
+   (hours). `new.html` says the author will fill the rest through the paid checker.
+   That is not a substitute for `tools/oracle.py`, which still needs twelve valid
+   words.
 
 ## Solution
 
-Solved by another reader, not by me. The author named [@real_avi_eth](https://x.com/real_avi_eth)
-as the solver on 2026-09-10
-([announcement](https://x.com/FTPKgame/status/2098108242807169062)) and wrote that they
-used the site's 8-of-12 paid word check (`new.html`, titled New (2/3)). The reconstructed
-seed was imported and the escrow swept the same day: 310.37 USDT out in tx
-[`0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971`](https://etherscan.io/tx/0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971),
-then 20.04 USDC of checker deposits in tx
-[`0xf703fa5c67c0c31f49e7ea3c04471dd030b0ba5349450e4077824da5720c524a`](https://etherscan.io/tx/0xf703fa5c67c0c31f49e7ea3c04471dd030b0ba5349450e4077824da5720c524a).
-Leftover ETH went to `0x14AaF6444DaA7ae0cB6C669F11D70578d465BFCB` and from there to
-Coinbase. The 12-word answer was not published. The series lesson is that the author's
-paid 8-of-12 fill-in is a live claim path, not only a convenience: recovering every
-mini-game, including the Game 12 audio, was not required.
+Swept on 2026-09-10 between 17:40 and 17:53 UTC, in transactions signed by the escrow itself:
+
+- 310.372091 USDT out in [tx `0x06d2e114`](https://etherscan.io/tx/0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971)
+  (17:49 UTC), a `transferAndMulticall` router call, tokens to
+  `0xb92fe925DC43a0ECdE6c8b1a2709c170Ec4fFf4f`. That is the 305.930218 USDT of my snapshot plus
+  three later deposits.
+- 20.04 USDC out the same way in [tx `0xf703fa5c`](https://etherscan.io/tx/0xf703fa5c67c0c31f49e7ea3c04471dd030b0ba5349450e4077824da5720c524a)
+  (17:52 UTC). Ten small USDC deposits had reached the escrow between 2026-08-13 and 2026-09-10.
+- 0.134884 ETH out to `0x14AaF6444DaA7ae0cB6C669F11D70578d465BFCB` in
+  [tx `0x818a0568`](https://etherscan.io/tx/0x818a056846de491e557f1a6f6bd202404a7f52cdce3843f33b6238839cda5325)
+  (17:52 UTC), which emptied the address.
+
+The address had never signed anything before that day. Vespeuz (issue #65) quotes the author's
+Season 2 page as now saying "Since the game has been solved, if you're playing just for fun,
+feel free to contact me for word verification, help, etc."; the site sits behind a bot check
+and I could not load it, so I take the quote as given. The on-chain part I checked myself.
+
+The 12 words and their order have not been published. None of my three working readings
+(`can`, `airport`, `nice`) is confirmed or refuted by this. If the solver reads this, a
+write-up gets full credit here.
 
 ## Files in this folder
 
@@ -171,8 +196,6 @@ mini-game, including the Game 12 audio, was not required.
 - N4Khjir, Game 7 title "Zero-based indexing", X, 2025-05-28: https://x.com/N4Khjir/status/1927621189503005053
 - N4Khjir, Game 11 Braille / +33 / French poem, X, 2025-05-28: https://x.com/N4Khjir/status/1927623047076282678
 - Author, image2.jpg is a development error, X, 2025-06-06: https://x.com/FTPKgame/status/1931024956046909798
-- Author, Season 2 solved by @real_avi_eth, X, 2026-09-10: https://x.com/FTPKgame/status/2098108242807169062
 - Escrow wallet, etherscan.io: https://etherscan.io/address/0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc
-- USDT sweep via Relay, 2026-09-10: https://etherscan.io/tx/0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971
 
 Credits: @CyberCalculus (issue #23): Game 5 stage-1 number `5509589357423` reported live. @deviceio121 (issue #17): Game 12 page content (C1094, hidden T, Drive link to FTPK.wav).

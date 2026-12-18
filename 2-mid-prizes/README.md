@@ -24,6 +24,6 @@ its actual state does (solved, swept, funded).
 | [kTimesG: Phy Challenge](ktimesg-phy-challenge-800ksats/) | 800,000 sats | 504 | bitcoin | raw-private-key, image-stego, pixel-code | insight | 2026-10-01 | open |
 | [Keir Finlow-Bates: Move Over Brokers Treasure Hunt](keir-finlow-bates-blockchain-book-600ksats/) | 600,000 sats | 378 | bitcoin | book, brainwallet, text-cipher | human-action | 2026-09-01 | open |
 | [Q's donated BIP38 paper wallet](q-bip38-paper-wallet/) | 0.005297 BTC | 334 | bitcoin | bip38 | uneconomic | 2026-10-01 | watch |
-| [Path to Greatness: Treasure Hunt](path-to-greatness-treasure-hunt-3ltc/) | 3.02608794 LTC | 163 | litecoin | raw-private-key, image-stego, audio, text-cipher | insight | 2026-10-01 | open |
+| [Path to Greatness: Treasure Hunt](path-to-greatness-treasure-hunt-3ltc/) | 3.02608794 LTC | 163 | litecoin | raw-private-key, image-stego, audio, text-cipher | insight | 2026-09-12 | open |
 | [Pindar Van Arman: cryptoArtGAN Act 1 Puzzle](pindar-van-arman-cryptoartgan-nft/) | 1 NFT |  | ethereum | bip39-seed, word-selection | insight | 2026-08-16 | open |
 <!-- generated:end -->
