@@ -56,6 +56,17 @@ out a spoken word (see `clues/author-posts.md`). Read plainly, the audio is not
 a source, so the 110 auto-caption-only words do not need sweeping. On-screen
 printed and drawn words (cjmcdaniel's frame read) are unaffected.
 
+Update (2026-12-19): full 1080p, 25-fps forensic inspection of all 10,779 frames
+of `w4mpiuBP_aY.mp4` found 0 sub-second or subliminal flashes and clean MP4
+container metadata. The only manually edited text overlay in the entire video is
+green `"Sponsor Challenge"` at 4:55.56-4:59.92 (`sponsor` already swept in RO1
+and G4). Every unusual on-screen token in `data/video-onscreen-words.json`
+(`brave`, `mask`, `reveal`, `atom`, `link`, `basic`, `token`, `dash`, `liquid`,
+`pair`, `spike`, `panda`, `build`) was visually verified at 1080p as incidental
+Brave, YouTube, CryptoCompare, or Google UI chrome or standard outro montage
+text. This effectively retires the hypothesis of hidden words edited into video
+frames.
+
 Original lead text, kept for the reasoning:
 
 The author states in the spoken rules of the challenge video,
@@ -119,7 +130,11 @@ Cost: hours on one rented GPU.
 ## 3. Re-check the already-enumerated survivors on other derivation paths
 
 **Tested negative on 2026-09-26** (issue #18, Bayols): RO1 on `/0/0` to `/0/4`, `1'/0/0`, `2'/0/0`,
-see `analysis/tested.md`. Kept below for the record.
+see `analysis/tested.md`. **Extended and tested negative under free order on 2026-12-19**:
+sweeps G1 and G5 closed free-order `P1+tags` (both `fog` and `cloud`) across all 7 MetaMask paths
+(`571,582,536` derivations, `14/14` witnesses OK) and 8 legacy/alternative ETH paths
+(`m/44'/60'/0'/{0..4}`, `m/44'/60'/0'`, `m/44'/60'/1'/0`, `m/44'/60'/0'/1/0`; `653,237,184`
+derivations, `16/16` witnesses OK), 0 match. Kept below for the record.
 
 Cheap, decisive, and never run. Every sweep in this folder derives only
 `m/44'/60'/0'/0/0`, the MetaMask default first account. The escrow is stated to
@@ -145,7 +160,13 @@ the plausible MetaMask path family".
 Cost: about 4 hours on 2 CPU cores, seconds on a GPU. This is the best value
 experiment currently available in this folder.
 
-## 4. Substrings of longer written words
+## 4. Substrings of longer written words (KILLED by author statement, 2026-12-18)
+
+**Ruled out 2026-12-18.** The previously unverified author quote was located under
+[`MDuz3L3IX9o`](https://www.youtube.com/watch?v=MDuz3L3IX9o) (2020-07-27): asked by
+`@zx1234-w5g` whether *"the words have to be deciphered? Like example hunter can also be hunt."*,
+Guntis replied `"They have to be exact  and order."` (see `clues/author-posts.md`). That directly
+contradicts deriving `hunt` from `hunter` or similar stem/substring transforms.
 
 Demoted from lead 2, with a correction to the reason it was ranked so high.
 

@@ -175,13 +175,17 @@ Full ledger in [analysis/tested.md](analysis/tested.md). Summary:
 | Challenge video's YouTube tags, live page and 2020-06-13 capture | 10 tags, 13 tokens | tokenise, intersect with the wordlist, remove swept words | 0 new word (`top` only, already swept) | yes: the post's tags re-find `fork` and `round` | 2026-12-02 |
 | Any video capture before 2020-06-13 that could carry different tags | all 2020 captures of the watch URL | Wayback CDX index query, collapsed by digest | none exists; 2020-06-13 is the earliest, so the tags lead has no archive left and is fully closed | n/a, an index read | 2026-12-09 |
 | Exact size of the open multi-slot sweep (two on-screen words in one phrase), with the author's written-only ruling applied | closed form, not run | `tools/size_multislot.py`, two floater slots on the RO1 model | a sizing, not a result: 181-word list is 316,655,608,500 valid derivations; the 109 on-screen written words give 114,415,893,900 (about 3 A100-days) | yes: one floater slot reproduces the committed 63,029,268,000 | 2026-12-09 |
+| RO1 extensions A-F (`season/market`, `round` 7-path, `please/this/post/have`, 2-post floaters, `fiber` floating, `sure/favorite`) across all 7 MetaMask paths | 157,124,742 valid derivations (1,099,873,194 7-path checks of 2.51B arrangements) | 28-shard AVX2 C++ engine, per-shard witness | 0 match | yes: 28/28 shards OK, exact closed-form counts | 2026-12-19 |
+| Free-order `P1+tags` across 15 ETH paths (7 MetaMask + 8 legacy/alt), 1 repeated word, and 1 external blog (74 words) or video (62 words) floater (G1-G5) | 3,732,179,769 valid derivations (of 59.71B arrangements) | on-GPU Lehmer + SHA-256 compaction feeding `engines/bip39_passphrase_engine.cu` | 0 match | yes: 38/38 witnesses OK, `GPU_KAT` + Set-0 CPU cross-check | 2026-12-19 |
+| 4-anchor (`fiber` at slot 4) `tier0` and `bonus_all6v` (all 6 standout video words + all `C(67,3)` blog triples) | 158,793,992 valid derivations (of 2.54B arrangements) | on-GPU Lehmer `8!` + SHA-256 compaction feeding `engines/bip39_passphrase_engine.cu` | 0 match | yes: 4/4 witnesses OK, `GPU_KAT` + Set-0 CPU cross-check | 2026-12-19 |
+| 1080p full-frame forensic inspection of `w4mpiuBP_aY.mp4` + channel-wide comment scan (34 videos) | 10,779 frames (25 fps) + 34 video comment sections | frame diffing + 1080p visual audit + comment scan | 0 hidden frame words; located `"They have to be exact  and order."` on `MDuz3L3IX9o` | yes: verified green `"Sponsor Challenge"` overlay at 4:55.56-4:59.92 | 2026-12-19 |
 
 Cumulative: approximately 35.4 billion candidate derivations tested across
 the metadata-era sweeps, all negative and individually witnessed, plus
 roughly 5.6 million candidates from earlier, smaller sweeps, plus the 11.07
 million derivations of the 2 reading-order sweeps above. The 2 sweeps of 2026-10-07 add another 3.95
-billion. Full method notes are
-in `analysis/tested.md`.
+billion, and the 2026-12-19 sweeps add another 4.05 billion certified derivations (plus 673.5 million
+from partial 4-anchor runs stopped early). Full method notes are in `analysis/tested.md`.
 
 The reading-order sweep matters out of proportion to its size. It is the first
 sweep here whose space is stated as a closed form and then enumerated to that
@@ -195,44 +199,28 @@ word identification and re-orders the leads below.
 
 ## Open leads, ranked
 
-1. **Read the text shown on screen in the challenge video** (about an hour, no
-   compute). The author names on-screen text as a channel in his own spoken
-   rules, at 5:22 to 5:38 of the challenge video: the words "could be you know
-   written in the video on the screen so read carefully". Every sweep in
-   `analysis/tested.md` draws its pool from the description, title, tags and
-   post body; not 1 frame of the video image has been read. The video shows a
-   portfolio table, and 10 coin names visible or audible in that segment are
-   BIP39 dictionary words (`atom`, `link`, `dash`, `cash`, `icon`, `wave`,
-   `gas`, `ocean`, `fetch`, `ripple`), none of which appears in any recovered
-   written surface. Confirmed by a legible dictionary word absent from the known
-   pool; killed by a complete frame read yielding nothing new, which unlike a
-   prose re-read is a real exhaustion point.
+1. **RETIRED 2026-12-19 (single-slot + 1080p frame audit): Read the text shown on screen in the challenge video.**
+   OCR (720p, 2026-09-04) found 109 on-screen words; 1-slot RO1 over all 181 on-screen and spoken
+   words tested negative on 2026-10-07 (`3.94B` derivations). On 2026-12-19, full 1080p 25-fps
+   inspection of all 10,779 frames of `w4mpiuBP_aY.mp4` found 0 sub-second flashes, clean MP4
+   metadata, and only 1 manually edited overlay (`"Sponsor Challenge"`, `sponsor` already swept);
+   every unusual token (`brave`, `mask`, `reveal`, `atom`, `link`, `basic`, `token`, `dash`,
+   `liquid`, `pair`, `spike`, `panda`, `build`) was verified as incidental UI chrome or outro text.
 2. **KILLED 2026-08-23: extend the word pool with connecting words.** Every
    sweep before this drew non-anchor words from full content words; short
    connecting words from the same sentences ("there", "will", "also", "only",
    "because", "like", and similar) were not included. Executed as sweep C1
    (`analysis/tested.md`): 18,657,475,200 checksum-valid derivations, fog-only,
    per-chunk witness protocol, 0 match. This lead is closed.
-3. **Re-check the already-enumerated survivors on other derivation paths**
-   (about 4 hours on 2 CPU cores, seconds on a GPU). Every sweep here derives
-   only `m/44'/60'/0'/0/0`. If the escrow is the second account of the same
-   wallet, every negative in this folder is a negative about the wrong address.
-   Re-checking `m/44'/60'/0'/0/1`, `m/44'/60'/0'/0/2`, `m/44'/60'/1'/0/0` and
-   `m/44'/60'/2'/0/0` costs about 28 percent of the original derivation work,
-   because the seed stretch is already done and only the child derivation
-   repeats. Killed by 0 match across all 4, which upgrades every existing
-   negative here from "negative at the default path" to "negative across the
-   plausible path family". Best value experiment currently available.
-4. **Substrings of longer words** (about a day on 1 rented GPU). Demoted, with
-   a correction. This lead used to credit the author with an example of a list
-   word nested inside its own negation. Reading the thread directly shows that
-   example came from the reader asking the question; the author's own example is
-   "usa" for "united states", he offers it about hints, and he adds that the
-   challenge text "wikk have corect word". So the mechanism is a reader's
-   hypothesis the author did not contradict, not an author-stated rule. All 5
-   confirmed list words are whole tokens, which is weak further evidence
-   against it. About 2.78x10^11 derivations; the reading-order corner is
-   already swept.
+3. **KILLED 2026-09-26 / 2026-12-19: Re-check the already-enumerated survivors on other derivation paths.**
+   RO1 tested negative across all 7 MetaMask paths on 2026-09-26; free-order `P1+tags` (both `fog`
+   and `cloud`) tested negative across all 7 MetaMask paths (G1: `571.6M` derivations) and 8
+   legacy/alternative ETH paths (`m/44'/60'/0'/{0..4}`, `m/44'/60'/0'`, `m/44'/60'/1'/0`,
+   `m/44'/60'/0'/1/0`; G5: `653.2M` derivations) on 2026-12-19.
+4. **KILLED 2026-12-18: Substrings of longer words.** Located the previously unverified author
+   reply under `MDuz3L3IX9o` (2020-07-27): asked whether `hunter` can give `hunt`, Guntis replied
+   `"They have to be exact  and order."` (see `clues/author-posts.md`). That directly rules out
+   substring or stem extraction.
 
 5. **KILLED 2026-12-02: read the challenge video's own YouTube tags.** The author's written
    rules list "description, tags, title" as video channels. The 10 tags are in the page source

@@ -245,12 +245,54 @@ big thread. The pinned author comment on the other hint video (`03wXiMczCXk`, a 
 video) has 11 replies, of which I read 10: all about memory timings and graphics cards, with
 the author answering only technical questions.
 
-The quote solvers attribute to him ("they have to be exact and order", about "hunter" giving
-"hunt") is still not found. It is not on this video's first reply threads, nor on the
-challenge video, so it is unverified. The video of the mining guide (`03wXiMczCXk`) has 229
-comments, of which I read the newest 20 top-level ones and the pinned thread; the rest is
-unread.
+The quote solvers attribute to him ("They have to be exact  and order.", about "hunter" giving
+"hunt") was located on 2026-12-18 under a different video: see the section below. The video of
+the mining guide (`03wXiMczCXk`) has 229 comments (186 fetched across 5 pages and 44 reply pages
+on 2026-12-18, 44 creator replies: all technical GPU/BIOS/mining answers except "Watch the video"
+to `@soelak7760` asking which slot Hint 4 corresponds to). All 64 reachable comments on `ZjBJKooVmuE`
+were also read (14 creator replies total, 0 new beyond the ones quoted above).
 
+## Verified author replies across other channel videos (read 2026-12-18)
+
+Scanned 34 additional videos on the channel referencing the 10 ETH challenge or its hints
+(including `MDuz3L3IX9o`, `-MeIaPdVJjA`, `K5h2H9y49Ww`, `r0pUPbePNcU`, `XFDijlLYr48`,
+`3DUufb9wBHA`, `sNvRysQVTeE`, `HM-JS02zeME`, `Guqxfkcg-V8`, `27sOzQFTZh8`, `syDVncYoVXo`,
+`NQFGHeuEbk8`, `aemY4cKlxsQ`, `wM8Snl6WCXA`, `oGh2crEAOqM`, `lOtzxQISdPU`, `Typ1UEMcr0M`,
+`rmHDu_mJVVE`, `P7txDXvzWAc`, and 15 others). Four videos carried creator-authored replies
+(`isCreator: true`) not previously in this folder; spelling and spacing are his:
+
+- **`MDuz3L3IX9o`** ("RX 5700 EOL | NEW mining cards | ETHEREUM mining profitability !?", 2020-07-27):
+  Asked by `@zx1234-w5g`: *"Also about the chal, are the words have to be deciphered? Like example hunter can also be hunt."*
+  > `"They have to be exact  and order."` *(double space between `exact` and `and`)*
+  This locates the previously unverified quote on its primary source. Read plainly, it rules out
+  deciphering/stemming `hunter` into `hunt` (and substring/stem transforms generally) and
+  reaffirms that exact order matters.
+  In another thread on the same video, to `@n.aminr.7175`: *"if its just for ETh , then metamask. For mutli currency i have used in past and enjoyed jaxx and exodus."*
+
+- **`-MeIaPdVJjA`** ("Did Bitcoin just FAIL | road to 100k for one Bitcoin !?!", 2020-03-31):
+  Asked by `@ekobielkis` about whether words are on-screen or spoken, and noting ~500M permutations:
+  > `"There is 12 seed words totall."`
+  > `"@ekobielkis it says where you can find seed words."`
+  > `"@ekobielkis if will have to many words, people can make bot and have easy guess."`
+
+- **`K5h2H9y49Ww`** ("This is what i mean | Difference between Micron and Samsung memory !?", 2020-12-03):
+  Asked by `@dutelatte2154` why "Netherlands" is not in the post:
+  > `"Yes offcourse seriouse netherlands not only called netherlands"`
+  Asked by `@alexs.2655` ("Please, could you check if you missed any words in your clues?"):
+  > `"@alexs.2655 have not missed anything!"`
+
+- **`r0pUPbePNcU`** ("3070 Asus Turbo blower edition Ethereum mining rig built | 490mh/s at 1050w !?", 2021-06-03):
+  Asked by `@nuklearfreak3112` which wallet holds the prize: Guntis replied that any ETH wallet
+  works, adding:
+  > `"but it is metamask."`
+
+- **`XFDijlLYr48`** ("Hidden mining profits nobody is talking about !?", 2020-07-21):
+  Replying to `@cobys1981`, Guntis pushed back lightly on the claim that the challenge cannot be
+  solved and joked about stumbling into Vitalik's account while guessing.
+
+No Hint 6 was found in video descriptions as late as April 2025 (`rmHDu_mJVVE`, `P7txDXvzWAc`).
+Bitcointalk posts by `mineshop.eu` (`u=2337246`, 240 posts from 2019-2023) were also scanned:
+only `topic=5225392` (2020-02-12) mirrors the challenge blog text (without tags).
 
 ## Reported by profesor1234 (issue #38, 2026-10-18)
 

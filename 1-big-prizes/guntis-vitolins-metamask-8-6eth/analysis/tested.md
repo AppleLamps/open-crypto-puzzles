@@ -442,3 +442,114 @@ and no GPU, and I did not spend on rented compute.
 The escrow was re-checked on 2026-12-09 and is still funded and unspent: balance
 8.612541554265619929 ETH, nonce 7 (via `tools/check_escrows.py`, drpc.org). The nonce is
 unchanged from the 2026-08-16 check, so the author has not moved the key since.
+
+## Post-tag, omitted-prose, and 2-post RO1 sweeps across all 7 MetaMask paths (2026-12-18/19)
+
+Sharded across 12 8-vCPU containers (8-lane AVX2 PBKDF2-HMAC-SHA512 + libsecp256k1 + Keccak-256),
+checking all 7 MetaMask derivation paths (`m/44'/60'/0'/0/{0..4}`, `m/44'/60'/1'/0/0`,
+`m/44'/60'/2'/0/0`) per checksum-valid candidate. Before running, the engine passed `--selftest`
+(all 8 PBKDF2 lanes matched OpenSSL `PKCS5_PBKDF2_HMAC` byte-for-byte; canonical `abandon` x11
+`about` derived `0x9858effd232b4033e47d90003d41ec34ecaeda94`). Every shard planted its own
+in-shard `m/44'/60'/2'/0/0` witness from `unit_start` (cross-checked against `bip_utils`),
+recovered it through the real enumeration loop (`witness_hits=1`), and verified exact closed-form
+arrangement count (`count_ok=1`). Sweep B (`round`) reproduced the committed 2026-10-07 count of
+`7,860,627` checksum-valid derivations to the single integer.
+
+| Hypothesis | Shards | Arrangements | Checksum-valid (x7 paths) | Result | Witness | Avg rate/job | Date |
+| --- | --- | ---: | ---: | --- | --- | ---: | --- |
+| A: RO1 + `season` or `market` as free post-side tag floater | 3 | 251,532,000 | 15,721,467 (110,050,269 checks) | 0 match | 3/3 OK | 6,399.9 d/s | 2026-12-19 |
+| B: RO1 + `round` as free post-side tag floater (all 7 paths) | 2 | 125,766,000 | 7,860,627 (55,024,389 checks) | 0 match | 2/2 OK | 5,184.7 d/s | 2026-12-19 |
+| C: RO1 + `please`, `this`, `post`, or `have` as free post-side floater | 4 | 503,064,000 | 31,448,944 (220,142,608 checks) | 0 match | 4/4 OK | 9,393.7 d/s | 2026-12-19 |
+| D: RO1 + 2 free post-side floaters from `{round,season,market,hard}` + `fork` + `fiber` + 1 prose word | 3 | 266,328,000 | 16,638,515 (116,469,605 checks) | 0 match | 3/3 OK | 6,388.6 d/s | 2026-12-19 |
+| E: RO1 with `fiber` floating across all 5 non-anchor post slots (alongside `fork`) | 8 | 670,752,000 | 41,928,278 (293,497,946 checks) | 0 match | 8/8 OK | 8,343.0 d/s | 2026-12-19 |
+| F: RO1 + `sure` or `favorite` (omitted post-`parrot` video words) as free video-side floater | 8 | 696,456,000 | 43,526,911 (304,688,377 checks) | 0 match | 8/8 OK | 8,302.7 d/s | 2026-12-19 |
+
+Cumulative across sweeps A through F (28 8-vCPU shards, 5.61 total job-hours):
+`2,513,898,000` arrangements, `157,124,742` checksum-valid derivations, `1,099,873,194`
+address checks across all 7 MetaMask paths, `28/28` witnesses OK, `0` match. Wave 1 finished
+within 1,104.1 seconds max elapsed time; Wave 2 finished within 910.0 seconds max elapsed time.
+Before running Wave 2, Unit 0 of sweep F reproduced `tools/sweep_coins.py` (`853,500`
+arrangements, `53,347` checksum-valid derivations) to the single integer, and both modes'
+`m/44'/60'/2'/0/0` witness addresses matched `bip_utils`.
+Note: an earlier local 4-core run of `season,market` (`PID 372415`) exited after its `tee` pipe
+closed without recording final `DONE` stats; it is superseded by the certified 3-shard run above.
+
+## Free-order GPU sweeps: MetaMask & legacy ETH paths, repeated words, and external floaters (2026-12-19)
+
+Run on NVIDIA RTX PRO 6000 Blackwell GPUs using the repo's unmodified
+`engines/bip39_passphrase_engine.cu` (`check_mnemonics_eth_multi`) fed by an on-GPU Lehmer
+permutation + 16-byte SHA-256 checksum compaction kernel (`1.53M` to `1.87M` derivations/second
+per GPU depending on derivation depth). Every job ran a pre-sweep GPU known-answer test (`abandon`
+x11 `about` matching CPU), an exact CPU-vs-GPU valid-count cross-check on Set 0 (`22,636 == 22,636`),
+and 2 in-shard planted witnesses (first valid candidate of the first and last set) per path
+derived independently on CPU (`38/38` witnesses recovered across all 19 path-runs, `count_ok=1`
+on every run).
+
+| Sweep | Space (anchors `dutch`/1, `parrot`/12; `fiber`+`fork` required; free 9! order) | Arrangements | Checksum-valid derivations | Rate | Elapsed | Witness | Result |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| G1 (`p1tags_7paths`) | `V={expect,easy,lake,sing,song,goat}`, `P={round,cattle,forest,wood,rib,roast,dinner,fresh,season,market}`, both `fog`/5 and `cloud`/5, all 7 MetaMask paths (`0..4`, `1'`, `2'`) | 9,144,576,000 | 571,582,536 (81,654,648 x 7 paths) | 1,538,953 d/s | 371.4s | 14/14 OK | 0 match |
+| G2 (`p1tags_dups`) | Same `P1+tags` pool (`fog`/5, `/0/0`), allowing 1 repeated word anywhere in the 12-word phrase (15,375 deduplicated multisets) | 3,783,024,000 | 236,421,070 | 1,532,714 d/s | 154.2s | 2/2 OK | 0 match |
+| G3 (`vfloat`, 2 GPUs) | Planted `V` (3 of 6) + 1 external video word from 62 words (all 31 omitted 2020-06-13 YT description words + 31 non-UI on-screen words), planted `P` (3 of 8), `fog`/5, `/0/0` | 25,198,387,200 | 1,574,957,304 | 1,540,210 d/s | 511.4s max | 4/4 OK | 0 match |
+| G4 (`pfloat`) | Planted `V` (4 of 6), planted `P` (2 of 8) + 1 external blog word from all 74 remaining BIP-0039 words in the 2020-05-28 blog post, `fog`/5, `/0/0` | 11,136,061,440 | 695,981,675 | 1,540,021 d/s | 451.9s | 2/2 OK | 0 match |
+| G5 (`legacy_paths`) | Same `P1+tags` pool (both `fog`/5 and `cloud`/5) across 8 legacy/alternative ETH paths: `m/44'/60'/0'/{0..4}` (4-level Ledger/MEW), `m/44'/60'/0'` (3-level), `m/44'/60'/1'/0`, and `m/44'/60'/0'/1/0` (internal/change) | 10,450,944,000 | 653,237,184 (81,654,648 x 8 paths) | 1,699,147 d/s avg | 384.5s | 16/16 OK | 0 match |
+
+Cumulative for G1 through G5: `59,712,992,640` arrangements, `3,732,179,769` checksum-valid
+derivations (~0.66 total GPU-hours), `38/38` witnesses OK, `0` match.
+
+What this closes: free-order `P1+tags` across all 7 MetaMask paths and 8 legacy/alternative ETH
+paths (both `fog` and `cloud`), free-order `P1+tags` with a single repeated word, and any single
+external word from the entire 2020 blog post (all 74 other BIP-0039 words) or 62 video
+description/on-screen words combined with the 5 planted sentences under free order.
+
+## 4-anchor (`fiber` at position 4) GPU sweeps (2026-12-19)
+
+Hypothesis: Hint 4 (`"key word number four"`) fixes `fiber` at position 4 alongside `dutch`/1,
+`fog`/5, `parrot`/12, with `fork` floating across the remaining 8 open slots (`8! = 40,320`
+arrangements per 8-word set). Run on NVIDIA RTX PRO 6000 Blackwell GPUs using the same
+`engines/bip39_passphrase_engine.cu` (`m/44'/60'/0'/0/0`) fed by an on-GPU Lehmer `8!` + SHA-256
+compaction kernel (`1.51M` to `1.53M` derivations/second). Pre-sweep `GPU_KAT` verified both
+`abandon` x11 `about` (`0x9858effd232b4033e47d90003d41ec34ecaeda94`) and the synthetic 4-anchor
+vector `dutch fork lake fiber fog sing song goat cattle round forest parrot`
+(`0x02f8ac1f8aa779f3f1aab5c061fea61206f331c4`).
+
+| Tier | Space (anchors `dutch`/1, `fiber`/4, `fog`/5, `parrot`/12; `fork` required; `8!` order) | Sets | Arrangements | Checksum-valid derivations | Rate | Witness | Result |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| `tier0` | `V_TIGHT` (9 video words: 6 planted + `update,winter,top`) choose 4, `B_TIGHT` (10 blog words) choose 3 | 15,120 / 15,120 | 609,638,400 | 38,096,725 | 1,513,117 d/s (25.2s) | `XCHECK 2591==2591`, 2/2 OK | 0 match |
+| `bonus_all6v` | All 6 standout video words fixed (`fog,parrot,lake,sing,song,goat`) + all `C(67,3)` triples from the 67-word blog pool (including 2 or 3 prose/liaison words) | 47,905 / 47,905 | 1,931,529,600 | 120,697,267 | 1,525,814 d/s (79.1s) | `XCHECK 2591==2591`, 2/2 OK | 0 match |
+
+Certified total for `tier0` and `bonus_all6v`: `2,541,168,000` arrangements, `158,793,992`
+checksum-valid derivations, `4/4` witnesses OK, `0` match.
+
+Partial (stopped early, uncertified for the remaining tail): `tier1_blog` sets `[0, 102912)/221130`
+(`4,149,411,840` arrangements, `259,339,938` valid, `XCHECK 2486==2486`, `wit0` OK, `0` match) and
+`tier1_video` sets `[0, 164352)/292320` (`6,626,672,640` arrangements, `414,178,532` valid,
+`XCHECK 2520==2520`, `wit0` OK, `0` match).
+
+## Additional primary-source audits (2026-12-18 to 2026-12-19)
+
+- **Escrow re-check**: `0x9C2F44EFAd0c1E852a09dF9939e6DaF061140CaF` remains funded-unspent
+  (`balance_wei=8612541554265619929`, `nonce=7` via `eth.drpc.org`). All 7 outgoing transactions
+  and the 10 ETH funding tx carry empty calldata (`0x`). One incoming 2026-10-15 tx
+  (`0xfe3d0b81...`) carries a solver's question to the author.
+- **Channel-wide comment scan (34 additional videos + Hint 5 remaining threads + Hint 4)**:
+  Located the previously unverified `"They have to be exact  and order."` quote on
+  `MDuz3L3IX9o` (2020-07-27), plus unrecorded author replies on `-MeIaPdVJjA`, `K5h2H9y49Ww`,
+  `r0pUPbePNcU`, and `XFDijlLYr48` (quoted verbatim in `clues/author-posts.md`). No Hint 6 in
+  descriptions through April 2025 (`rmHDu_mJVVE`, `P7txDXvzWAc`).
+- **Bitcointalk (`u=2337246`, 240 posts from 2019-2023)**: only `topic=5225392` (2020-02-12)
+  mirrors the blog post text, without tags.
+- **Archived 2020-05-28 blog HTML, comments (4 comments, 0 author replies), and `10-eth-challenge.jpg`**:
+  No zero-width stego, no trailing bytes after `FFD9` in the JPEG, and no hidden micro-text.
+- **Word-by-word audit of `yt_20200613.html` vs `data/reading-order-pool.json`**: `video_pre_fog`
+  and `video_between_fog_and_parrot` cover 100% of BIP-0039 words before `parrot`; the only 10
+  omitted words lie after `parrot` (`can, sing, song, then, goat, make, sure, like, favorite,
+  already`), of which `sure` and `favorite` were absent from `data/video-onscreen-words.json` as well.
+- **1080p full-frame forensic inspection of `w4mpiuBP_aY.mp4` (all 10,779 frames at 25 fps, 2026-12-19)**:
+  0 sub-second or subliminal flashes across all 10,779 frames; MP4 container metadata clean. The
+  only manually edited text overlay in the entire video is green `"Sponsor Challenge"` at
+  4:55.56-4:59.92 (`sponsor` already swept in RO1 and G4). Every unusual on-screen token in
+  `data/video-onscreen-words.json` (`brave`, `mask`, `reveal`, `atom`, `link`, `basic`, `token`,
+  `dash`, `liquid`, `pair`, `spike`, `panda`, `build`) was visually verified at 1080p as incidental
+  Brave, YouTube, CryptoCompare, or Google UI chrome or standard outro montage text.
+
+
